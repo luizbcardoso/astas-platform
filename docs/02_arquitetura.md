@@ -7,6 +7,7 @@
 | Web (admin e dashboard) | Vue 3, Vite, TypeScript, FUSE UI, vue-i18n |
 | API | FastAPI, SQLAlchemy, Alembic |
 | Worker | Python 3.12 com CUDA: coleta, extração de PDF, modelos, classificador do OpenAlex |
+| Dependências | `uv` com `uv.lock` no Python; `npm` com `package-lock.json` na web; versões exatas |
 | Banco | PostgreSQL com pgvector |
 | LLM | Ollama local, com Gemini como alternativa |
 | Orquestração | Docker Compose, com o worker no perfil `gpu` ou `cpu` |
@@ -55,14 +56,14 @@ classDiagram
 | `OpenAlexTopic` | `id` (id do OpenAlex), `level` (domain, field, subfield, topic), `name`, `parent_id` | A hierarquia do OpenAlex numa tabela só |
 | `PaperOpenAlexTopic` | `paper_id`, `openalex_topic_id`, `rank` (1 a 3), `score`, `source` (local, api) | Como no OpenAlex: o rank 1 é o tópico principal |
 | `Snapshot` | `program_id`, `run_id`, `version`, `status` (draft, published, archived), `published_at`, `frozen_at` | `frozen_at` preenchido impede mudar a versão durante a coleta |
-| `User` | `email`, `password_hash`, `password_changed_at`, `last_login_at` | `password_changed_at` vazio significa que a senha inicial ainda não foi trocada |
+| `User` | `email`, `password_hash`, `last_login_at` | Criado na tela de configuração da primeira visita. Hash Argon2id |
 
 **Tabelas de apoio** (fora do diagrama):
 - `job`: fila e log.
 - `audit_event`: correções da limpeza.
 - `review_item`: fusões e divergências a conferir.
 - `metric`: `run_id`, `topic_id` (pode ser vazio), `name`, `value`.
-- `embedding`: `paper_id`, `model`, `input`, `vector`.
+- `embedding`: `paper_id`, `model`, `input`, `vector`. Todo embedding gerado por qualquer método (BGE-M3, SPECTER2, perfis da entrada C, testes) é guardado aqui.
 - `document_chunk`: trechos do texto completo.
 - `facet`.
 - `openalex_trend`: `openalex_topic_id`, `year`, `scope` (world, brazil), `count`, `share`.

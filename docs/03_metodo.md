@@ -11,6 +11,7 @@ Três entradas, comparadas pelos mesmos métodos e métricas (detalhes em `notas
 | C. Perfil por LLM (EN) | texto estruturado por aspectos (problema, nanossistema, métodos, aplicação, achados), gerado a partir de A e B, com uma evidência literal por campo |
 
 - **Métodos:** NMF (linha de base, reproduzindo o Artigo 2), BERTopic, vetores combinados, embeddings com instrução, k-LLMmeans, QualIT e TopicGPT. Os métodos caros (ClusterLLM, SciTopic) entram se houver tempo de GPU.
+- **Escolha:** só critérios internos, isto é, a regra de escolha v2 do Artigo 2 mais as checagens independentes (texto completo, bootstrap, mesmos trabalhos). O OpenAlex, a tendência e o questionário **não** entram na escolha: são a validação externa, feita depois (D41).
 - **Extração de PDF:** teste com cerca de 30 PDFs do acervo entre pymupdf4llm (linha de base), Docling, MinerU2.5-Pro, Marker, PaddleOCR-VL-1.6 e GLM-OCR. Critérios: introdução e conclusão encontradas, similaridade com o texto que o DSpace extrai, páginas por segundo e memória de GPU.
 
 ## Ponte com o OpenAlex

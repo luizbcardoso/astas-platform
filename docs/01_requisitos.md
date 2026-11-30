@@ -6,7 +6,7 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 
 | ID | Requisito | Descrição |
 |---|---|---|
-| RF-A01 | Acesso | Login com e-mail e senha. Há um administrador, criado na primeira subida a partir de `ADMIN_EMAIL` e `ADMIN_PASSWORD`, e a senha inicial precisa ser trocada no primeiro acesso. Sessão em cookie `HttpOnly`, `Secure` e `SameSite=Strict`. Limite de tentativas por IP. Sem sessão, `/admin/**` leva ao login e a API responde 401. |
+| RF-A01 | Acesso | Na primeira visita a `/admin`, sem usuário no banco, uma tela de configuração cria a conta (e-mail e senha). Depois disso: login com e-mail e senha; senha com hash Argon2id; sessão no servidor com cookie `HttpOnly`, `Secure` e `SameSite=Strict`, válida por 7 dias; 10 tentativas erradas bloqueiam por 15 minutos; troca de senha e de e-mail na página de configurações do admin. Sem sessão, `/admin/**` leva ao login e a API responde 401. Usa bibliotecas consolidadas, sem criptografia própria. |
 | RF-A02 | Programas | Dicionário fixo dos 5 PPGs da UFN (`config/programs.yaml`): coleção, sigla, nomes anteriores, descrição, data de criação e link do questionário. O admin escolhe quais programas processar e quais publicar. O endereço do OAI-PMH é configurável e testável. |
 | RF-A03 | Coleta | OAI-PMH (`xoai`), completa ou incremental (`from=`), retomável. O total é conferido com o `completeListSize` e com a página web. Mostra quantos registros são novos, alterados ou iguais. |
 | RF-A04 | Limpeza e carga | Regras do Artigo 1, adaptadas: nomes, idioma, palavras-chave, datas, deduplicação, ano pela capa. Cada correção fica em auditoria. Registros cujo programa não bate com a coleção vão para revisão. |

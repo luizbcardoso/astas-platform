@@ -33,7 +33,7 @@ Cada decisão registra o que foi escolhido, o que havia antes e o motivo. Uma de
 | D27 | 2026-11-30 | PostgreSQL como único banco (pgvector para embeddings, tabela de cache); `media/` para arquivos; CSV só para exportar | D25 | Um só lugar para os dados |
 | D28 | 2026-11-30 | A banca é só texto no trabalho | Banca como pessoa no Artigo 1 | Não participa da construção do trabalho nem da autoavaliação |
 | D29 | 2026-11-30 | Palavras-chave como listas, sem agrupamento | Tabela própria | Os tópicos já cumprem esse papel |
-| D30 | 2026-11-30 | Um administrador criado pelo `.env`; troca da senha inicial controlada por `password_changed_at` vazio | Comando de criação e flag booleana | Padrão comum, sem campo extra |
+| D30 | 2026-11-30 | ~~Administrador criado pelo `.env`~~ (substituída por D39) | | |
 | D31 | 2026-11-30 | Fases: exploração → piloto → congelamento → coleta → análise | Coleta com data fixa | O parecer do CEP ainda não saiu |
 | D32 | 2026-11-30 | Documentação reduzida a contexto: requisitos, arquitetura, método, interface, ambiente, backlog, decisões e referências | Doze arquivos com sobreposição, plano antigo e roteiro de conversas | Menos repetição e nenhuma contradição entre arquivos |
 | D33 | 2026-11-30 | Licença MIT para código e documentação | A definir | Permissiva, a mesma do FUSE UI. Os dados do TEDE não vão no repositório |
@@ -42,3 +42,7 @@ Cada decisão registra o que foi escolhido, o que havia antes e o motivo. Uma de
 | D36 | 2026-11-30 | Três entradas para a modelagem: A (metadados EN), B (texto completo PT) e C (perfil por aspectos gerado por LLM, com evidência literal por campo) | Uma entrada principal e variantes | Testa a hipótese do texto mediado por LLM contra duas linhas de base. A literatura indica que o resumo genérico não ajuda e que a reescrita orientada a aspecto sim |
 | D37 | 2026-11-30 | Chamadas diretas ao Ollama com saída JSON validada e pgvector como base vetorial, sem LangChain e sem ChromaDB | LangChain com ChromaDB considerado | Menos camadas e o pgvector já está no projeto. O perfil de cada trabalho cabe no contexto, então não precisa de RAG |
 | D38 | 2026-11-30 | A coleta cobre o TEDE inteiro, de forma incremental. Limpeza e dashboards dos outros 4 programas ficam disponíveis, mas fora do escopo da dissertação (complementa D34) | Escopo indefinido | O estudo de caso é o PPGNano; o resto aproveita o mesmo código |
+| D39 | 2026-11-30 | Conta do admin criada na tela de configuração da primeira visita; Argon2id; sessão no servidor de 7 dias; bloqueio de 15 min depois de 10 erros; troca de senha nas configurações | D30 | Padrão de mercado; senha no `.env` não faz sentido com banco. É uma proteção simples, feita com bibliotecas consolidadas |
+| D40 | 2026-11-30 | `uv` com lockfile para o Python | pip com requirements | Reprodutibilidade exata das versões; a ferramenta nova vale o ganho |
+| D41 | 2026-11-30 | O modelo é escolhido só por critérios internos; OpenAlex, tendência e questionário são validação externa | Proposta de escolher pela concordância com o OpenAlex | Evita a circularidade: o que escolhe o modelo não pode depois ser a prova de que ele é bom |
+| D42 | 2026-11-30 | Todo embedding gerado, por qualquer método, fica no pgvector | Embeddings só dos modelos principais | Um único lugar; reaproveitamento entre métodos |

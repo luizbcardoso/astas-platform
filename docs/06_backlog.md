@@ -28,7 +28,7 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E2-04 | Migrações dos esquemas `work` e `pub` (`02_arquitetura.md`) | `upgrade` e `downgrade` sem erro; tabelas conferidas por teste |
 | E2-05 | Função de log comum | teste |
 | E2-06 | Fila de jobs no PostgreSQL, também pela linha de comando | dois workers não pegam o mesmo job; job de exemplo vai de queued a done |
-| E2-07 | Login do admin (RF-A01) | testes: senha errada, bloqueio, troca obrigatória da senha inicial, 401 sem sessão |
+| E2-07 | Configuração na primeira visita, login, sessão e troca de senha (RF-A01) | testes: configuração só sem usuário, senha errada, bloqueio após 10 erros, expiração, troca de senha, 401 sem sessão |
 | E2-08 | Rotas públicas (RF-D01) | teste: lista, programa e 404 |
 | E2-09 | FUSE, tema, i18n e layout base (`04_interface.md`) | capturas 360/768/1280 × claro/escuro × PT/EN |
 | E2-10 | Teste automático de capturas (Playwright), com 240 px | reprova erro de console e transbordo horizontal |
