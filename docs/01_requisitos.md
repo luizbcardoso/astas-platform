@@ -15,7 +15,7 @@ Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 
 | ID | Requisito | Descrição | P |
 |---|---|---|---|
-| RF-A01 | Acesso | Painel em `/admin`, protegido por login com usuário e senha e sessão em cookie `HttpOnly`. O primeiro administrador é criado por comando, sem cadastro público. Sem sessão válida, toda rota `/admin/**` leva ao login, e a API do admin responde 401. Proteção contra força bruta: limite de tentativas por IP e espera crescente. | M |
+| RF-A01 | Acesso | Painel em `/admin`, protegido por login com usuário e senha e sessão em cookie `HttpOnly`. Existe um só administrador, criado na primeira subida com `ADMIN_EMAIL` e `ADMIN_PASSWORD` do `.env`. O `.env.example` traz uma senha de exemplo, e o sistema obriga a trocá-la no primeiro login. Não há cadastro público. Sem sessão válida, toda rota `/admin/**` leva ao login, e a API do admin responde 401. Proteção contra força bruta: limite de tentativas por IP e espera crescente. | M |
 | RF-A02 | Fonte e programas | URL do OAI-PMH e `metadataPrefix` configuráveis, com teste de conexão (`Identify`). O dicionário fixo traz os 5 PPGs da UFN: coleção, sigla, nomes históricos, descrição, data de criação, site e link do questionário. O administrador marca quais programas são processados e quais são publicados. | M |
 | RF-A03 | Extração otimizada | Coleta completa na primeira vez e incremental depois (`from=` com a data da última coleta). Cada página fica em cache para retomar uma coleta interrompida. O total é conferido com o `completeListSize` e com a contagem da página web. Mostra progresso, tempo e quantos registros são novos, alterados ou iguais. | M |
 | RF-A04 | Limpeza e carga | Regras do Artigo 1: nomes, idioma dos resumos, palavras-chave, datas, deduplicação e ano tirado da capa. Cada correção fica registrada em auditoria. O banco recebe só os programas escolhidos, e o registro cujo nome de programa não bate com a coleção vai para revisão. | M |
@@ -28,7 +28,7 @@ Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 | RF-A11 | Verificação quantitativa | Métricas de cada execução, globais e por tópico (`docs/05_verificacao.md`). Compara execuções e aplica a regra de escolha v2 do Artigo 2. | M |
 | RF-A12 | Relatórios | Uma página de relatório por execução e por programa, com todos os gráficos e tabelas. Exporta em HTML, CSV e figuras SVG/PNG, para a dissertação e o artigo. | M |
 | RF-A13 | Etapas (jobs) | Cada etapa roda como um job, um de cada vez, com estado, log ao vivo, métricas e tempo, e pode ser cancelada. Os mesmos jobs rodam também pela linha de comando. | M |
-| RF-A14 | Revisão | Unir pesquisadores(as) duplicados(as), preencher descrições e conferir as variações de nome dos programas. | M |
+| RF-A14 | Revisão | Unir pesquisadores(as) duplicados(as) e conferir as variações de nome dos programas. | M |
 | RF-A16 | Análise qualitativa | Painel para importar as respostas do questionário (CSV exportado do formulário, sem dados pessoais) e gerar a análise: mediana e parte de 4 e 5 por item e por tópico, "nenhum representa", alfa de Krippendorff, Kruskal-Wallis por vínculo e por área, escore SUS e Spearman entre a nota humana e as métricas de cada tópico. Gera gráficos e um texto de resultados e conclusão, escrito à mão ou rascunhado por LLM **local** (Ollama) e sempre revisável. Separa piloto e coleta. Exporta relatório (HTML, CSV, SVG/PNG). | M |
 | RF-A15 | Publicação | Gera a versão publicada de um programa, com manifesto de reprodutibilidade. Permite publicar e despublicar (sem versão publicada a página responde 404), voltar a uma versão anterior e exportar a versão para outra instância, a VPS. | M |
 
@@ -43,7 +43,6 @@ Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 | RF-D05 | Tópicos × trabalhos | Mapa 2D dos trabalhos, coloridos pelo tópico, e matriz ano × tópico. Tocar num ponto abre o trabalho. | M |
 | RF-D06 | Busca | Por palavra em título, resumo, palavras-chave e nomes, sem diferenciar acentos. Mostra em quais tópicos o termo aparece, para o participante encontrar o próprio tema. | M |
 | RF-D07 | Página do trabalho | Metadados, tópicos com peso, tópicos da OpenAlex, trabalhos parecidos do programa, literatura mundial relacionada e link para o TEDE. | M |
-| RF-D08 | Pesquisador(a) | Papéis, trabalhos e tópicos relacionados. A descrição fica vazia até ser preenchida no painel. | M |
 | RF-D09 | Como foi feito | Uma página curta com a origem dos dados, o modelo, as métricas principais em linguagem simples e os limites. | M |
 | RF-D10 | Questionário | Botão "Avaliar o sistema", com o link colado no painel. O botão só aparece quando há link. | M |
 | RF-D11 | Idioma e tema | PT e EN em três camadas: textos da interface em arquivos, conteúdo do acervo (original ou tradução por IA feita na geração e marcada) e conteúdo gerado nos dois idiomas. Troca por `?lang=` e por botão. Tema claro e escuro, seguindo o aparelho. Desenho primeiro para o celular. Detalhes em `docs/07_interface.md`. | M |
@@ -53,7 +52,7 @@ Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 | ID | Requisito |
 |---|---|
 | RNF01 | **Docker primeiro.** `docker compose up -d` sobe banco, API, web e worker. Portas e segredos ficam no `.env`. |
-| RNF02 | **PostgreSQL** em container oficial, com migrações versionadas. As tabelas de trabalho ficam separadas das tabelas da versão publicada. |
+| RNF02 | **PostgreSQL é o único banco**, sem DuckDB. Usa a imagem com a extensão pgvector e migrações versionadas. Dados, métricas, embeddings (pgvector), cache de API e de LLM e a fila de jobs ficam nele. Em `media/` ficam só os arquivos binários e de texto (PDF, Markdown extraído, figuras). As tabelas de trabalho ficam separadas das tabelas da versão publicada. |
 | RNF03 | **Dashboard leve.** Não usa GPU nem modelo: só lê a versão publicada. Meta: p95 abaixo de 1 s com 160 acessos simultâneos. |
 | RNF04 | **Geração.** GPU NVIDIA preferida (testado numa RTX A4000 com 16 GB), com API do OpenAlex e Gemini como alternativa automática quando não há GPU. |
 | RNF05 | **Dados fora do git.** `data/` e `cache/` não são versionados: quem clona gera os próprios dados. Para a VPS vai só a versão publicada exportada. |

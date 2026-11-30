@@ -35,7 +35,7 @@ O centro da dashboard são os **tópicos e a relação deles com os trabalhos**:
 
 | Ator | O que faz |
 |---|---|
-| Visitante | Abre `/dashboard/{sigla}`, explora tópicos, trabalhos e pesquisadores e busca por palavra. Inclui os participantes do questionário. |
+| Visitante | Abre `/dashboard/{sigla}`, explora tópicos e trabalhos e busca por palavra. Inclui os participantes do questionário. |
 | Administrador | Entra em `/admin`, configura, processa, revisa e publica. |
 | TEDE (sistema externo) | Fornece os registros por OAI-PMH. |
 | OpenAlex (sistema externo) | Fornece a classificação de tópicos (por API ou pelo classificador local) e as contagens mundiais por ano. |
@@ -47,7 +47,7 @@ O centro da dashboard são os **tópicos e a relação deles com os trabalhos**:
 |---|---|
 | Programa (`Program`) | Programa de pós-graduação. Uma coleção do TEDE pode ter tido nomes diferentes ao longo do tempo (ex.: "Mestrado Acadêmico em Nanociências" e depois "Programa de Pós-Graduação em Nanociências"); os nomes viram um único programa. |
 | Trabalho (`Work`) | Tese ou dissertação depositada no TEDE. |
-| Pesquisador(a) (`Researcher`) | Pessoa que aparece num trabalho como autor(a), orientador(a), coorientador(a) ou membro de banca. |
+| Pesquisador(a) (`Researcher`) | Pessoa que aparece num trabalho como autor(a), orientador(a) ou coorientador(a). A banca fica só como texto nos detalhes do trabalho. |
 | Tópico (`Topic`) | Tema encontrado pelo modelo de tópicos nos resumos de um programa. |
 | Tópico OpenAlex | Um dos 4.516 tópicos da classificação do OpenAlex, com hierarquia subfield, field e domain. |
 | Versão publicada (`Snapshot`) | Conjunto congelado das tabelas de apresentação que a dashboard lê. |

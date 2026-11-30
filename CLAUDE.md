@@ -6,7 +6,7 @@ Antes de qualquer código, leia nesta ordem: `docs/00_visao.md`, `docs/01_requis
 
 ## Repositórios de origem (somente leitura)
 
-`/home/lb/astas-minimal`, `/home/lb/astas-topicmodel` e `/home/lb/astas-interface`. Nunca altere esses repositórios. Abra qualquer DuckDB deles com `read_only=True`. O código é portado para cá, não importado de lá.
+`/home/lb/astas-minimal`, `/home/lb/astas-topicmodel` e `/home/lb/astas-interface`. Nunca altere esses repositórios. Abra qualquer DuckDB deles com `read_only=True`; aqui não se usa DuckDB, o banco é só o PostgreSQL. O código é portado para cá, não importado de lá.
 
 ## Regras
 
@@ -20,7 +20,7 @@ Antes de qualquer código, leia nesta ordem: `docs/00_visao.md`, `docs/01_requis
 ## Código
 
 - Simples, legível e de fácil manutenção. Sem comentários óbvios, sem lambdas rebuscadas.
-- Código e identificadores em inglês (`Program`, `Work`, `Researcher`). Documentação em português.
+- Código e identificadores em inglês (`Program`, `Paper`, `Researcher`). Documentação em português.
 - Toda ação relevante usa a função de log (ação, métrica e tempo).
 - Textos da interface só nos arquivos de tradução (PT e EN), curtos e diretos.
 - Se trocar uma solução por outra melhor, registre a antiga e o motivo em `docs/03_decisoes.md`.

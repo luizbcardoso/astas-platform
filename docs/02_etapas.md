@@ -10,6 +10,18 @@ As etapas são feitas na ordem, uma de cada vez, e o Luiz revisa cada uma antes 
 
 Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 
+## Fases do projeto (leia antes de qualquer etapa)
+
+| Fase | Situação | O que acontece |
+|---|---|---|
+| **1. Exploração e refinamento** | **atual** | Construir a plataforma e explorar os métodos (extração, modelos de tópicos, OpenAlex, literatura relacionada). O modelo e os tópicos **podem mudar** a cada execução: nada está congelado e nenhum questionário está aberto |
+| 2. Piloto | depois que o modelo estiver bom | O Luiz e o orientador usam a dashboard e um rascunho do formulário. Os ajustes voltam para a fase 1, se for preciso |
+| 3. Congelamento | depois do piloto e do parecer do CEP | Criar o formulário final, publicar a versão com os códigos T01..Tn fixos e travá-la (RF-A15) |
+| 4. Coleta | depois do congelamento | Enviar os links. A versão publicada não muda até o fim da coleta |
+| 5. Análise | depois da coleta | Painel qualitativo (RF-A16), cruzamento com as métricas, escrita |
+
+Os tópicos que a modelagem encontrar na fase 1 são a base do questionário, mas só viram o questionário na fase 3.
+
 **Caminho crítico para a coleta:** etapas 2, 3, 4, 5, 6, 7, 9 e 10.
 
 ## Etapa 0. Fundação

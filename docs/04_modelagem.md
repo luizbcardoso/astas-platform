@@ -19,7 +19,7 @@ flowchart LR
         D2(Explorar tópicos RF-D03/04)
         D3(Ver tópicos × trabalhos RF-D05)
         D4(Buscar o próprio tema RF-D06)
-        D5(Ver trabalho e pesquisador RF-D07/08)
+        D5(Ver trabalho RF-D07)
         D6(Abrir o questionário RF-D10)
     end
 
@@ -46,8 +46,8 @@ flowchart LR
 
 A proposta parte das ideias do Luiz (usuário, paper, topics, openalex_topics) com quatro ajustes:
 
-1. **`User` separado de `Researcher`.** `User` é só quem entra no `/admin`. `Researcher` é a pessoa que aparece nos metadados e não faz login. Misturar os dois criaria contas para centenas de pessoas que nunca vão entrar e misturaria dados pessoais com credenciais.
-2. **O papel fica na ligação, não na pessoa.** "Orientador" não é um tipo de pesquisador: a mesma pessoa é autora numa obra e orientadora em outra. A classe `Authorship` liga `Paper` a `Researcher` com o papel (`author`, `advisor`, `co_advisor`, `committee`) e a ordem. A pergunta "quem orientou fulano?" é respondida pelas obras dele, e cada obra pode ter um ou mais orientadores e coorientadores.
+1. **`User` separado de `Researcher`** (aprovado). `User` é só quem entra no `/admin`. `Researcher` é a pessoa que aparece nos metadados e não faz login. Misturar os dois criaria contas para centenas de pessoas que nunca vão entrar e misturaria dados pessoais com credenciais.
+2. **O papel fica na ligação, não na pessoa** (aprovado). "Orientador" não é um tipo de pesquisador: a mesma pessoa é autora numa obra e orientadora em outra. A classe `Authorship` liga `Paper` a `Researcher` com o papel (`author`, `advisor`, `co_advisor`) e a ordem. A banca **não** vira `Researcher`: não participou da construção do trabalho e não serve à autoavaliação. Os nomes da banca ficam só como texto nos detalhes do trabalho (`committee_names`). A pergunta "quem orientou fulano?" é respondida pelas obras dele, e cada obra pode ter um ou mais orientadores e coorientadores.
 3. **Uma obra pode ter mais de um tópico do OpenAlex.** O OpenAlex guarda até 3 tópicos por obra, cada um com uma nota, e marca o primeiro como `primary_topic`. O classificador devolve a mesma lista ordenada. Por isso `PaperOpenAlexTopic` guarda a posição (1 a 3) e a probabilidade: as comparações usam o principal, e as pegadas e tendências podem usar os 3, com peso.
 4. **Os tópicos locais pertencem a uma execução do modelo.** Cada execução gera os seus tópicos. A versão publicada aponta para uma execução, e é ela que a dashboard e o questionário usam. Uma obra pode ter peso em vários tópicos locais (o NMF dá pesos), e um deles é o principal.
 
@@ -56,7 +56,7 @@ classDiagram
     class User {
       email
       password_hash
-      role: admin
+      must_change_password
       last_login
     }
     class Program {
@@ -76,7 +76,8 @@ classDiagram
       defense_date
       title_pt / title_en (+source)
       abstract_pt / abstract_en (+source)
-      keywords_pt / keywords_en (+source)
+      keywords_pt / keywords_en (+source) [listas]
+      committee_names [texto]
       cnpq_area
       access
       funding
@@ -98,10 +99,9 @@ classDiagram
     class Researcher {
       name
       name_variants
-      description
     }
     class Authorship {
-      role: author | advisor | co_advisor | committee
+      role: author | advisor | co_advisor
       position
     }
     class TopicModelRun {
@@ -178,15 +178,22 @@ classDiagram
 - `media/fulltext/{handle}.md`;
 - `media/figures/{run_id}/...`.
 
-## 3. Onde ficam as métricas e os artefatos (proposta, em discussão)
+## 3. Onde ficam as métricas e os artefatos (decidido em 2026-11-30)
 
-| Tipo | Onde | Por quê |
-|---|---|---|
-| Métricas da execução e de cada tópico (coerência, diversidade, estabilidade, AMI…) | **PostgreSQL**, tabela `metric(run_id, scope, topic_id, name, value, params jsonb)` | São pequenas e precisam ser consultadas, comparadas entre execuções no admin, cruzadas com as notas humanas por tópico (RF-A16) e publicadas |
-| Artefatos grandes de cada execução (matriz obra × tópico, coordenadas do mapa, saídas brutas do modelo) | **Arquivos** em `data/runs/{run_id}/` (Parquet ou `.npy`) com `manifest.json` | Não cabem bem numa tabela e só são lidos para gerar figuras ou conferir |
-| Figuras e relatório | `media/figures/{run_id}/` (SVG e PNG) e relatório em HTML | Vão para a dissertação e o artigo |
-| CSV | **Exportado sob demanda** do PostgreSQL pelo relatório (RF-A12) | O CSV é formato de saída para o artigo, não de armazenamento: assim não existem duas cópias da mesma métrica |
-| Cache (respostas de API, saídas de LLM, embeddings, PDFs convertidos) | `cache/`, com o hash da entrada no nome | Pode ser apagado e regerado. Separar `cache/` de `data/` deixa claro o que é seguro apagar |
+**O PostgreSQL é o único banco** (sem DuckDB, D27).
+
+| Tipo | Onde |
+|---|---|
+| Métricas da execução e de cada tópico | tabela `metric(run_id, scope, topic_id, name, value, params jsonb)` |
+| Pesos obra × tópico, coordenadas do mapa 2D, facetas, cruzamento com o OpenAlex, tendências | tabelas próprias |
+| Embeddings (BGE-M3, SPECTER2) | colunas `vector` do pgvector. Também servem às buscas de trabalhos parecidos e de literatura relacionada (RF-A09) |
+| Respostas de API e de LLM | tabela de cache, com o hash da entrada como chave. Pode ser esvaziada e regerada |
+| PDF, Markdown extraído, figuras | `media/`, com o caminho relativo e o checksum no banco |
+| CSV | só exportação do relatório (RF-A12) |
+
+Decisões desta conversa:
+- **Palavras-chave:** listas dentro do trabalho, como vêm do TEDE. Agrupar palavras-chave entre trabalhos fica de fora, porque os tópicos já fazem esse papel.
+- **Pesquisador:** sem página própria na dashboard. Os nomes aparecem dentro do trabalho, que tem link para o TEDE.
 
 ## 4. Atividade do pipeline completo
 
