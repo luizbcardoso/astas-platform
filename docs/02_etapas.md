@@ -34,6 +34,7 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 - [ ] Conferência dos totais: 1085 obras no geral e 244 no PPGNano.
 
 ## Etapa 4. Corpus (RF-A05)
+- [x] Cópia de semente feita em 2026-11-30, em `data/seed/` (fora do git): 282 PDFs com `pdf_sha256.txt`, os 244 Markdown do Artigo 2 como linha de base de comparação e `pdf_downloads.csv`.
 - [ ] Dados estáticos: os PDFs não mudam depois do depósito. Os 282 PDFs já baixados (`astas-topicmodel/data/pdf`, 960 MB) entram como cache de desenvolvimento, com checksum conferido contra o TEDE; o download pelo sistema continua obrigatório para quem clona.
 - [ ] Banco de teste de extração: amostra estratificada de cerca de 30 PDFs (lote migrado de 2018, depósitos recentes, com e sem páginas de assinatura, teses longas com artigos anexados e algum escaneado, se houver).
 - [ ] Candidatos:

@@ -73,4 +73,6 @@ Depois da limpeza o WSL passou de 134 para 113 GB usados.
 
 Antes de apagar, conferimos que nenhum desses modelos usava a pasta `blobs` compartilhada do cache do Hugging Face. Os projetos pessoais ficaram intactos.
 
+Em 2026-11-30 o Luiz liberou espaço do lado do Windows: o C: passou de 34 GB para 92 GB livres. O `--set-sparse true` foi **recusado** pelo WSL ("suporte ao VHD esparso desabilitado devido à possível corrupção de dados"), e não forçamos com `--allow-unsafe`. O vhdx continua com 155,6 GB, mas não é urgente. Se for preciso, a compactação segura é feita com o WSL desligado, pelo `diskpart` (`select vdisk file=...`, `attach vdisk readonly`, `compact vdisk`, `detach vdisk`).
+
 O C: só recupera o espaço depois de compactar o vhdx, num PowerShell de administrador no Windows: `wsl --shutdown` e depois `wsl --manage <distro> --set-sparse true`.
