@@ -65,7 +65,10 @@ SUS, com 10 itens (Brooke, 1996). O escore é interpretado segundo Bangor et al.
 ### Bloco E, campos opcionais "Outros"
 Sugestões sobre a interface, tópico faltando, recomendações e comentários livres.
 
-### Análise (local, fora da plataforma; RNF08)
+### Piloto
+O piloto é feito pelo Luiz e pelo orientador, que são da equipe da pesquisa e não precisam de aprovação para isso, antes do parecer do CEP. Ele serve para testar o formulário, o fluxo dashboard → formulário e o painel de análise (RF-A16). As respostas do piloto ficam marcadas como piloto e não entram nos resultados. A versão final do questionário só é fechada depois do piloto e do parecer.
+
+### Análise (painel RF-A16, só na instância local; RNF08)
 
 | Análise | Uso |
 |---|---|

@@ -1,0 +1,54 @@
+# 06 Infraestrutura: Docker e GPU
+
+Data: 2026-11-29. Máquina: i7-13700, RTX A4000 com 16 GB (driver 597.16), WSL2 Ubuntu 26.04.
+
+## Situação em 2026-11-29
+
+| Item | Situação |
+|---|---|
+| Docker Engine | 29.10.1 (`docker-ce`), serviço ativo dentro do WSL |
+| Docker Compose | v5.8.1 |
+| Usuário `lb` no grupo `docker` | sim, mas a sessão aberta antes da instalação ainda não tem o grupo: precisa sair e entrar de novo no WSL (`wsl --shutdown` no Windows, ou abrir um terminal novo) |
+| GPU no WSL | `nvidia-smi` funciona fora do container |
+| NVIDIA Container Toolkit | **não instalado**. Sem ele, os containers não veem a GPU |
+
+## Comandos (precisam de sudo; o Luiz roda)
+
+Fonte: guia oficial de instalação do NVIDIA Container Toolkit (https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), consultado em 2026-11-29.
+
+```bash
+# 1. pré-requisitos
+sudo apt-get update && sudo apt-get install -y --no-install-recommends ca-certificates curl gnupg2
+
+# 2. repositório da NVIDIA
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | \
+  sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+  sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+  sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+
+# 3. instalar (versão fixada pelo guia)
+sudo apt-get update
+export NVIDIA_CONTAINER_TOOLKIT_VERSION=1.20.2-1
+sudo apt-get install -y \
+  nvidia-container-toolkit=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
+  nvidia-container-toolkit-base=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
+  libnvidia-container-tools=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
+  libnvidia-container1=${NVIDIA_CONTAINER_TOOLKIT_VERSION}
+
+# 4. ligar o runtime ao Docker e reiniciar
+sudo nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker
+```
+
+Depois, num terminal novo (para o grupo `docker` valer):
+
+```bash
+docker run --rm --gpus all ubuntu nvidia-smi
+```
+
+Se esse comando mostrar a A4000, a GPU funciona dentro dos containers e a etapa 2 pode começar. O resultado é registrado aqui.
+
+## Ollama
+
+O Ollama roda fora do Docker, no próprio WSL (`localhost:11434`), já com `qwen3:14b`. O worker dentro do container acessa o Ollama pelo endereço do host. Os detalhes ficam para a etapa 2.

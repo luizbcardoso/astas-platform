@@ -29,6 +29,7 @@ Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 | RF-A12 | Relatórios | Uma página de relatório por execução e por programa, com todos os gráficos e tabelas. Exporta em HTML, CSV e figuras SVG/PNG, para a dissertação e o artigo. | M |
 | RF-A13 | Etapas (jobs) | Cada etapa roda como um job, um de cada vez, com estado, log ao vivo, métricas e tempo, e pode ser cancelada. Os mesmos jobs rodam também pela linha de comando. | M |
 | RF-A14 | Revisão | Unir pesquisadores(as) duplicados(as), preencher descrições e conferir as variações de nome dos programas. | M |
+| RF-A16 | Análise qualitativa | Painel para importar as respostas do questionário (CSV exportado do formulário, sem dados pessoais) e gerar a análise: mediana e parte de 4 e 5 por item e por tópico, "nenhum representa", alfa de Krippendorff, Kruskal-Wallis por vínculo e por área, escore SUS e Spearman entre a nota humana e as métricas de cada tópico. Gera gráficos e um texto de resultados e conclusão, escrito à mão ou rascunhado por LLM **local** (Ollama) e sempre revisável. Separa piloto e coleta. Exporta relatório (HTML, CSV, SVG/PNG). | M |
 | RF-A15 | Publicação | Gera a versão publicada de um programa, com manifesto de reprodutibilidade. Permite publicar e despublicar (sem versão publicada a página responde 404), voltar a uma versão anterior e exportar a versão para outra instância, a VPS. | M |
 
 ## Visão 2: Dashboard pública por programa
@@ -58,7 +59,7 @@ Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 | RNF05 | **Dados fora do git.** `data/` e `cache/` não são versionados: quem clona gera os próprios dados. Para a VPS vai só a versão publicada exportada. |
 | RNF06 | **FUSE UI.** Os componentes e tokens são usados como vêm da biblioteca. O que ela não oferece fica sem gambiarra, e a falta é registrada em `docs/03_decisoes.md`. A animação respeita `prefers-reduced-motion`. |
 | RNF07 | **Celular e computador.** Telas conferidas em 360, 768 e 1280 px, claro e escuro, PT e EN. Nada depende de passar o mouse. |
-| RNF08 | **Privacidade.** A parte pública não tem login, cookies nem log de acesso. O painel usa cookie de sessão `HttpOnly`, `Secure` e `SameSite=Strict`, e a senha é guardada com argon2. As respostas do questionário nunca entram na plataforma. |
+| RNF08 | **Privacidade.** A parte pública não tem login, cookies nem log de acesso. O painel usa cookie de sessão `HttpOnly`, `Secure` e `SameSite=Strict`, e a senha é guardada com argon2. As respostas do questionário entram só na instância local do administrador (RF-A16): nunca na versão publicada, nunca exportadas para a VPS, nunca enviadas a API externa (o rascunho por IA usa só o LLM local). Ao fim da coleta ficam guardadas como o CEP define. |
 | RNF09 | **Segredos** só no `.env`. O repositório traz apenas `.env.example`. |
 | RNF10 | **Textos da interface** só nos arquivos de tradução, curtos e diretos. |
 | RNF11 | **Reprodutibilidade.** Cada execução e cada versão publicada registram sementes, versões, modelos, hashes das entradas e a máquina. |

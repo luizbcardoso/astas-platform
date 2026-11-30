@@ -22,7 +22,8 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 - [x] 1.4 Lista de referências com a situação de cada uma (`docs/referencias.md`).
 
 ## Etapa 2. Infraestrutura mínima
-- [ ] Docker Desktop com a GPU visível no WSL.
+- [x] Docker Engine 29.10.1 e Compose v5.8.1 instalados no WSL (2026-11-29).
+- [ ] NVIDIA Container Toolkit e teste de GPU num container (precisa de sudo, comandos em `docs/06_infra_gpu.md`).
 - [ ] Compose com PostgreSQL, API (FastAPI), web (Vue 3 com FUSE UI pela CLI) e worker com perfil GPU.
 - [ ] Migrações dos esquemas `work` e `pub`, fila de jobs, login do administrador no caminho oculto e comando que cria o primeiro usuário.
 - [ ] CI com lint, testes e build.
@@ -55,8 +56,8 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 
 ## Etapa 11. Questionário v2
 - [ ] Formulário.
-- [ ] Piloto com 2 ou 3 pessoas.
-- [ ] Notebook de análise local.
+- [ ] Painel de análise qualitativa no admin (RF-A16), com gráficos e texto manual ou por LLM local.
+- [ ] Piloto com o Luiz e o orientador; versão final do questionário depois do piloto e do parecer do CEP.
 - [ ] Texto de emenda ao CEP, se a mudança for substancial.
 
 ## Etapa 12. Exportação para a VPS e repositório público
