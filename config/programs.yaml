@@ -6,6 +6,7 @@
 programs:
   - collection: "280"
     slug: ppgnano
+    logo: brand/programs/ppgnano.svg
     acronym: PPGNano
     name_pt: Programa de Pós-Graduação em Nanociências
     name_en: Graduate Program in Nanosciences

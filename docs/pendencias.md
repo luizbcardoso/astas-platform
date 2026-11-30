@@ -33,6 +33,12 @@ Atualizado em 2026-11-30.
   - licença MIT;
   - documentação enxuta (D32).
 
+## Em discussão (interface)
+
+1. **Rede do trabalho:** o FUSE não tem componente de grafo. Opções: biblioteca dedicada só para isso, com as cores dos tokens do FUSE, ou substituir pela lista de parecidos com o mapa 2D destacado.
+2. **Navegação inferior no celular:** o FUSE não tem barra inferior. Opções: montar a barra com componentes do FUSE (Button, ícones) num contêiner fixo, ou ficar com Navbar e Sheet.
+3. **Protótipo antes do pipeline:** montar as 4 seções com os dados do Artigo 2 (já disponíveis) para validar a navegação cedo.
+
 ## A conferir
 
 ### Técnico (antes de implementar)
