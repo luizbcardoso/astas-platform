@@ -42,7 +42,7 @@ A base é o instrumento enviado ao CEP (blocos A a E), com duas mudanças:
 
 ### Bloco A, perfil (sem identificação)
 - Vínculo: discente de mestrado, discente de doutorado, egresso(a), docente orientador(a) ou coorientador(a).
-- Área de formação de base (lista do edital, com a opção "Outra").
+- Área de formação de base: a união das listas de mestrado e doutorado do edital do PPGNano, mais "Outra (áreas afins)". A lista está em `config/areas_formacao.yaml`, com a fonte.
 - Tempo de vínculo.
 - Função na coordenação ou no colegiado: sim, não ou prefiro não informar.
 
@@ -64,6 +64,9 @@ SUS, com 10 itens (Brooke, 1996). O escore é interpretado segundo Bangor et al.
 
 ### Bloco E, campos opcionais "Outros"
 Sugestões sobre a interface, tópico faltando, recomendações e comentários livres.
+
+### Situação no CEP (2026-11-30)
+Os documentos da pendência (termo de confidencialidade e autorização da coordenação) foram assinados e reenviados pelo Luiz. O projeto aguarda o parecer. O questionário só é enviado aos participantes depois da aprovação.
 
 ### Piloto
 O piloto é feito pelo Luiz e pelo orientador, que são da equipe da pesquisa e não precisam de aprovação para isso, antes do parecer do CEP. Ele serve para testar o formulário, o fluxo dashboard → formulário e o painel de análise (RF-A16). As respostas do piloto ficam marcadas como piloto e não entram nos resultados. A versão final do questionário só é fechada depois do piloto e do parecer.
