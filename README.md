@@ -4,7 +4,7 @@
 
 Dissertação de mestrado de Luiz Batista Cardoso, Programa de Pós-Graduação em Nanociências (PPGNano), Universidade Franciscana (UFN).
 
-> **Estado:** etapa 0 (fundação). O plano completo está em [docs/02_etapas.md](docs/02_etapas.md).
+> **Estado:** etapa 1 (requisitos e modelagem). O plano completo está em [docs/02_etapas.md](docs/02_etapas.md).
 
 ## Como funciona
 
@@ -37,6 +37,9 @@ flowchart LR
 | [01_requisitos.md](docs/01_requisitos.md) | Requisitos funcionais e não funcionais |
 | [02_etapas.md](docs/02_etapas.md) | Plano por etapas |
 | [03_decisoes.md](docs/03_decisoes.md) | Decisões e motivos |
+| [04_modelagem.md](docs/04_modelagem.md) | Diagramas (casos de uso, domínio, banco, pipeline, implantação) |
+| [05_verificacao.md](docs/05_verificacao.md) | Verificação quantitativa e qualitativa |
+| [referencias.md](docs/referencias.md) | Referências com DOI |
 | [notas/openalex_ausencia.md](docs/notas/openalex_ausencia.md) | Períodos sem registros no OpenAlex |
 
 ## Origem

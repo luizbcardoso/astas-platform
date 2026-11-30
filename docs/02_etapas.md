@@ -1,75 +1,63 @@
 # 02 Etapas
 
-Execute na ordem. Cada etapa termina com um commit e com a revisão do Luiz antes da próxima. Marque com [x] ao concluir.
+Versão 2, de 2026-11-29, que segue o plano aprovado (`docs/plano_aprovado_2026-11-29.md`).
+
+As etapas são feitas na ordem, uma de cada vez, e o Luiz revisa cada uma antes da seguinte. Cada etapa fecha com:
+- um commit;
+- um `docs/NN_etapa.md` com data, versões, máquina, decisões, falhas e soluções;
+- uma entrada em `docs/03_decisoes.md`;
+- as fontes novas em `docs/referencias.md`.
+
+Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
+
+**Caminho crítico para a coleta:** etapas 2, 3, 4, 5, 6, 7, 9 e 10.
 
 ## Etapa 0. Fundação
+- [x] Visão, requisitos v1, plano, decisões, nota sobre ausência no OpenAlex, `.env.example` e dicionário dos programas (rascunho).
 
-- [x] 0.1 Visão, requisitos, plano e registro de decisões (`docs/00` a `docs/03`).
-- [x] 0.2 Nota sobre a ausência de registros no OpenAlex para o artigo final (`docs/notas/openalex_ausencia.md`).
-- [x] 0.3 `.env.example`, `.gitignore` e rascunho do dicionário dos programas (`config/programs.yaml`).
+## Etapa 1. Requisitos e modelagem
+- [x] 1.1 Requisitos v2 nas duas visões (`docs/01_requisitos.md`).
+- [x] 1.2 Diagramas: casos de uso, domínio, banco, atividade, sequência, implantação, estudo do modelo, ponte com a OpenAlex e questionário (`docs/04_modelagem.md`).
+- [x] 1.3 Método das duas frentes de verificação e algoritmo da literatura relacionada (`docs/05_verificacao.md`).
+- [x] 1.4 Lista de referências com a situação de cada uma (`docs/referencias.md`).
 
-## Etapa 1. Modelagem de software
+## Etapa 2. Infraestrutura mínima
+- [ ] Docker Desktop com a GPU visível no WSL.
+- [ ] Compose com PostgreSQL, API (FastAPI), web (Vue 3 com FUSE UI pela CLI) e worker com perfil GPU.
+- [ ] Migrações dos esquemas `work` e `pub`, fila de jobs, login do administrador no caminho oculto e comando que cria o primeiro usuário.
+- [ ] CI com lint, testes e build.
 
-- [ ] 1.1 Diagrama de casos de uso (visitante e administrador).
-- [ ] 1.2 Modelo de domínio (classes `Program`, `Work`, `Researcher`, `Topic`, `OpenAlexTopic`, `Snapshot`, `Job` e associações).
-- [ ] 1.3 Modelo relacional do PostgreSQL (tabelas, chaves e índices), separando dados de trabalho e versão publicada.
-- [ ] 1.4 Diagramas de sequência: rodar uma etapa pelo painel e abrir `/{sigla}`.
-- [ ] 1.5 Diagrama de implantação (containers, portas, GPU, túnel).
+## Etapa 3. Programas, extração e carga (RF-A02 a A04, A14)
+- [ ] Coletor das páginas da UFN e do TEDE: dicionário dos 5 programas e lista de áreas de formação do edital do PPGNano.
+- [ ] Porte do pipeline do `astas-minimal`, com coleta completa e incremental.
+- [ ] Conferência dos totais: 1085 obras no geral e 244 no PPGNano.
 
-## Etapa 2. Pesquisa dos programas
+## Etapa 4. Corpus (RF-A05)
+- [ ] Comparar pymupdf4llm e Docling num subconjunto.
+- [ ] Extrair introdução, conclusão e corpo.
+- [ ] Traduzir o inglês que falta.
+- [ ] Gerar os embeddings em cache.
 
-- [ ] 2.1 Coletor das páginas da UFN e do TEDE: nome oficial, sigla, descrição, data de criação, níveis (mestrado, doutorado) e site.
-- [ ] 2.2 Dicionário final dos cinco programas, com fonte e data de cada informação, e as variações de nome por coleção.
-- [ ] 2.3 Registros com nome de programa que não bate com a coleção (ex.: um registro da coleção 450 com o nome "Ciências da Saúde e da Vida") listados para revisão.
+## Etapa 5. Modelo definitivo (RF-A06, A11)
+- [ ] Reproduzir o NMF K=10 do Artigo 2.
+- [ ] Testar os candidatos: BERTopic k-means, vetores combinados e variante hierárquica.
+- [ ] Aplicar a regra v2, as checagens independentes e congelar o modelo.
 
-## Etapa 3. Infraestrutura
+## Etapa 6. Rótulos e facetas (RF-A07)
 
-- [ ] 3.1 Estrutura do repositório (`api/`, `web/`, `worker/`, `deploy/`), Docker Compose com PostgreSQL, API, web e worker.
-- [ ] 3.2 Migrações do banco a partir do modelo da etapa 1.
-- [ ] 3.3 Login do administrador, caminho oculto e comando de criação do primeiro usuário.
-- [ ] 3.4 Frontend Vue 3 com FUSE UI instalado pela CLI oficial, i18n PT/EN e tema claro e escuro.
-- [ ] 3.5 CI no GitHub Actions (lint, testes e build das imagens).
+## Etapa 7. OpenAlex e tendências (RF-A08, A10)
 
-## Etapa 4. Coleta e carga no worker
+## Etapa 8. Literatura relacionada (RF-A09)
 
-- [ ] 4.1 Portar coleta, limpeza, deduplicação e carga do `astas-minimal` para o PostgreSQL, com os mesmos testes.
-- [ ] 4.2 Fila de etapas no próprio PostgreSQL, com estado, log e métricas visíveis no painel.
-- [ ] 4.3 Conferir que os totais batem com o `astas-minimal` (1085 trabalhos, 244 do PPGNano).
+## Etapa 9. Relatórios e publicação (RF-A12, A15)
 
-## Etapa 5. Estudo dos tópicos
+## Etapa 10. Dashboard pública (RF-D01 a D11)
 
-- [ ] 5.1 Reproduzir o NMF K=10 do PPGNano e conferir com o Artigo 2 (mesmos tópicos e atribuições).
-- [ ] 5.2 Levantamento dos métodos atuais (BERTopic, TopicGPT e variantes, hierarquias por LLM, alinhamento com o OpenAlex) com fontes.
-- [ ] 5.3 Rodar os candidatos nos cinco programas com as métricas do Artigo 2, e escolher K por programa.
-- [ ] 5.4 Rótulos e subtópicos por LLM com evidência (Qwen3 14B local, Gemini Flash como alternativa).
-- [ ] 5.5 Relatório da comparação e decisão do modelo principal (`docs/`).
+## Etapa 11. Questionário v2
+- [ ] Formulário.
+- [ ] Piloto com 2 ou 3 pessoas.
+- [ ] Notebook de análise local.
+- [ ] Texto de emenda ao CEP, se a mudança for substancial.
 
-## Etapa 6. OpenAlex
-
-- [ ] 6.1 Classificador do OpenAlex na GPU, com a API como alternativa.
-- [ ] 6.2 Contagens mundiais por ano e ligação entre os tópicos locais e os do OpenAlex.
-- [ ] 6.3 Análise dos períodos sem registros relevantes (nota para o artigo).
-
-## Etapa 7. Publicação
-
-- [ ] 7.1 Geração da versão publicada por programa, com manifesto de reprodutibilidade.
-- [ ] 7.2 API pública somente leitura sobre a versão publicada, com 404 para sigla desconhecida.
-
-## Etapa 8. Dashboard pública
-
-- [ ] 8.1 Visão geral, tópicos, página do tópico, tópicos × trabalhos e local × global.
-- [ ] 8.2 Busca, página do trabalho, página do(a) pesquisador(a) e Sobre.
-- [ ] 8.3 Capturas em 360, 768 e 1280 px, nos dois temas e nos dois idiomas, comparando celular e computador.
-
-## Etapa 9. Painel administrativo
-
-- [ ] 9.1 Fonte do TEDE, programas, processamento, revisão, publicação e IA (RF22 a RF27).
-
-## Etapa 10. Testes e implantação
-
-- [ ] 10.1 Teste de carga (160 acessos) e teste em celular real.
-- [ ] 10.2 Implantação na VPS substituindo o `astas-interface` em astas.overclk.tech, com o questionário apontando para `/ppgnano`.
-
-## Etapa 11. Repositório público
-
-- [ ] 11.1 README com tutorial completo, CONTRIBUTING, modelos de issue e de pull request, e licença (escolha do Luiz).
+## Etapa 12. Exportação para a VPS e repositório público
+- [ ] README com tutorial, CONTRIBUTING e licença.

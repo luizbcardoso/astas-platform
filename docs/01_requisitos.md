@@ -1,70 +1,67 @@
 # 01 Requisitos
 
-Data: 2026-11-29. Cada requisito tem um identificador fixo, usado no plano (`docs/02_etapas.md`), nos commits e nos testes. A prioridade é **M** (obrigatório na versão final) ou **D** (desejável).
+Versão 2, de 2026-11-29. Substitui a versão 1 do mesmo dia: o motivo está em `docs/03_decisoes.md`, D11. A forma segue a recomendação de requisitos identificados, descritos e verificáveis (ISO/IEC/IEEE 29148; PRESSMAN; MAXIM; SOMMERVILLE; ver `docs/referencias.md`).
 
-## Funcionais: dashboard pública
+A plataforma tem **duas visões**:
 
-| ID | Requisito | P |
-|---|---|---|
-| RF01 | A dashboard de cada programa fica em `/{sigla}` (ex.: `/ppgnano`). Sigla desconhecida ou programa não publicado responde 404. A raiz `/` lista os programas publicados. | M |
-| RF02 | **Visão geral:** trabalhos publicados, dissertações e teses, primeiro e último ano, distribuição por ano, número de orientadores, parte com resumo em inglês e parte em acesso aberto. | M |
-| RF03 | **Tópicos:** lista dos tópicos do programa com número, rótulo, termos principais, número de trabalhos e evolução no tempo. | M |
-| RF04 | **Página do tópico:** termos, subtópicos, trabalhos mais representativos, evolução local por ano e correspondência com os tópicos do OpenAlex (topic, subfield, field). | M |
-| RF05 | **Tópicos × trabalhos:** uma visualização da relação entre tópicos e trabalhos ao longo do tempo (ex.: matriz ano × tópico ou mapa 2D dos trabalhos coloridos por tópico). | M |
-| RF06 | **Local × global:** para cada tópico, a produção do programa ao lado da produção mundial no OpenAlex por ano, com o aviso de que o OpenAlex não cobre toda a literatura (`docs/notas/openalex_ausencia.md`). | M |
-| RF07 | **Busca:** uma palavra ou frase procurada em títulos, resumos, palavras-chave e nomes, mostrando em quais tópicos e trabalhos aparece, sem diferenciar acentos. | M |
-| RF08 | **Página do trabalho:** título, autor(a), orientação, ano, tipo, resumo, palavras-chave, tópicos com peso, tópicos do OpenAlex, trabalhos parecidos e link para o TEDE. | M |
-| RF09 | **Página do(a) pesquisador(a):** nome, descrição (vazia até ser preenchida no painel), papéis, trabalhos, tópicos relacionados e programas. | M |
-| RF10 | Interface em português e inglês, com o idioma original de cada texto indicado e as traduções por IA marcadas. | M |
-| RF11 | Tema claro e escuro, seguindo o aparelho, com botão para trocar. | M |
-| RF12 | Botão "Responder questionário" com link configurável por programa (aparece só se houver link). | M |
-| RF13 | Página Sobre curta: o que é o ASTAS, de onde vêm os dados e créditos. | M |
+1. **Painel administrativo**, com login e endereço oculto. Gera tudo: coleta, limpeza, tópicos, OpenAlex, métricas, relatórios e publicação.
+2. **Dashboard pública por programa**, sem login. Mostra só a versão publicada, e o PPGNano é o caso de uso.
 
-## Funcionais: painel administrativo
+**Fluxo completo:** o administrador roda o pipeline no painel, confere o relatório e publica. A URL pública fica pronta, o administrador cola o link do formulário e envia a URL aos participantes, que respondem no formulário.
 
-| ID | Requisito | P |
-|---|---|---|
-| RF20 | O painel fica num caminho definido no `.env` (`ADMIN_PATH`), sem link em nenhuma página pública. Qualquer outro caminho de administração responde 404. | M |
-| RF21 | Login com usuário e senha. O primeiro administrador é criado por comando na instalação; não há cadastro público. | M |
-| RF22 | **Fonte do TEDE:** configurar a URL do OAI-PMH e o `metadataPrefix`, e testar a conexão (verbo `Identify`). | M |
-| RF23 | **Programas:** ver os cinco programas do dicionário, editar sigla, nomes, descrição, data de criação, site e link do questionário, e escolher quais são processados e publicados. | M |
-| RF24 | **Processamento:** disparar as etapas (coleta, limpeza, carga, tópicos, OpenAlex, LLM, publicação), uma de cada vez, e ver estado, tempo, métricas e log de cada execução. | M |
-| RF25 | **Revisão:** unir pesquisadores(as) duplicados(as), preencher descrições, revisar rótulos de tópicos e conferir as variações de nome dos programas. | M |
-| RF26 | **Publicação:** gerar uma versão publicada (snapshot) por programa, ver as anteriores e voltar a uma delas. A dashboard só lê a versão publicada. | M |
-| RF27 | **IA:** escolher o provedor de LLM (Ollama local ou Gemini) e a rota do classificador do OpenAlex (GPU local ou API), e testar se estão disponíveis. | M |
+Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 
-## Funcionais: processamento
+## Visão 1: Painel administrativo
 
-| ID | Requisito | P |
-|---|---|---|
-| RF30 | Coleta OAI-PMH completa ou incremental, com conferência do total contra a página web do TEDE (regras do `astas-minimal`). | M |
-| RF31 | Limpeza, normalização de nomes e deduplicação (regras do `astas-minimal`). | M |
-| RF32 | Cada trabalho pertence ao programa da sua coleção do TEDE. Os nomes históricos do programa (`dc.publisher.program`) são unificados pelo dicionário, e os registros cujo nome não bate com a coleção vão para revisão. | M |
-| RF33 | Coletor das descrições e datas de criação dos programas a partir das páginas da UFN e do TEDE, guardando a fonte e a data da coleta para revisão. | M |
-| RF34 | Modelagem de tópicos por programa. O NMF com K=10 sobre os resumos em inglês é a referência do PPGNano e deve reproduzir o Artigo 2. Os outros programas usam o mesmo procedimento de escolha de K. | M |
-| RF35 | Estudo de métodos novos ao lado do NMF (ex.: BERTopic com bge-m3, rótulos e hierarquia por LLM, alinhamento com os subtopics do OpenAlex), comparados com as mesmas métricas. Um método só substitui a referência com o motivo registrado. | M |
-| RF36 | Rótulo de cada tópico gerado por LLM a partir dos termos e dos trabalhos representativos, com a evidência guardada e revisão no painel. | M |
-| RF37 | Classificação de cada trabalho nos tópicos do OpenAlex pelo classificador local na GPU, com a API como alternativa automática. | M |
-| RF38 | Contagens mundiais por ano no OpenAlex para cada tópico do OpenAlex ligado a um tópico local, com o registro dos períodos sem trabalhos relevantes. | M |
-| RF39 | Tradução por IA dos títulos e palavras-chave em inglês que faltam, com cache versionado. | M |
-| RF40 | Trabalhos parecidos por similaridade de embeddings. | M |
-| RF41 | Facetas por LLM (nanossistema, aplicação, método), como no notebook 09 do `astas-topicmodel`. | D |
+| ID | Requisito | Descrição | P |
+|---|---|---|---|
+| RF-A01 | Acesso | Login com usuário e senha no caminho `ADMIN_PATH` do `.env`, com sessão em cookie `HttpOnly`. O primeiro administrador é criado por comando, sem cadastro público. Qualquer outro caminho de administração responde 404. | M |
+| RF-A02 | Fonte e programas | URL do OAI-PMH e `metadataPrefix` configuráveis, com teste de conexão (`Identify`). O dicionário fixo traz os 5 PPGs da UFN: coleção, sigla, nomes históricos, descrição, data de criação, site e link do questionário. O administrador marca quais programas são processados e quais são publicados. | M |
+| RF-A03 | Extração otimizada | Coleta completa na primeira vez e incremental depois (`from=` com a data da última coleta). Cada página fica em cache para retomar uma coleta interrompida. O total é conferido com o `completeListSize` e com a contagem da página web. Mostra progresso, tempo e quantos registros são novos, alterados ou iguais. | M |
+| RF-A04 | Limpeza e carga | Regras do Artigo 1: nomes, idioma dos resumos, palavras-chave, datas, deduplicação e ano tirado da capa. Cada correção fica registrada em auditoria. O banco recebe só os programas escolhidos, e o registro cujo nome de programa não bate com a coleção vai para revisão. | M |
+| RF-A05 | Textos completos | Baixa os PDFs, converte para Markdown e extrai introdução, conclusão e corpo. Traduz por LLM só o inglês que falta. Tudo fica em cache, e só o que mudou é processado de novo. | M |
+| RF-A06 | Modelagem configurável | O administrador escolhe o modelo, a entrada (resumo EN, resumo PT, texto completo ou vetores combinados), o K ou o tamanho mínimo, as sementes e as regras do vocabulário. O padrão é o modelo definitivo da etapa 5. Usa a GPU quando ela existe, e cada execução fica salva com parâmetros, versões e sementes. | M |
+| RF-A07 | Rótulos e facetas | Um LLM escreve o rótulo de cada tópico a partir de até 15 títulos; o padrão é Ollama local, com Gemini como alternativa. Cada trabalho recebe facetas (nanossistema, aplicação e métodos), cada uma com a evidência citada do texto. O administrador pode editar os rótulos. Cada tópico ganha um código estável (T01, T02…). | M |
+| RF-A08 | Classificação OpenAlex | Classificador v2 na GPU, em 8 bits, com a API como alternativa automática. Guarda os 3 tópicos principais com as probabilidades e a hierarquia Domain, Field, Subfield e Topic. Quando as duas rotas rodam, mostra a concordância entre elas. | M |
+| RF-A09 | Literatura relacionada | Encontra, para cada tópico local e para cada trabalho, os artigos mais relacionados da literatura mundial e diz por que cada um foi escolhido. O algoritmo está em `docs/05_verificacao.md`. | M |
+| RF-A10 | Comparação e tendências | Cruzamento nos quatro níveis da hierarquia, pegadas, AMI por nível, séries anuais no mundo e no Brasil e tendência de cada linha (sobe ou desce). Inclui a análise de ausência com teste de sensibilidade (`docs/notas/openalex_ausencia.md`). | M |
+| RF-A11 | Verificação quantitativa | Métricas de cada execução, globais e por tópico (`docs/05_verificacao.md`). Compara execuções e aplica a regra de escolha v2 do Artigo 2. | M |
+| RF-A12 | Relatórios | Uma página de relatório por execução e por programa, com todos os gráficos e tabelas. Exporta em HTML, CSV e figuras SVG/PNG, para a dissertação e o artigo. | M |
+| RF-A13 | Etapas (jobs) | Cada etapa roda como um job, um de cada vez, com estado, log ao vivo, métricas e tempo, e pode ser cancelada. Os mesmos jobs rodam também pela linha de comando. | M |
+| RF-A14 | Revisão | Unir pesquisadores(as) duplicados(as), preencher descrições e conferir as variações de nome dos programas. | M |
+| RF-A15 | Publicação | Gera a versão publicada de um programa, com manifesto de reprodutibilidade. Permite publicar e despublicar (sem versão publicada a página responde 404), voltar a uma versão anterior e exportar a versão para outra instância, a VPS. | M |
+
+## Visão 2: Dashboard pública por programa
+
+| ID | Requisito | Descrição | P |
+|---|---|---|---|
+| RF-D01 | Endereço | `/{sigla}` mostra só a versão publicada. Sigla desconhecida ou programa sem versão publicada respondem 404. A raiz lista os programas publicados. | M |
+| RF-D02 | Visão geral | Trabalhos publicados, dissertações e teses, distribuição por ano, orientadores, coorientação e acesso aberto. Os números ficam escritos, sem depender de passar o mouse. | M |
+| RF-D03 | Catálogo de tópicos | T01 a Tn, cada um com rótulo, termos, número de trabalhos, área e evolução no tempo. O código aparece em todas as telas, porque é ele que liga a resposta do formulário ao tópico. | M |
+| RF-D04 | Página do tópico | Termos, trabalhos representativos, facetas e evolução. Inclui o bloco "Local × Mundo" (Domain, Field, Subfield e Topic; tendência no mundo e no Brasil; aviso de cobertura) e a literatura mundial relacionada. | M |
+| RF-D05 | Tópicos × trabalhos | Mapa 2D dos trabalhos, coloridos pelo tópico, e matriz ano × tópico. Tocar num ponto abre o trabalho. | M |
+| RF-D06 | Busca | Por palavra em título, resumo, palavras-chave e nomes, sem diferenciar acentos. Mostra em quais tópicos o termo aparece, para o participante encontrar o próprio tema. | M |
+| RF-D07 | Página do trabalho | Metadados, tópicos com peso, tópicos da OpenAlex, trabalhos parecidos do programa, literatura mundial relacionada e link para o TEDE. | M |
+| RF-D08 | Pesquisador(a) | Papéis, trabalhos e tópicos relacionados. A descrição fica vazia até ser preenchida no painel. | M |
+| RF-D09 | Como foi feito | Uma página curta com a origem dos dados, o modelo, as métricas principais em linguagem simples e os limites. | M |
+| RF-D10 | Questionário | Botão "Avaliar o sistema", com o link colado no painel. O botão só aparece quando há link. | M |
+| RF-D11 | Idioma e tema | PT e EN, com traduções por IA marcadas, tema claro e escuro. Conferida no celular e no computador. | M |
 
 ## Não funcionais
 
 | ID | Requisito |
 |---|---|
-| RNF01 | **Docker primeiro.** `docker compose up -d` sobe banco, API, frontend e worker. As portas e os segredos ficam no `.env`. |
-| RNF02 | **Banco PostgreSQL** (container oficial), com migrações versionadas. |
-| RNF03 | **Dashboard leve:** ela não usa GPU nem modelo; só lê a versão publicada. Meta: p95 abaixo de 1 s com 160 acessos simultâneos (mesma meta do `astas-interface`). |
-| RNF04 | **Processamento:** exige GPU NVIDIA ou APIs externas. A GPU é preferida, porque o volume de chamadas às APIs é grande. Sem GPU, o classificador usa a API do OpenAlex e o LLM usa o Gemini. Testado numa RTX A4000 com 16 GB. |
-| RNF05 | **Design FUSE UI:** os componentes e tokens do FUSE UI são usados como vêm da biblioteca, sem sobrescrever o estilo deles. O CSS próprio cobre só o layout. |
-| RNF06 | **Celular e computador:** cada tela é conferida em 360, 768 e 1280 px, nos temas claro e escuro, em PT e EN, comparando as capturas. Nada depende de passar o mouse. |
-| RNF07 | **Privacidade:** a parte pública não usa login, cookies nem log de acesso. O painel usa cookie de sessão `HttpOnly`, `Secure` e `SameSite=Strict`, e a senha é guardada com argon2. |
-| RNF08 | **Segredos** (chaves do OpenAlex e do Gemini, senha do banco) só no `.env`, que fica fora do git. O repositório traz apenas o `.env.example`. |
-| RNF09 | **Textos:** nenhum texto da interface fica fixo no código; todos vêm dos arquivos de tradução. Textos curtos e diretos. |
-| RNF10 | **Reprodutibilidade:** cada versão publicada registra sementes, versões das bibliotecas e modelos, hashes das entradas e a máquina usada. |
-| RNF11 | **Log** de cada ação relevante com ação, métrica e tempo. |
-| RNF12 | **Código simples:** Python 3.12 e TypeScript, sem comentários óbvios, testes nas regras do processamento e CI no GitHub (lint, testes e build). |
-| RNF13 | **Documentação:** README com tutorial de instalação, um arquivo por etapa em `docs/` e diagramas em Mermaid. |
-| RNF14 | **Créditos:** o rodapé diz "Desenvolvido por Luiz Batista Cardoso · design com FUSE UI, da Overclock". |
+| RNF01 | **Docker primeiro.** `docker compose up -d` sobe banco, API, web e worker. Portas e segredos ficam no `.env`. |
+| RNF02 | **PostgreSQL** em container oficial, com migrações versionadas. As tabelas de trabalho ficam separadas das tabelas da versão publicada. |
+| RNF03 | **Dashboard leve.** Não usa GPU nem modelo: só lê a versão publicada. Meta: p95 abaixo de 1 s com 160 acessos simultâneos. |
+| RNF04 | **Geração.** GPU NVIDIA preferida (testado numa RTX A4000 com 16 GB), com API do OpenAlex e Gemini como alternativa automática quando não há GPU. |
+| RNF05 | **Dados fora do git.** `data/` e `cache/` não são versionados: quem clona gera os próprios dados. Para a VPS vai só a versão publicada exportada. |
+| RNF06 | **FUSE UI.** Os componentes e tokens são usados como vêm da biblioteca. O que ela não oferece fica sem gambiarra, e a falta é registrada em `docs/03_decisoes.md`. A animação respeita `prefers-reduced-motion`. |
+| RNF07 | **Celular e computador.** Telas conferidas em 360, 768 e 1280 px, claro e escuro, PT e EN. Nada depende de passar o mouse. |
+| RNF08 | **Privacidade.** A parte pública não tem login, cookies nem log de acesso. O painel usa cookie de sessão `HttpOnly`, `Secure` e `SameSite=Strict`, e a senha é guardada com argon2. As respostas do questionário nunca entram na plataforma. |
+| RNF09 | **Segredos** só no `.env`. O repositório traz apenas `.env.example`. |
+| RNF10 | **Textos da interface** só nos arquivos de tradução, curtos e diretos. |
+| RNF11 | **Reprodutibilidade.** Cada execução e cada versão publicada registram sementes, versões, modelos, hashes das entradas e a máquina. |
+| RNF12 | **Log** de cada ação relevante, com ação, métrica e tempo. |
+| RNF13 | **Documentação.** Um arquivo por etapa em `docs/`, diagramas em Mermaid e experimentos (bons e ruins) em `docs/experimentos/`. Toda escolha cita a fonte em `docs/referencias.md`. |
+| RNF14 | **Créditos.** Rodapé com "Desenvolvido por Luiz Batista Cardoso · design com FUSE UI, da Overclock". |
