@@ -28,16 +28,15 @@ Atualizado em 2026-11-30.
   - áreas de formação tiradas do edital;
   - análise só na instância local;
   - fases: exploração (atual) → piloto → congelamento → coleta → análise.
+- **Interface:**
+  - 4 seções (Início, Tópicos, Trabalhos, Mundo) com barra inferior no celular;
+  - rede do trabalho com uma biblioteca de grafo dedicada;
+  - logos dos programas, da UFN e da Overclock; ASTAS como nome em texto;
+  - protótipo com os dados do Artigo 2 na etapa 2.
 - **Outros:**
   - períodos do Artigo 2 no PPGNano;
   - licença MIT;
   - documentação enxuta (D32).
-
-## Em discussão (interface)
-
-1. **Rede do trabalho:** o FUSE não tem componente de grafo. Opções: biblioteca dedicada só para isso, com as cores dos tokens do FUSE, ou substituir pela lista de parecidos com o mapa 2D destacado.
-2. **Navegação inferior no celular:** o FUSE não tem barra inferior. Opções: montar a barra com componentes do FUSE (Button, ícones) num contêiner fixo, ou ficar com Navbar e Sheet.
-3. **Protótipo antes do pipeline:** montar as 4 seções com os dados do Artigo 2 (já disponíveis) para validar a navegação cedo.
 
 ## A conferir
 
@@ -45,6 +44,7 @@ Atualizado em 2026-11-30.
 
 | Item | Onde é usado |
 |---|---|
+| Biblioteca de grafo para a rede do trabalho (candidata: Cytoscape.js): versão, licença, tamanho e acessibilidade | E2-13 |
 | Versões atuais de FastAPI, SQLAlchemy, Alembic, Vue, Vite, vue-i18n, PostgreSQL com pgvector, imagem CUDA e FUSE UI (CLI) | E2 |
 | pgvector: vetores de tamanhos diferentes numa coluna, com índice parcial por modelo | E2-04 |
 | Biblioteca de hash Argon2id e de sessão para FastAPI (consolidadas e mantidas) | E2-07 |

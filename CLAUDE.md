@@ -16,7 +16,7 @@ Contexto do ASTAS Platform. Leia nesta ordem: `README.md`, `docs/01_requisitos.m
 - A parte pública não tem login, cookies de rastreamento nem log de acesso.
 - As respostas do questionário existem só na instância local. Nunca vão para a versão publicada nem para APIs externas.
 - O único banco é o PostgreSQL (com pgvector). Não usar DuckDB.
-- Use os componentes do FUSE UI como vêm da biblioteca, conferidos em https://fuseui.overclk.tech/llms.txt. O que ela não tiver não se imita: registre a falta.
+- Use os componentes do FUSE UI como vêm da biblioteca, conferidos em https://fuseui.overclk.tech/llms.txt. O que ela não tiver não se imita: compõe-se com os componentes dela ou, só para o grafo, usa-se uma biblioteca dedicada (D45). Registre cada caso.
 - Confira versões e APIs na documentação oficial antes de usar. Não invente funções, componentes nem referências.
 - Segredos só no `.env`.
 

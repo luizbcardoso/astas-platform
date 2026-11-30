@@ -23,7 +23,7 @@
 
 | Largura | Navegação | Conteúdo |
 |---|---|---|
-| < 768 px | Navbar e menu em Sheet | Uma coluna, tabelas como lista de cartões |
+| < 768 px | Barra inferior fixa com as 4 seções (Button e ícones do FUSE) e topo enxuto | Uma coluna, tabelas como lista de cartões |
 | 768 a 1279 px | Navbar | Duas colunas |
 | ≥ 1280 px | App Shell e Sidebar | Grade |
 
@@ -32,7 +32,8 @@
 - Teste também a 240 px, que é o efeito da fonte grande do Android.
 - Nenhum gráfico captura a rolagem da página.
 - Alvos de toque de 44 px.
-- Barra inferior no celular e a rede do trabalho: ver as decisões pendentes em `pendencias.md`.
+- **Rede do trabalho:** biblioteca de grafo dedicada só a esse bloco, com as cores do tema do FUSE, sem zoom pela roda do mouse e sem depender de passar o mouse (D45).
+- **Barra inferior do celular:** montada com Button do FUSE num contêiner fixo (D46).
 
 ## Princípios
 

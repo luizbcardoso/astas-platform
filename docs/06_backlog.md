@@ -33,6 +33,7 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E2-09 | FUSE, tema, i18n e layout base (`04_interface.md`) | capturas 360/768/1280 × claro/escuro × PT/EN |
 | E2-10 | Teste automático de capturas (Playwright), com 240 px | reprova erro de console e transbordo horizontal |
 | E2-11 | Validação dos diagramas Mermaid no projeto | sem erro |
+| E2-13 | Protótipo navegável: as 4 seções e as páginas de tópico e trabalho (`04_interface.md`), com dados do Artigo 2 exportados uma vez para arquivos JSON em `data/fixtures/` | navegação revisada no celular e no computador; ajustes registrados antes da etapa 3 |
 | E2-12 | CI: lint, testes, build e diagramas | workflow passando |
 
 ### Etapa 3. Dados
