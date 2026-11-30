@@ -2,13 +2,15 @@
 
 ## Tópicos locais
 
-- **Linha de base:** NMF K=10 nos resumos em inglês (Artigo 2), que precisa ser reproduzido.
-- **Candidatos a melhorar:**
-  - BERTopic k-means sobre BGE-M3;
-  - vetores combinados de resumo e texto completo, que melhoraram todas as métricas no Artigo 2;
-  - variante hierárquica com subtópicos;
-  - entrada a partir de um resumo estruturado escrito pelo LLM sobre o texto completo, comparada com os metadados originais.
-- **Escolha:** regra de escolha v2 do Artigo 2, mais checagens independentes (texto completo, bootstrap, mesmos trabalhos). O OpenAlex não entra na geração nem na escolha.
+Três entradas, comparadas pelos mesmos métodos e métricas (detalhes em `notas/modelagem_com_llm.md`):
+
+| Entrada | Conteúdo |
+|---|---|
+| A. Metadados EN | título, resumo e palavras-chave em inglês (linha de base do Artigo 2) |
+| B. Texto completo PT | introdução, resultados e conclusão extraídos do PDF |
+| C. Perfil por LLM (EN) | texto estruturado por aspectos (problema, nanossistema, métodos, aplicação, achados), gerado a partir de A e B, com uma evidência literal por campo |
+
+- **Métodos:** NMF (linha de base, reproduzindo o Artigo 2), BERTopic, vetores combinados, embeddings com instrução, k-LLMmeans, QualIT e TopicGPT. Os métodos caros (ClusterLLM, SciTopic) entram se houver tempo de GPU.
 - **Extração de PDF:** teste com cerca de 30 PDFs do acervo entre pymupdf4llm (linha de base), Docling, MinerU2.5-Pro, Marker, PaddleOCR-VL-1.6 e GLM-OCR. Critérios: introdução e conclusão encontradas, similaridade com o texto que o DSpace extrai, páginas por segundo e memória de GPU.
 
 ## Ponte com o OpenAlex
