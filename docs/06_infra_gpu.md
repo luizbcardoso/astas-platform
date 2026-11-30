@@ -10,7 +10,7 @@ Data: 2026-11-29. Máquina: i7-13700, RTX A4000 com 16 GB (driver 597.16), WSL2 
 | Docker Compose | v5.8.1 |
 | Usuário `lb` no grupo `docker` | sim, mas a sessão aberta antes da instalação ainda não tem o grupo: precisa sair e entrar de novo no WSL (`wsl --shutdown` no Windows, ou abrir um terminal novo) |
 | GPU no WSL | `nvidia-smi` funciona fora do container |
-| NVIDIA Container Toolkit | **não instalado**. Sem ele, os containers não veem a GPU |
+| NVIDIA Container Toolkit | 1.20.2, instalado em 2026-11-30 com `nvidia-ctk runtime configure` e `nvidia-ctk cdi generate` |
 
 ## Comandos (precisam de sudo; o Luiz roda)
 
@@ -47,7 +47,13 @@ Depois, num terminal novo (para o grupo `docker` valer):
 docker run --rm --gpus all ubuntu nvidia-smi
 ```
 
-Se esse comando mostrar a A4000, a GPU funciona dentro dos containers e a etapa 2 pode começar. O resultado é registrado aqui.
+Se esse comando mostrar a A4000, a GPU funciona dentro dos containers e a etapa 2 pode começar.
+
+**Resultado (2026-11-30):** o container viu a RTX A4000 com 16.376 MiB, driver 597.16 e CUDA 13.2. A tentativa anterior, sem o toolkit, dava `failed to discover GPU vendor from CDI: no known GPU vendor found`: o Docker 29 procura a GPU pela especificação CDI, que só existe depois de `nvidia-ctk cdi generate`.
+
+**Ollama a partir de um container:** `http://host.docker.internal:11434`, com `--add-host=host.docker.internal:host-gateway` (no Compose, `extra_hosts`). Testado: respondeu com a versão 0.33.3.
+
+**Docker Desktop:** também está instalado no Windows, mas fica fechado e sem integração com o WSL. O Docker usado é o Engine 29.10.1 dentro do WSL.
 
 ## Ollama
 

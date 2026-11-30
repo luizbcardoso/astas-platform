@@ -23,7 +23,7 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 
 ## Etapa 2. Infraestrutura mínima
 - [x] Docker Engine 29.10.1 e Compose v5.8.1 instalados no WSL (2026-11-29).
-- [ ] NVIDIA Container Toolkit e teste de GPU num container (precisa de sudo, comandos em `docs/06_infra_gpu.md`).
+- [x] NVIDIA Container Toolkit 1.20.2: GPU visível no container e Ollama alcançável pelo host (2026-11-30, `docs/06_infra_gpu.md`).
 - [ ] Compose com PostgreSQL, API (FastAPI), web (Vue 3 com FUSE UI pela CLI) e worker com perfil GPU.
 - [ ] Migrações dos esquemas `work` e `pub`, fila de jobs, login do administrador no caminho oculto e comando que cria o primeiro usuário.
 - [ ] CI com lint, testes e build.
