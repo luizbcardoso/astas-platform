@@ -26,6 +26,7 @@ flowchart LR
 
 - **Cruzamento:** para cada tópico local, a distribuição dos seus trabalhos em cada nível da hierarquia e a AMI por nível.
 - **Pegada:** os tópicos do OpenAlex com pelo menos 2 trabalhos do tópico local.
+- **Períodos:** no PPGNano, 2008–2014, 2015–2020 e 2021–2026 (os do Artigo 2); nos outros programas, três períodos de mesma duração a partir do primeiro ano.
 - **Tendência:** a participação anual da pegada no total de publicações (mundo e Brasil), comparada com a evolução local.
 - **Ausência:** períodos com poucos registros mundiais e o programa ativo no tema. É um indício e nunca uma prova (`notas/openalex_ausencia.md`).
 

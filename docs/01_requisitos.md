@@ -27,7 +27,7 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 
 | ID | Requisito | Descrição |
 |---|---|---|
-| RF-D01 | Rotas | As siglas são `ppgnano`, `ppgecimat`, `ppgcsv`, `ppgsmi` e `ppgehl`. `/dashboard` lista os programas publicados e `/` redireciona para lá. Sigla desconhecida ou sem versão publicada dá 404. Subpáginas: `/dashboard/{sigla}/topicos/T03` e `/dashboard/{sigla}/trabalhos/{handle}`. |
+| RF-D01 | Rotas | Os 5 programas podem ser publicados; os que não passaram pela validação com a comunidade mostram o aviso "tópicos não validados pela comunidade". As siglas são `ppgnano`, `ppgecimat`, `ppgcsv`, `ppgsmi` e `ppgehl`. `/dashboard` lista os programas publicados e `/` redireciona para lá. Sigla desconhecida ou sem versão publicada dá 404. Subpáginas: `/dashboard/{sigla}/topicos/T03` e `/dashboard/{sigla}/trabalhos/{handle}`. |
 | RF-D02 | Visão geral | Trabalhos, dissertações e teses, distribuição por ano, orientadores, coorientação e acesso aberto. |
 | RF-D03 | Tópicos | Catálogo T01…Tn com rótulo, termos, tamanho, área e evolução. |
 | RF-D04 | Tópico | Termos, trabalhos representativos, facetas, evolução, bloco "Local × Mundo" (hierarquia OpenAlex, tendência, aviso de cobertura) e literatura relacionada. |
