@@ -2,7 +2,7 @@
 
 Versão final do ASTAS (dissertação de Luiz Batista Cardoso, PPGNano, UFN): painel administrativo que gera, a partir dos pipelines, as dashboards públicas dos cinco programas da UFN.
 
-Antes de qualquer código, leia nesta ordem: `docs/00_visao.md`, `docs/01_requisitos.md`, `docs/02_etapas.md` (execute na ordem, uma etapa por vez, e espere a revisão do Luiz), `docs/03_decisoes.md`, `docs/04_modelagem.md`, `docs/05_verificacao.md` e o plano aprovado `docs/plano_aprovado_2026-11-29.md`. Toda fonte usada entra em `docs/referencias.md`, conferida.
+Antes de qualquer código, leia nesta ordem: `docs/00_visao.md`, `docs/01_requisitos.md`, `docs/02_etapas.md` (execute na ordem, uma etapa por vez, e espere a revisão do Luiz), `docs/03_decisoes.md`, `docs/04_modelagem.md`, `docs/05_verificacao.md`, `docs/07_interface.md` e o plano aprovado `docs/plano_aprovado_2026-11-29.md`. Toda fonte usada entra em `docs/referencias.md`, conferida.
 
 ## Repositórios de origem (somente leitura)
 

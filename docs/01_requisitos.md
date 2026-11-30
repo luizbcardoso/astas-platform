@@ -46,7 +46,7 @@ Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 | RF-D08 | Pesquisador(a) | Papéis, trabalhos e tópicos relacionados. A descrição fica vazia até ser preenchida no painel. | M |
 | RF-D09 | Como foi feito | Uma página curta com a origem dos dados, o modelo, as métricas principais em linguagem simples e os limites. | M |
 | RF-D10 | Questionário | Botão "Avaliar o sistema", com o link colado no painel. O botão só aparece quando há link. | M |
-| RF-D11 | Idioma e tema | PT e EN, com traduções por IA marcadas, tema claro e escuro. Conferida no celular e no computador. | M |
+| RF-D11 | Idioma e tema | PT e EN em três camadas: textos da interface em arquivos, conteúdo do acervo (original ou tradução por IA feita na geração e marcada) e conteúdo gerado nos dois idiomas. Troca por `?lang=` e por botão. Tema claro e escuro, seguindo o aparelho. Desenho primeiro para o celular. Detalhes em `docs/07_interface.md`. | M |
 
 ## Não funcionais
 

@@ -39,6 +39,8 @@ flowchart LR
 | [03_decisoes.md](docs/03_decisoes.md) | Decisões e motivos |
 | [04_modelagem.md](docs/04_modelagem.md) | Diagramas (casos de uso, domínio, banco, pipeline, implantação) |
 | [05_verificacao.md](docs/05_verificacao.md) | Verificação quantitativa e qualitativa |
+| [06_infra_gpu.md](docs/06_infra_gpu.md) | Docker, GPU, Ollama e disco |
+| [07_interface.md](docs/07_interface.md) | Tema, idiomas e celular, com tarefas |
 | [referencias.md](docs/referencias.md) | Referências com DOI |
 | [notas/openalex_ausencia.md](docs/notas/openalex_ausencia.md) | Períodos sem registros no OpenAlex |
 

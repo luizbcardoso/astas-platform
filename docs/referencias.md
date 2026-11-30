@@ -84,6 +84,7 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - MUNZNER, T. **Visualization analysis and design**. Boca Raton: CRC Press, 2014. [a conferir]
 - NIELSEN, J. 10 usability heuristics for user interface design. Nielsen Norman Group, 1994, atualizado. Disponível em: https://www.nngroup.com/articles/ten-usability-heuristics/. [a conferir]
 - W3C. **Web Content Accessibility Guidelines (WCAG) 2.2**. 2023. Disponível em: https://www.w3.org/TR/WCAG22/. [a conferir]
+- VUE I18N. Documentação oficial. Disponível em: https://vue-i18n.intlify.dev/. Usada em: T-UI-02. [a conferir: versão]
 - OVERCLOCK. **FUSE UI**. Disponível em: https://fuseui.overclk.tech/ e https://fuseui.overclk.tech/llms.txt. Usada em: RNF06. [conferido 2026-11-29]
 
 ## Artigos do próprio ASTAS

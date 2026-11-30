@@ -26,6 +26,7 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 - [x] NVIDIA Container Toolkit 1.20.2: GPU visível no container e Ollama alcançável pelo host (2026-11-30, `docs/06_infra_gpu.md`).
 - [ ] Compose com PostgreSQL, API (FastAPI), web (Vue 3 com FUSE UI pela CLI) e worker com perfil GPU.
 - [ ] Migrações dos esquemas `work` e `pub`, fila de jobs, login do administrador no caminho oculto e comando que cria o primeiro usuário.
+- [ ] Interface base: T-UI-01 a T-UI-04 (`docs/07_interface.md`).
 - [ ] CI com lint, testes e build.
 
 ## Etapa 3. Programas, extração e carga (RF-A02 a A04, A14)
@@ -73,6 +74,7 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 ## Etapa 9. Relatórios e publicação (RF-A12, A15)
 
 ## Etapa 10. Dashboard pública (RF-D01 a D11)
+- [ ] Telas e T-UI-08 a T-UI-12 (`docs/07_interface.md`).
 
 ## Etapa 11. Questionário v2
 - [ ] Formulário.
