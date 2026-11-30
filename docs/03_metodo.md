@@ -12,6 +12,8 @@ Três entradas, comparadas pelos mesmos métodos e métricas (detalhes em `notas
 
 - **Métodos:** NMF (linha de base, reproduzindo o Artigo 2), BERTopic, vetores combinados, embeddings com instrução, k-LLMmeans, QualIT e TopicGPT. Os métodos caros (ClusterLLM, SciTopic) entram se houver tempo de GPU.
 - **Escolha:** só critérios internos, isto é, a regra de escolha v2 do Artigo 2 mais as checagens independentes (texto completo, bootstrap, mesmos trabalhos). O OpenAlex, a tendência e o questionário **não** entram na escolha: são a validação externa, feita depois (D41).
+- **Contexto para o LLM (D44):** o PDF nunca entra inteiro. Entram os metadados (resumos e palavras-chave) e as seções extraídas (introdução, resultados, conclusão). Seções longas, como a de resultados, são resumidas uma a uma antes de compor o perfil. Janela fixa de 16.384 tokens no Ollama (`num_ctx`), sem YaRN.
+- **Calibração do LLM (D43):** antes de gerar os 244 perfis, uma amostra de 20 trabalhos é processada pelo modelo local e pela API externa. O local fica como principal se: o JSON for válido em pelo menos 99% dos casos, a evidência conferir no texto em pelo menos 95% dos campos e a concordância com a API for comparável à concordância entre os dois modelos do Artigo 2 (kappa de cerca de 0,75). Se não, o local vira alternativa e a API vira a principal. O provedor e o modelo de cada saída ficam registrados.
 - **Extração de PDF:** teste com cerca de 30 PDFs do acervo entre pymupdf4llm (linha de base), Docling, MinerU2.5-Pro, Marker, PaddleOCR-VL-1.6 e GLM-OCR. Critérios: introdução e conclusão encontradas, similaridade com o texto que o DSpace extrai, páginas por segundo e memória de GPU.
 
 ## Ponte com o OpenAlex

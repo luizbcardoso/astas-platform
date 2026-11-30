@@ -9,7 +9,7 @@
 | Worker | Python 3.12 com CUDA: coleta, extração de PDF, modelos, classificador do OpenAlex |
 | Dependências | `uv` com `uv.lock` no Python; `npm` com `package-lock.json` na web; versões exatas |
 | Banco | PostgreSQL com pgvector |
-| LLM | Ollama local, com Gemini como alternativa |
+| LLM | Ollama local (Qwen3 14B) como principal; API externa compatível com OpenAI (ex.: GLM) ou Gemini como alternativa, ativada só se o local falhar na calibração (D43) |
 | Orquestração | Docker Compose, com o worker no perfil `gpu` ou `cpu` |
 
 As versões são fixadas na etapa 2, depois de conferidas na documentação oficial.
