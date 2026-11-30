@@ -38,6 +38,7 @@ classDiagram
     ModelRun "1" -- "*" Topic
     Paper "*" -- "*" Topic : PaperTopic
     Paper "*" -- "0..3" OpenAlexTopic : PaperOpenAlexTopic
+    Paper "*" -- "*" Sdg : PaperSdg
     OpenAlexTopic "*" --> "0..1" OpenAlexTopic : parent
     Snapshot "*" --> "1" ModelRun
     Program "1" -- "*" Snapshot
@@ -49,16 +50,20 @@ classDiagram
 | `Paper` | `handle`, `degree` (master, doctorate), `defended_on`, `title`, `title_en`, `abstract_pt`, `abstract_en`, `keywords_pt[]`, `keywords_en[]`, `committee[]`, `access_rights`, `source_url`, `provenance` (jsonb) | `provenance` registra o que foi traduzido por IA e por qual modelo, campo a campo. A banca é só texto |
 | `Researcher` | `name`, `aliases[]` | Pessoa que aparece nos trabalhos. Não faz login |
 | `Authorship` | `paper_id`, `researcher_id`, `role` (author, advisor, co_advisor), `position` | O papel é da ligação, não da pessoa |
-| `PaperFile` | `kind` (pdf, markdown), `path`, `sha256`, `source_url` | Arquivo em `media/` |
+| `PaperFile` | `kind` (pdf, markdown), `path`, `md5`, `sha256`, `source_url` | Arquivo em `media/`. O `md5` é comparado com o do TEDE para decidir se baixa de novo |
 | `ModelRun` | `program_id`, `params` (jsonb), `status`, `started_at`, `finished_at` | Uma execução de modelagem |
 | `Topic` | `run_id`, `code` (T01…), `label` (jsonb pt/en), `terms[]` | Tópico local de uma execução |
 | `PaperTopic` | `paper_id`, `topic_id`, `weight`, `is_primary` | Peso do trabalho em cada tópico |
 | `OpenAlexTopic` | `id` (id do OpenAlex), `level` (domain, field, subfield, topic), `name`, `parent_id` | A hierarquia do OpenAlex numa tabela só |
 | `PaperOpenAlexTopic` | `paper_id`, `openalex_topic_id`, `rank` (1 a 3), `score`, `source` (local, api) | Como no OpenAlex: o rank 1 é o tópico principal |
 | `Snapshot` | `program_id`, `run_id`, `version`, `status` (draft, published, archived), `published_at`, `frozen_at` | `frozen_at` preenchido impede mudar a versão durante a coleta |
+| `Sdg` | `id` (1 a 17), `name` (jsonb pt/en) | Os 17 ODS |
+| `PaperSdg` | `paper_id`, `sdg_id`, `score`, `source` (local, api) | Todos os 17 scores ficam guardados; a marcação usa o corte de 0,4 |
 | `User` | `email`, `password_hash`, `last_login_at` | Criado na tela de configuração da primeira visita. Hash Argon2id ([RFC 9106](https://www.rfc-editor.org/rfc/rfc9106); parâmetros mínimos do [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html): 19 MiB, t=2, p=1), com [argon2-cffi](https://argon2-cffi.readthedocs.io/) |
 
 **Tabelas de apoio** (fora do diagrama):
+- `user_session`: `token_hash` (SHA-256 do token), `user_id`, `created_at`, `expires_at`, `last_seen_at`. O token aleatório vai só no cookie.
+- `login_attempt`: contagem de erros por conta, para o bloqueio de 15 min.
 - `job`: fila e log.
 - `audit_event`: correções da limpeza.
 - `review_item`: fusões e divergências a conferir.
@@ -85,4 +90,4 @@ O cruzamento tópico local × OpenAlex é calculado por consulta, e não guardad
 ## Implantação
 
 - **Local:** todos os serviços, com o worker na GPU ([NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)) e o Ollama no host (`host.docker.internal:11434`).
-- **VPS:** recebe só a exportação do esquema `pub` e os arquivos de `media/` usados por ela. Não tem worker nem GPU. Fica atrás de um [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/).
+- **VPS:** recebe a exportação do esquema `pub` e os arquivos de `media/` usados por ela, e roda `db`, `api` e `web`. Não calcula nada localmente: não tem GPU nem modelos. Se o admin quiser, um worker no perfil `api` roda só os jobs que dependem de API: coleta incremental, classificação pela [API do OpenAlex](https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication) e textos pelo Gemini. As chaves ficam no `.env` (`OPENALEX_ROUTE=api`, `OPENALEX_API_KEY`, `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`). Modelagem, embeddings e ODS ficam na máquina local. Fica atrás de um [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/).

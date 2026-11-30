@@ -1,6 +1,6 @@
 # Pendências
 
-Atualizado em 2026-11-30 (segunda revisão).
+Atualizado em 2026-11-30 (terceira revisão).
 - **Decidido:** resumo abaixo; o detalhe e o motivo de cada item estão em `decisoes.md`.
 - **A conferir:** itens que precisam ser checados na fonte antes de usar ou citar.
 - **Medido na execução:** decisões que dependem de dados, com o critério já fixado em `03_metodo.md` e `06_backlog.md`.
@@ -22,6 +22,8 @@ Atualizado em 2026-11-30 (segunda revisão).
   - escolha do modelo só por critérios internos; OpenAlex, tendência e questionário são validação externa;
   - LLM local como principal, com API externa como alternativa decidida por calibração;
   - Docling na GPU como extrator padrão;
+  - ODS de cada trabalho pelo classificador aberto do OpenAlex, local (RF-A17);
+  - GPU com um job por vez e o Ollama descarregado antes (D57);
   - contexto e configuração do LLM decididos por experimento (D53), com a recuperação de trechos como uma das estratégias;
   - sem LangChain e sem ChromaDB.
 - **Questionário:**
@@ -33,7 +35,12 @@ Atualizado em 2026-11-30 (segunda revisão).
   - 4 seções (Início, Tópicos, Trabalhos, Mundo) com barra inferior no celular;
   - rede do trabalho com uma biblioteca de grafo dedicada;
   - logos dos programas, da UFN e da Overclock, com versões para fundo claro e escuro;
-  - nome AI-Driven Scientific Trend Analysis System, com logo próprio (proposta) e explicação na página "Como foi feito";
+  - nome AI-Driven Scientific Trend Analysis System, logo provisório até o designer, e a página "Como foi feito" explicando o nome e os ODS do ASTAS;
+  - FUSE primeiro, sem React; Cytoscape.js para a rede (D54);
+  - login com sessão no banco, sem framework (D55);
+  - PDFs conferidos pelo MD5 do TEDE (D58);
+  - VPS só com a versão publicada, com worker de API opcional (D59);
+  - questionário feito aqui e painel testado com dados fictícios fora do git (D60);
   - animação com os presets do FUSE e `v-in-view`, sem contagem animada e respeitando o movimento reduzido;
   - protótipo com os dados do Artigo 2 na etapa 2.
 - **Outros:**
@@ -55,43 +62,46 @@ Conferidos em 2026-11-30 e retirados da lista, com o resultado registrado:
 - endpoint OAI-PMH do TEDE respondendo ao `Identify`;
 - referências de busca, SUS, WCAG, Nielsen, extração de PDF e modelagem com LLM (`referencias.md`).
 
-Conferidos depois, no mesmo dia: edições de Pressman e Sommerville, normas ISO, Munzner (`referencias.md`); endpoint `group_by` do OpenAlex (testado com ODS).
+Conferidos depois, no mesmo dia:
+- edições de Pressman e Sommerville, normas ISO e Munzner (`referencias.md`);
+- endpoint `group_by` do OpenAlex (testado com ODS);
+- MD5 dos PDFs no xoai do TEDE;
+- classificador de ODS aberto e local;
+- opções do Cytoscape.js;
+- Docling com CUDA;
+- regras de marca da Overclock;
+- repositório remoto (`origin` no GitHub).
 
-### Técnico (antes de implementar)
+### Técnico (conferido na implementação)
 
 | Item | Onde é usado |
 |---|---|
-| Cytoscape.js (3.35.0, MIT, sem dependências): tamanho no bundle, toque e acessibilidade (texto alternativo da rede) | E2-13 |
+| Tamanho do Cytoscape.js no bundle e toque no celular | E2-13 |
 | FUSE depois do `add`: biblioteca dos gráficos (provável Unovis), evento de clique no Scatter Chart, animação própria dos gráficos | E2-09, E2-13 |
-| Biblioteca de sessão no servidor para o FastAPI (o hash fica com o argon2-cffi) | E2-07 |
-| Fixar as versões de cada ferramenta ao instalar, com a tag da imagem `pgvector/pgvector` e da imagem CUDA | E2 |
-| Docling com CUDA dentro do container do worker | E4-01 |
-| Contexto do GLM-5.3-Flash e do GLM-4.7-Flash na documentação oficial da Z.ai (terceiros dizem 200K e 1M) | E5-04b |
-| Classificador OpenAlex v2 em 8 bits dentro do container | E7-02 |
-| Checksums de `data/seed` contra o TEDE | E3 |
+| Fixar as versões de cada ferramenta ao instalar, com as tags das imagens `pgvector/pgvector` e CUDA | E2 |
+| Docling e PyTorch `cu130` no mesmo worker, com o log mostrando `cuda` | E4-01 |
+| Classificador de tópicos v2 em 8 bits dentro do container (no Artigo 2 rodou fora dele) | E7-02 |
+| ODS: vetores locais contra os do OpenAlex; texto do `Venue` | E7-07 |
+| Diretrizes da ONU para ícones e cores dos ODS | E10-08 |
 | Siglas e dados dos programas no site da UFN; áreas do edital contra o PDF | E3-02 |
+
+Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial do GLM (decidido junto com o Luiz na hora).
 
 ### Marca
 
 | Item | Situação |
 |---|---|
-| Logo do ASTAS (proposta, D51) | aprovar; depois, converter o texto em curvas ou deixar o nome no HTML |
-| Versões derivadas dos logos (PPGNano para fundo claro, UFN para fundo escuro) | aceite da coordenação do PPGNano e da UFN antes da versão publicada |
+| Logo do ASTAS | provisório até o designer; trocar os arquivos mantendo os nomes |
 
 ### Referências ainda marcadas "a conferir" em `referencias.md`
 
 - Marker, GLM-OCR e olmOCR (só se o Docling falhar);
 - estudos sobre a cobertura do OpenAlex por idioma e por tipo de documento (etapa 7).
 
-### Bônus
-
-- ODS dos trabalhos do programa (`notas/ods.md`): ver se o classificador de ODS do OpenAlex é aberto; se não for, usar um LLM local.
-
 ### Fora do código
 
 - Parecer do CEP (reunião prevista para 15/12), que libera o piloto com participantes e a coleta.
-- Domínio e VPS da versão pública (hoje o `astas-interface` está em astas.overclk.tech, D08).
-- Repositório remoto: o projeto está só local, sem push.
+- Domínio da versão pública (hoje o `astas-interface` está em astas.overclk.tech, D08).
 
 ## Medido na execução
 

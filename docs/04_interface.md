@@ -47,8 +47,35 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html) com [Vue Router](https:
 - Teste também a 240 px, que é o efeito da fonte grande do Android.
 - Nenhum gráfico captura a rolagem da página.
 - Alvos de toque de 44 px ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)).
-- **Rede do trabalho:** uma biblioteca de grafo dedicada só a esse bloco, com as cores do tema do FUSE, sem zoom pela roda do mouse e sem depender de passar o mouse (D45). A candidata é o [Cytoscape.js](https://js.cytoscape.org/) (3.35.0, MIT, sem dependências, conferido no [npm](https://www.npmjs.com/package/cytoscape) em 2026-11-30).
+- **Rede do trabalho:** [Cytoscape.js](https://js.cytoscape.org/) (3.35.0, MIT, sem dependências), só nesse bloco (D45, D54). Detalhe na seção "Rede do trabalho" abaixo.
 - **Barra inferior do celular:** montada com Button do FUSE num contêiner fixo (D46).
+
+## Bibliotecas fora do FUSE
+
+**Regra (D54):**
+- o FUSE vem primeiro;
+- sem React e sem componentes imitados;
+- o que o FUSE não tem vem de uma biblioteca consolidada, com licença aberta, mantida e com documentação oficial;
+- cada caso fica registrado aqui e em `decisoes.md`.
+
+| Necessidade | Biblioteca | Motivo |
+|---|---|---|
+| Rede do trabalho | [Cytoscape.js](https://js.cytoscape.org/) | Feita para grafos, toque unificado, sem dependências, MIT |
+| 3D | nenhuma | O [three.js](https://threejs.org/) é a referência para 3D na web, mas aqui o 3D não acrescenta informação e piora o celular e a acessibilidade |
+
+## Rede do trabalho
+
+Uma rede pequena: o trabalho no centro e até 5 parecidos ao redor, com no máximo umas 15 ligações. É o caso simples do Cytoscape.js. As opções abaixo foram conferidas na [documentação](https://js.cytoscape.org/).
+
+- **Layout:** `concentric`, com o trabalho no centro. As posições não mudam entre visitas.
+- **Interação:**
+  - `userZoomingEnabled: false`, `userPanningEnabled: false`, `boxSelectionEnabled: false` e `autoungrabify: true`, para a rede não capturar a rolagem nem ser arrastada sem querer no celular;
+  - um toque num nó (`cy.on('tap', 'node', …)`) abre o trabalho.
+- **Cores:** lidas dos tokens CSS do FUSE com `getComputedStyle` ao montar e de novo ao trocar o tema. O rótulo de cada nó vem dos dados (`'label': 'data(label)'`).
+- **Componente:**
+  - um componente Vue próprio, pequeno, sem pacote de terceiros que embrulhe o Cytoscape;
+  - carregado só na página do trabalho (`import()` dinâmico), para não pesar nas outras.
+- **Acessibilidade:** o canvas não é lido por leitor de tela. A lista "Trabalhos parecidos", logo abaixo, traz a mesma informação em texto, e o bloco tem um `aria-label` que aponta para ela.
 
 ## Animação
 
@@ -97,7 +124,7 @@ O `CurveType.MonotoneX` é a API do [Unovis](https://unovis.dev/), o que indica 
 | Logo do PPGNano | Topo da dashboard do programa | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg`; o caminho fica em `config/programs.yaml` (`logo.on_light`, `logo.on_dark`) |
 | Logo da UFN | Topo ou rodapé, ao lado do logo do programa | `web/public/brand/ufn-on-{light,dark}.svg` |
 | Logo da Overclock | Rodapé, junto ao crédito do FUSE UI | `web/public/brand/overclock-{horizontal,vertical}-on-{light,dark}.svg` |
-| ASTAS | Topo: símbolo e nome; no celular e no favicon, só o símbolo | `web/public/brand/astas/astas-{icon,horizontal}-{solid,outline}-on-{light,dark}.svg` (proposta, D51) |
+| ASTAS | Topo: símbolo e nome; no celular e no favicon, só o símbolo | `web/public/brand/astas/astas-{icon,horizontal}-{solid,outline}-on-{light,dark}.svg`, um **marcador provisório** (D51) até o logo feito por um designer |
 
 **Arquivos:**
 - **Originais** (recebidos em 2026-11-30):
@@ -108,12 +135,13 @@ O `CurveType.MonotoneX` é a API do [Unovis](https://unovis.dev/), o que indica 
   - `ppgnano-*-on-light.svg`: branco trocado por `#1C4D87`;
   - `ufn-on-dark.svg`: `#1C4D87` trocado por branco, com os azuis claros mantidos;
   - `overclock-*-on-dark.svg`: `#111111` trocado por branco.
-- **ASTAS (proposta):**
-  - desenho próprio de uma rede, com um nó central e cinco ao redor, de tamanhos diferentes, em versão cheia e em contorno;
-  - a ideia veio de ícones de rede de banco de imagens, mas o desenho não os copia, porque esses ícones exigem licença ou atribuição;
-  - o nome ASTAS vai como texto no SVG (fonte do sistema); na versão final, o texto é convertido em curvas ou o nome fica no HTML com a fonte do tema.
+- **ASTAS (marcador provisório):**
+  - o símbolo de rede, desenhado aqui, e o nome em texto, até a entrega do logo por um designer;
+  - para trocar, basta substituir os arquivos com os mesmos nomes.
 - **Nome:** AI-Driven Scientific Trend Analysis System. A página "Como foi feito" explica cada parte: IA que encontra os temas, produção científica do programa, tendência no tempo e no mundo, e sistema que gera e publica.
-- **Uso:** o tema escolhe a versão. Os derivados precisam do aceite da coordenação do PPGNano e da UFN antes da versão publicada.
+- **Uso:** o tema escolhe a versão.
+- **Inversão de cor:** preto no fundo claro e branco no fundo escuro, como no [manual de marca da Overclock](https://marca.overclk.tech/), que tem versões monocromáticas preta (`#111111`) e branca. O mesmo vale para os outros logos.
+- **Tamanho mínimo (manual da Overclock):** o logo completo nunca abaixo de 200 px de largura; abaixo disso, só o ícone, que tem mínimo de 16 px.
 - **Horizontal ou vertical:** o horizontal vai no topo do computador; o vertical, ou só o emblema, no celular.
 
 ## Navegação
@@ -137,6 +165,7 @@ Quatro seções, iguais no celular e no computador:
 - **Gráfico principal:** trabalhos por ano, com filtro por tipo ([Tabs](https://fuseui.overclk.tech/components/tabs.md): todos, mestrado, doutorado), redesenhado com animação.
 - **Tópicos em destaque:** 3 a 4 cartões ([Card](https://fuseui.overclk.tech/components/card.md): código, rótulo, tamanho, Sparkline). Tocar abre o tópico.
 - **"O que mudou":** um cartão com os tópicos que mais cresceram e os que mais caíram entre o primeiro e o último período.
+- **ODS do programa:** um cartão com os principais objetivos (Bar List).
 
 ### Tópicos
 - **Grade de cartões T01…Tn:** rótulo, tamanho, área e Sparkline, com filtro por área ([Toggle](https://fuseui.overclk.tech/components/toggle.md) ou [Select](https://fuseui.overclk.tech/components/select.md)).
@@ -151,7 +180,8 @@ Quatro seções, iguais no celular e no computador:
 - **Corpo:**
   - termos principais (Bar List);
   - evolução no tempo (Line Chart);
-  - facetas mais comuns (nanossistema, aplicação).
+  - facetas mais comuns (nanossistema, aplicação);
+  - ODS dos trabalhos do tópico (Bar List).
 - **Local × Mundo:**
   - caminho na taxonomia do OpenAlex (Domain › Field › Subfield › Topic), escrito como Breadcrumb;
   - tendência no mundo e no Brasil contra a local;
@@ -176,6 +206,7 @@ Quatro seções, iguais no celular e no computador:
 - **Palavras-chave** em Badges.
 - **Resumo** recolhido em [Collapsible](https://fuseui.overclk.tech/components/collapsible.md), com "ler mais".
 - **Botões:** abrir no TEDE e PDF.
+- **ODS:** selos com número e nome de cada objetivo marcado (RF-D11), com o aviso de marcação automática.
 - **Tópicos deste trabalho:** Badges com o peso e uma pequena rede com este trabalho no centro e os mais parecidos ao redor, coloridos pelo tópico (D45).
 - **Trabalhos parecidos:** até 5 do programa.
 - **Na literatura mundial:** até 5 artigos do OpenAlex (título, ano, link). São calculados na geração (RF-A09), e a página não chama a API.
@@ -184,9 +215,10 @@ Quatro seções, iguais no celular e no computador:
 - **Distribuição do programa:** por Field e Subfield do OpenAlex (Donut Chart e Bar List).
 - **Por tópico:** tendência local contra a mundial e a brasileira, em cartões com Sparkline.
 - **"Poucos registros no mundo":** períodos de ausência, com o aviso de que é um indício e não uma prova.
+- **ODS:** os do programa contra os do mundo e do Brasil na mesma pegada.
 
 ### Como foi feito
-- **Conteúdo:** o que significa o nome ASTAS, de onde vêm os dados, como os tópicos foram encontrados (em linguagem simples), as 3 ou 4 métricas principais com explicação, os limites e os créditos.
+- **Conteúdo:** o que significa o nome ASTAS, os ODS com que o ASTAS contribui (9.5, 16.10 e 4; `notas/ods.md`), de onde vêm os dados, como os tópicos foram encontrados (em linguagem simples), as 3 ou 4 métricas principais com explicação, os limites e os créditos.
 - **Forma:** perguntas e respostas em [Accordion](https://fuseui.overclk.tech/components/accordion.md) ou [FAQ Section](https://fuseui.overclk.tech/blocks/faq-section.md), e os logos no rodapé com [Site Footer](https://fuseui.overclk.tech/blocks/site-footer.md).
 
 ## Componentes FUSE por necessidade

@@ -1,30 +1,52 @@
-# Nota: ODS (bônus, não faz parte do núcleo)
+# Nota: ODS (RF-A17 e RF-D11)
 
-Data: 2026-11-30. Ideia para a escrita dos artigos e, se sobrar tempo, para a dashboard. Não entra no caminho crítico.
+Data: 2026-11-30. Os ODS acompanham os tópicos na dissertação: cada tópico local ganha o perfil dos Objetivos de Desenvolvimento Sustentável dos seus trabalhos, e cada trabalho mostra os seus ODS na dashboard.
 
-## O que são e onde o ASTAS toca neles
-
-Os 17 Objetivos de Desenvolvimento Sustentável da [Agenda 2030 da ONU](https://sdgs.un.org/goals) ([versão em português](https://brasil.un.org/pt-br/sdgs); metas adaptadas ao Brasil pelo [Ipea](https://www.ipea.gov.br/ods/)).
-
-**Dois usos possíveis:**
-1. **A produção do programa por ODS:** quais objetivos as dissertações e teses do PPGNano tocam, e como isso mudou no tempo. É um retrato útil para a autoavaliação do programa e para o texto do artigo.
-2. **O próprio ASTAS:** encaixa sobretudo no ODS 9, meta 9.5 (fortalecer a pesquisa científica), e no ODS 4 (educação de qualidade), por apoiar a pós-graduação e os ingressantes. Serve para a justificativa do artigo, sem exagero.
+Os 17 objetivos são os da [Agenda 2030 da ONU](https://sdgs.un.org/goals) ([em português](https://brasil.un.org/pt-br/sdgs); metas adaptadas ao Brasil pelo [Ipea](https://www.ipea.gov.br/ods/)).
 
 ## Como o OpenAlex classifica
 
-- Cada trabalho traz o campo `sustainable_development_goals`, com `id`, `display_name` e `score` ([objeto Work](https://help.openalex.org/api-entities/works/work-object)).
-- **Desde outubro de 2026** ([SDGs no OpenAlex](https://help.openalex.org/data/sdgs/)):
-  - o OpenAlex usa um classificador próprio, no lugar do Aurora;
-  - um LLM julgou, objetivo por objetivo, cerca de 200 mil títulos e resumos, e um classificador pequeno foi treinado nesses julgamentos;
-  - um trabalho recebe o ODS quando o `score` é pelo menos 0,4.
-- **Confiança:** o `score` não é uma probabilidade. Entre 0,4 e 0,7, cerca de metade das marcações estava certa; acima de 0,9, cerca de 8 em 10.
-- **Consultas:**
-  - lista dos 17 objetivos: [api.openalex.org/sdgs](https://api.openalex.org/sdgs);
-  - trabalhos de um objetivo: `filter=sustainable_development_goals.id:3`.
+- **Classificador:** desde 4 de outubro de 2026, um classificador próprio do OpenAlex, no lugar do Aurora SDG-BERT ([repositório `openalex-sdgs`](https://github.com/ourresearch/openalex-sdgs); [página de ajuda](https://help.openalex.org/data/sdgs/); [anúncio no blog](https://blog.openalex.org/openalexs-sdg-tags-are-now-right-7-times-in-10-up-from-3/)).
+- **Como foi feito:**
+  1. um LLM julgou, objetivo por objetivo, cerca de 200 mil trabalhos;
+  2. uma camada de 17 linhas × 1.024 pesos aprendeu esses julgamentos;
+  3. a entrada da camada é o vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) (Apache-2.0) sobre `Title: … Abstract: … Venue: …`, cortado em 2.000 caracteres e sem prefixo de instrução.
+- **Licença:** código MIT; dados e pesos CC0.
+- **Resultado publicado (2.000 trabalhos julgados):** F1 de 0,70 contra 0,29 do Aurora, com precisão de 0,68 e revocação de 0,72.
+- **Score:** vai de 0 a 1 e mede confiança, não probabilidade. O objetivo é marcado com 0,4 ou mais.
+- **Mudança que importa para o PPGNano:** "um novo dispositivo, material ou método não é, por si só, ODS 9". O ODS 9 continua entre os mais fracos (F1 abaixo de 0,50).
+
+## Roda local
+
+**Sim.** As teses do TEDE não estão no OpenAlex, mas o classificador roda na máquina:
+- `classifier/embed.py` gera os vetores com os pesos abertos;
+- `classifier/head` aplica a camada.
+
+O modelo de embedding tem 0,6 B de parâmetros e cabe em cerca de 1 GB de GPU, então roda até na CPU.
+
+O próprio repositório avisa que ainda não mediu quanto os vetores locais diferem dos que o OpenAlex calcula em produção. Por isso o ASTAS mede isso: classifica localmente uma amostra de trabalhos do OpenAlex com a pegada do PPGNano e compara com o campo `sustainable_development_goals` que a API devolve.
+
+**Entrada no ASTAS:**
+- título e resumo em inglês (os da entrada A);
+- o `Venue` vazio ou com o nome do programa, a decidir pela comparação acima.
+
+**Conferência:** uma amostra de 30 trabalhos lida por um LLM local e por uma pessoa, com a concordância medida, como nas facetas.
+
+## O que a dashboard mostra (RF-D11)
+
+| Onde | O quê |
+|---|---|
+| Trabalho | Selos com número e nome de cada ODS marcado ([Badge](https://fuseui.overclk.tech/components/badge.md)) |
+| Tópico | Distribuição dos ODS dos trabalhos do tópico ([Bar List](https://fuseui.overclk.tech/charts/bar-list.md)) |
+| Início | Cartão "ODS do programa" com os principais objetivos |
+| Mundo | ODS do programa contra o perfil mundial e brasileiro da pegada (API do OpenAlex, `group_by=sustainable_development_goals.id`) |
+| Como foi feito | Como a marcação é feita e o aviso de que é automática |
+
+Os ícones e cores oficiais dos ODS só entram depois de lidas as diretrizes de uso da ONU ([material de comunicação](https://www.un.org/sustainabledevelopment/news/communications-material/)). Até lá, os selos levam só o número e o nome.
 
 ## Primeira olhada (2026-11-30)
 
-Consulta: trabalhos com instituição brasileira e "nanoparticles" no título, agrupados por ODS (`group_by=sustainable_development_goals.id`). É só um indício do perfil da área, e não do PPGNano.
+Consulta: trabalhos de instituições brasileiras com "nanoparticles" no título, agrupados por ODS na API do OpenAlex. É um indício do perfil da área, e não do PPGNano.
 
 | ODS | Trabalhos |
 |---|---|
@@ -36,12 +58,12 @@ Consulta: trabalhos com instituição brasileira e "nanoparticles" no título, a
 | 9. Indústria, inovação e infraestrutura | 61 |
 | 13. Ação contra a mudança do clima | 60 |
 
-Pelo perfil do PPGNano, que é muito ligado a saúde e nanomedicina, o ODS 3 deve dominar, seguido de 6, 7 e 12. Isso só se confirma classificando os trabalhos do programa.
+## O ASTAS e os ODS (para a página "Como foi feito" e para o artigo)
 
-## Como aplicar nos trabalhos do PPGNano
+Esta é uma justificativa do autor, e não uma classificação automática.
 
-As teses e dissertações do TEDE não estão no OpenAlex, então não têm o campo pronto. Duas opções, a decidir se o bônus for feito:
-- **Classificador do OpenAlex:** a conferir se é aberto. Hoje só o classificador de tópicos tem repositório público.
-- **LLM local:** o mesmo procedimento do OpenAlex (julgamento objetivo por objetivo, a partir de título e resumo), com dois modelos e a concordância medida, como nas facetas.
-
-**Na dashboard:** um cartão "ODS" na página Mundo e uma linha na página do tópico, com o aviso de que a marcação é automática.
+| ODS e meta | Por quê |
+|---|---|
+| **9.5** Fortalecer a pesquisa científica | Dá ao programa um mapa da própria produção e da sua posição no mundo, para a autoavaliação e o planejamento |
+| **16.10** Acesso público à informação | Torna navegável e pública a produção que já está no TEDE, sem login |
+| **4** Educação de qualidade | Ajuda ingressantes e candidatos a entender as linhas do programa antes de escolher tema e orientador |

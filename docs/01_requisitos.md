@@ -10,7 +10,7 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-A02 | Programas | Dicionário fixo dos 5 PPGs da UFN (`config/programs.yaml`): coleção, sigla, nomes anteriores, descrição, data de criação e link do questionário. O admin escolhe quais programas processar e quais publicar. O endereço do OAI-PMH é configurável e testável. |
 | RF-A03 | Coleta | [OAI-PMH 2.0](https://www.openarchives.org/OAI/openarchivesprotocol.html) (`xoai`), completa ou incremental (`from=`), retomável. O total é conferido com o `completeListSize` e com a página web. Mostra quantos registros são novos, alterados ou iguais. |
 | RF-A04 | Limpeza e carga | Regras do Artigo 1, adaptadas: nomes, idioma, palavras-chave, datas, deduplicação, ano pela capa. Cada correção fica em auditoria. Registros cujo programa não bate com a coleção vão para revisão. |
-| RF-A05 | Texto completo | PDF para Markdown, com introdução, conclusão e corpo extraídos. Tradução por LLM só do que falta em inglês, marcada como tradução. Só reprocessa o que mudou. |
+| RF-A05 | Texto completo | Download dos PDFs conferido pelo MD5 que o TEDE informa no xoai (bundle `ORIGINAL`, campos `checksum` e `checksumAlgorithm`): arquivo que falta é baixado, arquivo com MD5 diferente é baixado de novo e sobrescrito, arquivo igual fica como está. A conferência roda sempre que a limpeza dos metadados é refeita. PDF para Markdown (Docling na GPU), com introdução, conclusão e corpo extraídos. Tradução por LLM só do que falta em inglês, marcada como tradução. Só reprocessa o que mudou. |
 | RF-A06 | Modelagem | Modelo, entrada, K ou tamanho mínimo, sementes e vocabulário configuráveis, com o padrão definido na etapa 5. Usa a GPU quando há. Cada execução fica salva com parâmetros e versões. |
 | RF-A07 | Rótulos e facetas | Rótulo PT e EN por LLM para cada tópico, editável. Facetas (nanossistema, aplicação, métodos) com o trecho do texto que serve de evidência. Cada tópico tem um código estável (T01…) dentro da versão. |
 | RF-A08 | OpenAlex | [Classificador v2](https://github.com/ourresearch/openalex-topic-classification) na GPU, com a API como alternativa. Guarda até 3 tópicos por trabalho, com posição e probabilidade, mais a hierarquia Domain → Field → Subfield → Topic ([Topics](https://docs.openalex.org/api-entities/topics)). |
@@ -21,7 +21,8 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-A13 | Jobs | Cada etapa é um job, um de cada vez, com estado, log, progresso e cancelamento. Os jobs também rodam pela linha de comando. |
 | RF-A14 | Revisão | Fusão de pesquisadores duplicados e conferência de nomes de programa. |
 | RF-A15 | Publicação | Publicar, despublicar, voltar a uma versão anterior e congelar a versão durante a coleta. Exportar a versão para outra instância. |
-| RF-A16 | Análise qualitativa | Importa o CSV do formulário (piloto ou coleta) e gera as estatísticas e gráficos de `03_metodo.md`. O texto de resultados é escrito à mão ou rascunhado pelo LLM local. Só existe na instância local. |
+| RF-A16 | Análise qualitativa | Importa o CSV no formato que o Google Forms exporta (piloto ou coleta) e calcula na hora as estatísticas e gráficos de `03_metodo.md`. O texto de resultados é escrito à mão ou rascunhado pelo LLM local. Só existe na instância local. |
+| RF-A17 | ODS | Cada trabalho recebe os Objetivos de Desenvolvimento Sustentável com o [classificador aberto do OpenAlex](https://github.com/ourresearch/openalex-sdgs), rodado na máquina local: o mesmo texto do OpenAlex (título, resumo e local de publicação), vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) e a camada de 17 objetivos. Guarda o `score` de cada objetivo e marca os que passam de 0,4. Agrega por tópico, por período e por programa, e cruza com os tópicos locais (`notas/ods.md`). |
 
 ## Dashboard (`/dashboard/{sigla}`)
 
@@ -33,10 +34,11 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-D04 | Tópico | Termos, trabalhos representativos, facetas, evolução, bloco "Local × Mundo" (hierarquia OpenAlex, tendência, aviso de cobertura) e literatura relacionada. |
 | RF-D05 | Tópicos × trabalhos | Mapa 2D dos trabalhos por tópico e matriz ano × tópico. Tocar num ponto abre o trabalho. |
 | RF-D06 | Busca | Por palavra em título, resumo, palavras-chave e nomes, sem diferenciar acentos, mostrando os tópicos onde o termo aparece. |
-| RF-D07 | Trabalho | Metadados, autores e orientadores, banca (como texto), tópicos, tópicos do OpenAlex, trabalhos parecidos, literatura relacionada e link para o TEDE. |
-| RF-D08 | Método | Página curta: significado do nome ASTAS, origem dos dados, modelo, métricas em linguagem simples e limites. |
+| RF-D07 | Trabalho | Metadados, autores e orientadores, banca (como texto), tópicos, ODS, tópicos do OpenAlex, trabalhos parecidos, literatura relacionada e link para o TEDE. |
+| RF-D08 | Método | Página curta: significado do nome ASTAS, ODS com que o próprio ASTAS contribui, origem dos dados, modelo, métricas em linguagem simples e limites. |
 | RF-D09 | Questionário | Botão para o formulário, visível só quando o programa tem link. |
 | RF-D10 | Idioma e tema | PT e EN, tema claro e escuro, desenho primeiro para o celular (`04_interface.md`). |
+| RF-D11 | ODS | ODS como selos no trabalho; distribuição dos ODS em cada tópico e no programa, com a evolução por período; aviso de que a marcação é automática. |
 
 ## Não funcionais
 
@@ -45,7 +47,7 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RNF01 | `docker compose up -d` sobe banco, API, web e worker, com configuração no `.env`. |
 | RNF02 | PostgreSQL com pgvector é o único banco. Arquivos (PDF, Markdown, figuras) ficam em `media/`. O esquema `work` é separado do esquema `pub` (versão publicada). |
 | RNF03 | A dashboard só lê o esquema `pub`: p95 abaixo de 1 s com 160 acessos simultâneos, sem GPU. |
-| RNF04 | Geração na GPU NVIDIA quando há, e por APIs (OpenAlex, Gemini) quando não há. |
+| RNF04 | Geração na GPU NVIDIA quando há. Sem GPU (por exemplo, na VPS), só os jobs que dependem de API, pelo OpenAlex e pelo Gemini, e só quando o admin quiser. |
 | RNF05 | `media/`, `data/` e `cache/` ficam fora do git. Para a VPS vai só a exportação da versão publicada. |
 | RNF06 | Componentes do [FUSE UI](https://fuseui.overclk.tech/llms.txt) como vêm da biblioteca. A animação usa o módulo [Animation](https://fuseui.overclk.tech/animation.md) e respeita [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). |
 | RNF07 | Telas conferidas em 360, 768 e 1280 px, claro e escuro, PT e EN. Nada depende de passar o mouse. |

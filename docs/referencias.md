@@ -74,11 +74,14 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - HSIEH, C.-P. *et al.* RULER: what's the real context size of your long-context language models? arXiv, 2024. Disponível em: https://arxiv.org/abs/2404.06654. [conferido 2026-11-30]
 - MODARRESSI, A. *et al.* NoLiMa: long-context evaluation beyond literal matching. In: ICML, 2025. Disponível em: https://arxiv.org/abs/2502.05167. [conferido 2026-11-30]
 
-## ODS (bônus)
+## ODS (RF-A17, RF-D11)
 
 - UNITED NATIONS. **The 17 goals**. Disponível em: https://sdgs.un.org/goals. [conferido 2026-11-30]
 - IPEA. **Objetivos de Desenvolvimento Sustentável**: metas brasileiras. Disponível em: https://www.ipea.gov.br/ods/. [conferido 2026-11-30]
 - OPENALEX. **SDGs**. Disponível em: https://help.openalex.org/data/sdgs/. [conferido 2026-11-30]
+- OURRESEARCH. **openalex-sdgs**: how OpenAlex tags works with the UN Sustainable Development Goals. 2026. Disponível em: https://github.com/ourresearch/openalex-sdgs. Código MIT; dados e pesos CC0. Usada em: RF-A17. [conferido 2026-11-30]
+- OPENALEX. OpenAlex's SDG tags are now right 7 times in 10, up from 3. Blog, 2026. Disponível em: https://blog.openalex.org/openalexs-sdg-tags-are-now-right-7-times-in-10-up-from-3/. [conferido 2026-11-30]
+- UNITED NATIONS. **Communications materials** (uso do logo e dos ícones dos ODS). Disponível em: https://www.un.org/sustainabledevelopment/news/communications-material/. [a ler antes de usar os ícones]
 
 ## Extração de PDF (etapa 4)
 
@@ -139,6 +142,7 @@ Versão = a mais recente no npm ou no PyPI nessa data. A versão fixada no proje
 | FUSE UI (CLI) | https://fuseui.overclk.tech/llms.txt | 0.8.0 (MIT) |
 | Unovis (provável base dos gráficos do FUSE) | https://unovis.dev/ | 1.8.1 (Apache-2.0) |
 | Cytoscape.js | https://js.cytoscape.org/ | 3.35.0 (MIT) |
+| three.js (avaliado e não usado) | https://threejs.org/ | — |
 | Playwright | https://playwright.dev/docs/intro | 1.65.1 (Apache-2.0) |
 | Mermaid CLI | https://github.com/mermaid-js/mermaid-cli | 12.2.0 (MIT) |
 | FastAPI | https://fastapi.tiangolo.com/ | 0.165.0 |
@@ -146,6 +150,8 @@ Versão = a mais recente no npm ou no PyPI nessa data. A versão fixada no proje
 | Alembic | https://alembic.sqlalchemy.org/en/latest/ | 1.20.1 |
 | Pydantic | https://docs.pydantic.dev/latest/ | 2.14.4 |
 | argon2-cffi | https://argon2-cffi.readthedocs.io/ | 25.1.0 |
+| Python `secrets` (token de sessão) | https://docs.python.org/3/library/secrets.html | biblioteca padrão |
+| Cookies (`__Host-`, `HttpOnly`, `SameSite`) | https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies | — |
 | uv | https://docs.astral.sh/uv/ | — |
 | PostgreSQL | https://www.postgresql.org/docs/current/ | — |
 | pgvector | https://github.com/pgvector/pgvector | 0.8.7 (imagem `pgvector/pgvector`) |
@@ -162,7 +168,10 @@ Versão = a mais recente no npm ou no PyPI nessa data. A versão fixada no proje
 | BGE-M3 | https://huggingface.co/BAAI/bge-m3 | — |
 | SPECTER2 | https://huggingface.co/allenai/specter2 | — |
 | multilingual-e5-large-instruct | https://huggingface.co/intfloat/multilingual-e5-large-instruct | — |
-| Docling | https://docling-project.github.io/docling/ (GPU: https://docling-project.github.io/docling/usage/gpu/) | 2.155.0 |
+| Docling | https://docling-project.github.io/docling/ (GPU: https://docling-project.github.io/docling/usage/gpu/; serviço: https://github.com/docling-project/docling-serve) | 2.155.0 |
+| Qwen3-Embedding-0.6B (ODS) | https://huggingface.co/Qwen/Qwen3-Embedding-0.6B | 1.024 dimensões (Apache-2.0) |
+| bitsandbytes (8 bits) | https://huggingface.co/docs/bitsandbytes/main/en/index | 0.50.2 no Artigo 2 |
+| Manual de marca da Overclock | https://marca.overclk.tech/ | — |
 | pymupdf4llm | https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/ | 2.2 |
 | OpenAlex (API, tópicos, limites) | https://docs.openalex.org/ , https://docs.openalex.org/api-entities/topics e https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication | — |
 | OAI-PMH 2.0 | https://www.openarchives.org/OAI/openarchivesprotocol.html | Endpoint do TEDE respondeu ao `Identify` em 2026-11-30 |

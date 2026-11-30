@@ -9,3 +9,5 @@ logs/
 models/
 .DS_Store
 *:Zone.Identifier
+*dummy*
+*fictici*

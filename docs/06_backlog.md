@@ -28,7 +28,7 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E2-04 | Migrações dos esquemas `work` e `pub` (`02_arquitetura.md`) | `upgrade` e `downgrade` sem erro; tabelas conferidas por teste |
 | E2-05 | Função de log comum | teste |
 | E2-06 | Fila de jobs no PostgreSQL, também pela linha de comando | dois workers não pegam o mesmo job; job de exemplo vai de queued a done |
-| E2-07 | Configuração na primeira visita, login, sessão e troca de senha (RF-A01) | testes: configuração só sem usuário, senha errada, bloqueio após 10 erros, expiração, troca de senha, 401 sem sessão |
+| E2-07 | Configuração na primeira visita, login, sessão no banco e troca de senha (RF-A01, D55) | testes: configuração só sem usuário, senha errada, bloqueio após 10 erros, expiração, troca de senha, 401 sem sessão |
 | E2-08 | Rotas públicas (RF-D01) | teste: lista, programa e 404 |
 | E2-09 | FUSE, tema, i18n e layout base (`04_interface.md`) | capturas 360/768/1280 × claro/escuro × PT/EN |
 | E2-10 | Teste automático de capturas (Playwright), com 240 px | reprova erro de console e transbordo horizontal |
@@ -48,7 +48,7 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E3-06 | Pesquisadores: unificação e revisão | 1915 pessoas ou diferença explicada |
 | E3-07 | Deduplicação | 31 pares (23 no PPGNano); igual de 0,80 a 0,97 |
 | E3-08 | Ano pela capa e programa × coleção | 10 de 12 no PPGNano; divergências na revisão |
-| E3-09 | Carga e arquivos em `media/`, com os checksums do TEDE | 1085 trabalhos, 244 no PPGNano |
+| E3-09 | Carga e arquivos em `media/`, conferidos pelo MD5 do TEDE (D58): falta baixa, diferente sobrescreve, igual mantém | 1085 trabalhos, 244 no PPGNano |
 | E3-10 | Telas do admin: programas, coleta, revisão | teste de ponta a ponta |
 
 ### Etapa 4. Corpus
@@ -94,6 +94,8 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E7-04 | Séries anuais mundo e Brasil | 3 contagens conferidas à mão |
 | E7-05 | Tendência e ausência com sensibilidade | nota atualizada |
 | E7-06 | Fontes sobre a cobertura do OpenAlex | referências conferidas |
+| E7-07 | ODS local (RF-A17): vetores locais contra os do OpenAlex numa amostra da pegada; decisão sobre o `Venue` | concordância dos ODS marcados |
+| E7-08 | ODS dos 244 trabalhos, por tópico e período; amostra de 30 conferida por LLM e por uma pessoa | tabelas; kappa |
 
 ### Etapa 8. Literatura relacionada
 
@@ -122,14 +124,17 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E10-04 | Busca (RF-D06) | "fulereno" e "fullerene" dão o mesmo resultado |
 | E10-05 | Trabalho, método e botão do questionário (RF-D07 a D09) | capturas |
 | E10-06 | Selos de IA, paleta validada, animação, 240 px | capturas |
+| E10-08 | ODS no trabalho, no tópico, no Início e no Mundo (RF-D11) | capturas |
 | E10-07 | Carga | p95 < 1 s com 160 acessos |
 
 ### Etapa 11. Questionário
 
 | ID | Tarefa | Evidência |
 |---|---|---|
-| E11-01 | Rascunho do formulário (`03_metodo.md`) | rascunho revisado |
-| E11-02 | Painel qualitativo (RF-A16) | teste com CSV sintético |
+| E11-01 | Elaborar o questionário a partir de `03_metodo.md`, no formato do Google Forms | questionário revisado |
+| E11-02 | Painel qualitativo (RF-A16), que lê o CSV no formato que o Forms exporta | testes de cálculo com valores conhecidos |
+| E11-02b | Dados fictícios no formato do Forms, gerados na hora para mostrar o painel no admin e depois apagados; nem os dados nem o gerador entram no git | painel revisado pelo Luiz |
+| E11-02c | CSV real exportado do Forms importado e calculado na hora | resultado igual ao conferido à mão numa amostra |
 | E11-03 | Piloto e ajustes | registro do piloto |
 | E11-04 | Congelamento e links (depois do parecer) | `frozen_at` preenchido; códigos iguais no formulário e na dashboard |
 

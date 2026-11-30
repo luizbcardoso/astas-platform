@@ -16,7 +16,11 @@ Três entradas, comparadas pelos mesmos métodos e métricas (detalhes em `notas
 - **Escolha:** só critérios internos, isto é, a regra de escolha v2 do Artigo 2 mais as checagens independentes (texto completo, bootstrap, mesmos trabalhos). O OpenAlex, a tendência e o questionário **não** entram na escolha: são a validação externa, feita depois (D41).
 - **Contexto e configuração do LLM (D53):** decididos por experimento na amostra de calibração, sem fixar antes. São 5 estratégias de contexto (só seções curtas; uma chamada por seção e depois a fusão; recuperação de trechos por campo; 1/5 do trabalho no Qwen3 com 32K; contexto longo pela API como teto) e 3 configurações do Qwen3 (sem raciocínio e temperatura 0; com raciocínio e temperatura 0; com raciocínio a partir de 0,5). O ponto de partida vem da literatura, e o detalhe está em `notas/modelagem_com_llm.md`. O Ollama precisa de `num_ctx` explícito ([FAQ](https://docs.ollama.com/faq)): sem isso, na A4000, o padrão é 4K ([Context length](https://docs.ollama.com/context-length)). A saída é JSON validado por esquema ([saída estruturada](https://docs.ollama.com/capabilities/structured-outputs) com Pydantic).
 - **Calibração do LLM (D43):** antes de gerar os 244 perfis, uma amostra de 20 trabalhos é processada pelo modelo local e pela API externa. O local fica como principal se: o JSON for válido em pelo menos 99% dos casos, a evidência conferir no texto em pelo menos 95% dos campos e a concordância com a API for comparável à concordância entre os dois modelos do Artigo 2 (kappa de cerca de 0,75). Se não, o local vira alternativa e a API vira a principal. O provedor e o modelo de cada saída ficam registrados.
-- **Extração de PDF (D52):** o [Docling](https://docling-project.github.io/docling/) na GPU é o extrator padrão (`AcceleratorDevice.CUDA`, ver [GPU](https://docling-project.github.io/docling/usage/gpu/)). O guia oficial dá cerca de 4 páginas por segundo numa RTX 5070 sem OCR; a A4000 é medida. Ele é conferido em cerca de 30 PDFs do acervo contra o [pymupdf4llm](https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/) (linha de base). Critérios: introdução e conclusão encontradas, similaridade com o texto que o DSpace extrai, páginas por segundo e memória de GPU. Só se o Docling falhar entram os outros: [MinerU2.5-Pro](https://github.com/opendatalab/MinerU), [Marker](https://github.com/datalab-to/marker), [PaddleOCR-VL-1.6](https://github.com/PaddlePaddle/PaddleOCR) e [GLM-OCR](https://github.com/zai-org/GLM-OCR) (referência: [OmniDocBench](https://github.com/opendatalab/OmniDocBench)).
+- **Extração de PDF (D52):** o [Docling](https://docling-project.github.io/docling/) na GPU é o extrator padrão (`AcceleratorDevice.CUDA`, ver [GPU](https://docling-project.github.io/docling/usage/gpu/)).
+  - Ele roda em CUDA como biblioteca dentro do worker, com o PyTorch da mesma versão de CUDA da imagem. O driver do host (CUDA 13.2) aceita as rodas `cu130`.
+  - A outra opção é o [docling-serve](https://github.com/docling-project/docling-serve) como serviço à parte (imagens `docling-serve-cu128` e `-cu130`, sem tag `latest`, sempre com a versão fixada). Ela fica como alternativa, porque a imagem `cu128` já veio com o `onnxruntime` de CPU no lugar do de GPU ([issue #2528](https://github.com/docling-project/docling/issues/2528)).
+  - O teste de pronto é o log mostrar `cuda` como dispositivo e as páginas por segundo.
+  - O guia oficial dá cerca de 4 páginas por segundo numa RTX 5070 sem OCR; a A4000 é medida. Ele é conferido em cerca de 30 PDFs do acervo contra o [pymupdf4llm](https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/) (linha de base). Critérios: introdução e conclusão encontradas, similaridade com o texto que o DSpace extrai, páginas por segundo e memória de GPU. Só se o Docling falhar entram os outros: [MinerU2.5-Pro](https://github.com/opendatalab/MinerU), [Marker](https://github.com/datalab-to/marker), [PaddleOCR-VL-1.6](https://github.com/PaddlePaddle/PaddleOCR) e [GLM-OCR](https://github.com/zai-org/GLM-OCR) (referência: [OmniDocBench](https://github.com/opendatalab/OmniDocBench)).
 
 ## Ponte com o OpenAlex
 
@@ -36,6 +40,39 @@ flowchart LR
 - **Períodos:** no PPGNano, 2008–2014, 2015–2020 e 2021–2026 (os do Artigo 2); nos outros programas, três períodos de mesma duração a partir do primeiro ano.
 - **Tendência:** a participação anual da pegada no total de publicações (mundo e Brasil), comparada com a evolução local.
 - **Ausência:** períodos com poucos registros mundiais e o programa ativo no tema. É um indício e nunca uma prova (`notas/openalex_ausencia.md`).
+
+## ODS (RF-A17)
+
+Acompanha os tópicos na dissertação: cada tópico local ganha o perfil de ODS dos seus trabalhos. Detalhes em `notas/ods.md`.
+
+- **Classificador:** o do OpenAlex desde outubro de 2026, aberto ([repositório](https://github.com/ourresearch/openalex-sdgs); código MIT, pesos CC0).
+  - Um LLM julgou cerca de 200 mil trabalhos, objetivo por objetivo, e uma camada de 17 × 1.024 pesos aprendeu esses julgamentos.
+  - A entrada é o vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) sobre o texto `Title: … Abstract: … Venue: …`, cortado em 2.000 caracteres (`classifier/embed.py`).
+- **No ASTAS:**
+  - roda local, na GPU ou mesmo na CPU, porque o modelo de embedding é pequeno;
+  - usa título e resumo em inglês, iguais aos da entrada A;
+  - o local de publicação fica vazio ou recebe o nome do programa, o que for mais próximo do benchmark (testado).
+- **Confiabilidade:**
+  - o OpenAlex relata F1 de 0,70 contra 0,29 do classificador antigo;
+  - o ODS 9 é dos mais fracos (F1 abaixo de 0,50), e a regra nova diz que "um novo dispositivo, material ou método não é, por si só, ODS 9", o que pesa num programa de nanociências;
+  - por isso, uma amostra de 30 trabalhos é conferida por um LLM local e por uma pessoa, com a concordância medida.
+- **Análises:**
+  - ODS por tópico local e por período;
+  - comparação com o perfil de ODS mundial e brasileiro da pegada de cada tópico (filtro `sustainable_development_goals.id` e `group_by` na API do OpenAlex).
+
+## Uso da GPU
+
+A A4000 tem 16 GB. Os jobs de GPU rodam um de cada vez, e antes de cada um o worker descarrega o modelo do Ollama (`keep_alive: 0`, ver [FAQ](https://docs.ollama.com/faq)).
+
+| Job | Modelo | Memória medida ou estimada |
+|---|---|---|
+| Extração de PDF | Docling na GPU | a medir (E4-01) |
+| Classificador de tópicos do OpenAlex v2 | Qwen3-8B com a camada de 4.516 tópicos, em 8 bits ([bitsandbytes](https://huggingface.co/docs/bitsandbytes/main/en/index)); entrada título, resumo (4.000 caracteres) e local de publicação, cortada em 384 tokens ([v2](https://github.com/ourresearch/openalex-topic-classification)) | 8,3 GB; 488 classificações em 81 s no Artigo 2. Em bf16 precisaria de cerca de 25 GB |
+| ODS | Qwen3-Embedding-0.6B mais a camada de 17 objetivos | pouco mais de 1 GB |
+| Embeddings | BGE-M3, SPECTER2 e outros | a medir |
+| LLM | Qwen3-14B no Ollama | cerca de 9,3 GB mais o contexto |
+
+O classificador de tópicos e o Qwen3-14B juntos passam de 16 GB, por isso nunca rodam ao mesmo tempo.
 
 ## Literatura relacionada (RF-A09)
 
