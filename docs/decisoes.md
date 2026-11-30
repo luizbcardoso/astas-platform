@@ -1,0 +1,38 @@
+# Decisões
+
+Cada decisão registra o que foi escolhido, o que havia antes e o motivo. Uma decisão substituída fica marcada, e a linha nova aponta para ela.
+
+| # | Data | Decisão | Antes | Motivo |
+|---|---|---|---|---|
+| D01 | 2026-11-29 | Projeto novo que reúne coleta, tópicos e interface | Três repositórios separados | Uma plataforma que gera dashboards para vários programas. Os repositórios antigos ficam como registro dos artigos |
+| D02 | 2026-11-29 | Vue 3 com FUSE UI na web e FastAPI na API | Dash imitando o visual do FUSE | O FUSE é feito para Vue. O backend em Python reaproveita os pipelines |
+| D03 | 2026-11-29 | PostgreSQL | DuckDB | Login, fila de jobs e versões precisam de escrita concorrente |
+| D04 | 2026-11-29 | ~~Admin em caminho secreto~~ (substituída por D23) | Sem login | |
+| D05 | 2026-11-29 | O NMF K=10 do Artigo 2 é a linha de base e é reproduzido | Modelo congelado sem novos estudos | Comparabilidade com o artigo publicado |
+| D06 | 2026-11-29 | LLM local Qwen3 14B, com Gemini Flash como alternativa | Qwen3 14B só para tradução | Um 27B em Q4 (cerca de 17 GB) não cabe nos 16 GB da A4000 |
+| D07 | 2026-11-29 | Classificador do OpenAlex na GPU, com a API como alternativa | As duas rotas no Artigo 2 | Volume de chamadas e custo |
+| D08 | 2026-11-29 | A plataforma substitui o `astas-interface` em astas.overclk.tech quando estiver pronta | `astas-interface` no ar | Uma só interface para o questionário |
+| D09 | 2026-11-29 | Dicionário fixo dos 5 programas da UFN | Programa como parâmetro livre | São só 5 coleções, que mudam pouco |
+| D10 | 2026-11-29 | A coleção do TEDE define o programa; os nomes anteriores servem só para exibição | Nome como está no registro | O mesmo programa mudou de nome ao longo do tempo |
+| D11 | 2026-11-29 | Duas visões: admin e dashboard | Requisitos por camada | Separa quem gera de quem consulta |
+| D12 | 2026-11-29 | O OpenAlex não entra na geração nem na escolha do modelo, só na comparação | Corpus de referência do OpenAlex na coerência do Artigo 2 | Se entrasse, os dois concordariam por construção. A coerência externa continua como um critério entre vários |
+| D13 | 2026-11-29 | O modelo padrão é escolhido aqui, partindo dos candidatos do Artigo 2 | Só o NMF K=10 | O Artigo 2 deixou melhorias como trabalho futuro |
+| D14 | 2026-11-29 | Questionário com área de formação (edital) e catálogo T01…Tn com "nenhum representa" | Lista de linhas oficiais | A lista de linhas oficiais não existe. O código do tópico liga a resposta ao sistema sem identificar ninguém |
+| D15 | 2026-11-29 | Dados gerados fora do git; a VPS recebe só a versão publicada | Banco montado dentro do repositório da interface | Quem clona gera os seus dados; a VPS não recalcula nada |
+| D16 | 2026-11-29 | Só componentes do FUSE UI; o que faltar fica de fora e é registrado | Visual imitado | Sem gambiarra. Exemplo: não há grafo, então a rede de pessoas sai |
+| D17 | 2026-11-29 | Painel qualitativo no admin, só na instância local, com rascunho por LLM local | Notebook separado | Análise no próprio sistema, sem os dados saírem da máquina |
+| D18 | 2026-11-29 | Piloto feito pela equipe da pesquisa antes do parecer | Piloto com pessoas de fora | Testar sem coletar dados de participantes |
+| D19 | 2026-11-29 | O código dos repositórios anteriores é adaptado e melhorado, não copiado | Porte | Versão final; cada melhoria é registrada |
+| D20 | 2026-11-29 | O extrator de PDF é escolhido por teste nos PDFs do acervo | pymupdf4llm sem comparação | Os benchmarks públicos divergem e alguns são do próprio fabricante |
+| D21 | 2026-11-30 | Idiomas em três camadas, com traduções por IA marcadas e feitas na geração; troca por `?lang=` | Sem detalhe | Separa o texto do autor do texto da IA |
+| D22 | 2026-11-30 | Celular primeiro: Navbar e Sheet no celular, App Shell e Sidebar no computador | Barra inferior própria | O FUSE não tem barra inferior |
+| D23 | 2026-11-30 | Admin em `/admin`, dashboard em `/dashboard/{sigla}`, siglas fixas | D04 | O caminho secreto não protege mais que o login e confundia |
+| D24 | 2026-11-30 | Domínio: `User` só para o admin; `Researcher` separado; papel na `Authorship`; até 3 tópicos do OpenAlex por trabalho; tópicos presos a uma execução; hierarquia do OpenAlex numa tabela só (`level`, `parent_id`) | Domínio com tabelas por nível e campos literais | Menos tabelas, nomes usuais e o mesmo poder de consulta |
+| D25 | 2026-11-30 | ~~Artefatos em arquivos Parquet e npy~~ (substituída por D27) | | |
+| D26 | 2026-11-30 | Sem página de pesquisador; os nomes aparecem no trabalho, com link para o TEDE | Página por pessoa | Simplicidade e foco em tópicos |
+| D27 | 2026-11-30 | PostgreSQL como único banco (pgvector para embeddings, tabela de cache); `media/` para arquivos; CSV só para exportar | D25 | Um só lugar para os dados |
+| D28 | 2026-11-30 | A banca é só texto no trabalho | Banca como pessoa no Artigo 1 | Não participa da construção do trabalho nem da autoavaliação |
+| D29 | 2026-11-30 | Palavras-chave como listas, sem agrupamento | Tabela própria | Os tópicos já cumprem esse papel |
+| D30 | 2026-11-30 | Um administrador criado pelo `.env`; troca da senha inicial controlada por `password_changed_at` vazio | Comando de criação e flag booleana | Padrão comum, sem campo extra |
+| D31 | 2026-11-30 | Fases: exploração → piloto → congelamento → coleta → análise | Coleta com data fixa | O parecer do CEP ainda não saiu |
+| D32 | 2026-11-30 | Documentação reduzida a contexto: requisitos, arquitetura, método, interface, ambiente, backlog, decisões e referências | Doze arquivos com sobreposição, plano antigo e roteiro de conversas | Menos repetição e nenhuma contradição entre arquivos |

@@ -1,46 +1,36 @@
-# CLAUDE.md, instruções para o Claude Code no astas-platform
+# CLAUDE.md
 
-Versão final do ASTAS (dissertação de Luiz Batista Cardoso, PPGNano, UFN): painel administrativo que gera, a partir dos pipelines, as dashboards públicas dos cinco programas da UFN.
+Contexto do ASTAS Platform. Leia nesta ordem: `README.md`, `docs/01_requisitos.md`, `docs/02_arquitetura.md`, `docs/03_metodo.md`, `docs/04_interface.md`, `docs/06_backlog.md` e `docs/decisoes.md`.
 
-Antes de qualquer código, leia nesta ordem: `docs/00_visao.md`, `docs/01_requisitos.md`, `docs/02_etapas.md` (execute na ordem, uma etapa por vez, e espere a revisão do Luiz), `docs/03_decisoes.md`, `docs/04_modelagem.md`, `docs/05_verificacao.md`, `docs/07_interface.md`, **`docs/08_backlog.md` (tarefas, critérios de pronto e protocolo de cada conversa)**, `docs/09_roteiro_sessoes.md` (ordem das conversas) e o plano aprovado `docs/plano_aprovado_2026-11-29.md`. Toda fonte usada entra em `docs/referencias.md`, conferida.
+## Fase atual
 
-## Repositórios de origem (somente leitura)
+**Exploração e refinamento.** Os modelos e os tópicos podem mudar e nada está congelado. As fases estão em `docs/06_backlog.md`.
 
-`/home/lb/astas-minimal`, `/home/lb/astas-topicmodel` e `/home/lb/astas-interface`. Nunca altere esses repositórios. Abra qualquer DuckDB deles com `read_only=True`; aqui não se usa DuckDB, o banco é só o PostgreSQL. O código é portado para cá, não importado de lá.
+## Repositórios anteriores (somente leitura)
+
+`/home/lb/astas-minimal`, `/home/lb/astas-topicmodel` e `/home/lb/astas-interface`. Nunca altere esses repositórios. O código deles é a base, e aqui ele é adaptado e melhorado, com cada melhoria registrada em `docs/decisoes.md`. O NMF K=10 do Artigo 2 é a linha de base e precisa ser reproduzido.
 
 ## Regras
 
-- A dashboard pública só lê a versão publicada. Nenhum modelo, embedding ou LLM roda enquanto ela está no ar.
-- A parte pública não tem login, cookies nem log de acesso. Só o painel tem login.
-- O NMF K=10 sobre os resumos em inglês é a referência do PPGNano e precisa reproduzir o Artigo 2.
-- Use os componentes e tokens do FUSE UI como vêm da biblioteca, sem workarounds. Confira a documentação em https://fuseui.overclk.tech/llms.txt antes de usar um componente.
-- Confira versões de bibliotecas e nomes de funções na documentação oficial atual. Não invente nomes.
-- Segredos só no `.env`. Nunca escreva uma chave em arquivo versionado, log ou documentação.
+- A dashboard só lê a versão publicada. Nenhum modelo, embedding ou LLM roda em tempo de visita.
+- A parte pública não tem login, cookies de rastreamento nem log de acesso.
+- As respostas do questionário existem só na instância local. Nunca vão para a versão publicada nem para APIs externas.
+- O único banco é o PostgreSQL (com pgvector). Não usar DuckDB.
+- Use os componentes do FUSE UI como vêm da biblioteca, conferidos em https://fuseui.overclk.tech/llms.txt. O que ela não tiver não se imita: registre a falta.
+- Confira versões e APIs na documentação oficial antes de usar. Não invente funções, componentes nem referências.
+- Segredos só no `.env`.
 
 ## Código
 
-- Simples, legível e de fácil manutenção. Sem comentários óbvios, sem lambdas rebuscadas.
-- Código e identificadores em inglês (`Program`, `Paper`, `Researcher`). Documentação em português.
-- Toda ação relevante usa a função de log (ação, métrica e tempo).
-- Textos da interface só nos arquivos de tradução (PT e EN), curtos e diretos.
-- Se trocar uma solução por outra melhor, registre a antiga e o motivo em `docs/03_decisoes.md`.
+- Simples, legível e de fácil manutenção. Sem comentários óbvios.
+- Identificadores em inglês. Documentação em português, direta.
+- Log de cada ação relevante (ação, métrica, tempo).
+- Textos da interface só nos arquivos de tradução.
 
-## Verificação
+## Forma de trabalho
 
-- Cada tela em 360, 768 e 1280 px, temas claro e escuro, PT e EN, comparando as capturas de celular e computador. Nada depende de passar o mouse.
-- Atualize `docs/02_etapas.md` ao concluir cada item.
-
-## Git
-
-Um commit por mudança (`feat:`, `fix:`, `docs:`, `refactor:`), com o Luiz como autor. Não faça push.
-
-## Protocolo
-
-Siga o protocolo de `docs/08_backlog.md`:
-- plano em modo plano e espera do "ok";
-- passos pequenos, cada um com commit;
-- testes e evidência;
-- documentação de acertos **e falhas**;
-- parada ao fim da etapa.
-
-Uma tarefa sem a evidência pedida não está pronta.
+- Planeje antes de implementar e espere a aprovação do plano.
+- Trabalhe em passos pequenos, com um commit por passo (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`), sem push.
+- Uma tarefa só está pronta com a evidência do critério de pronto (`docs/06_backlog.md`): testes, números ou capturas.
+- Registre no `docs/` o que funcionou **e o que falhou**, com versões e números. Decisões vão para `docs/decisoes.md` e fontes conferidas para `docs/referencias.md`.
+- Telas conferidas em 360, 768 e 1280 px, nos temas claro e escuro e em PT e EN. Nada depende de passar o mouse.

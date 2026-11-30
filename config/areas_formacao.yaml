@@ -1,7 +1,7 @@
 # Areas of base training accepted by PPGNano (questionnaire block A).
 # Source: UFN admission notice, item 1.2 Programa de Pós-graduação em Nanociências,
 # https://www.ufn.edu.br//Arquivos/vue/Edital/34bc79cd-3a3f-40a8-a0e6-51a3ee90054a.pdf
-# Copied by Luiz on 2026-11-30. The crawler of stage 3 confirms it against the PDF.
+# Copied on 2026-11-30. The crawler of stage 3 confirms it against the PDF.
 ppgnano:
   source: https://www.ufn.edu.br//Arquivos/vue/Edital/34bc79cd-3a3f-40a8-a0e6-51a3ee90054a.pdf
   masters:
