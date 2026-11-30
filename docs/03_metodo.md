@@ -10,15 +10,15 @@ Três entradas, comparadas pelos mesmos métodos e métricas (detalhes em `notas
 | B. Texto completo PT | introdução, resultados e conclusão extraídos do PDF |
 | C. Perfil por LLM (EN) | texto estruturado por aspectos (problema, nanossistema, métodos, aplicação, achados), gerado a partir de A e B, com uma evidência literal por campo |
 
-- **Métodos:** NMF (linha de base, reproduzindo o Artigo 2), BERTopic, vetores combinados, embeddings com instrução, k-LLMmeans, QualIT e TopicGPT. Os métodos caros (ClusterLLM, SciTopic) entram se houver tempo de GPU.
+- **Métodos:** NMF ([scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.NMF.html); linha de base, reproduzindo o Artigo 2), [BERTopic](https://maartengr.github.io/BERTopic/), vetores combinados, embeddings com instrução, k-LLMmeans, QualIT e TopicGPT. Os métodos caros (ClusterLLM, SciTopic) entram se houver tempo de GPU.
 - **Escolha:** só critérios internos, isto é, a regra de escolha v2 do Artigo 2 mais as checagens independentes (texto completo, bootstrap, mesmos trabalhos). O OpenAlex, a tendência e o questionário **não** entram na escolha: são a validação externa, feita depois (D41).
-- **Contexto para o LLM (D44):** o PDF nunca entra inteiro. Entram os metadados (resumos e palavras-chave) e as seções extraídas (introdução, resultados, conclusão). Seções longas, como a de resultados, são resumidas uma a uma antes de compor o perfil. Janela fixa de 16.384 tokens no Ollama (`num_ctx`), sem YaRN.
+- **Contexto para o LLM (D44):** o PDF nunca entra inteiro. Entram os metadados (resumos e palavras-chave) e as seções extraídas (introdução, resultados, conclusão). Seções longas, como a de resultados, são resumidas uma a uma antes de compor o perfil. Janela fixa de 16.384 tokens no Ollama (`num_ctx` em `options`, ver [FAQ](https://docs.ollama.com/faq); sem isso o padrão na A4000 seria 4K), sem YaRN: o Qwen3-14B tem 32.768 tokens nativos e o [cartão do modelo](https://huggingface.co/Qwen/Qwen3-14B) avisa que o YaRN pode piorar textos curtos. A saída é JSON validado por esquema ([saída estruturada do Ollama](https://docs.ollama.com/capabilities/structured-outputs) com Pydantic, temperatura 0).
 - **Calibração do LLM (D43):** antes de gerar os 244 perfis, uma amostra de 20 trabalhos é processada pelo modelo local e pela API externa. O local fica como principal se: o JSON for válido em pelo menos 99% dos casos, a evidência conferir no texto em pelo menos 95% dos campos e a concordância com a API for comparável à concordância entre os dois modelos do Artigo 2 (kappa de cerca de 0,75). Se não, o local vira alternativa e a API vira a principal. O provedor e o modelo de cada saída ficam registrados.
-- **Extração de PDF:** teste com cerca de 30 PDFs do acervo entre pymupdf4llm (linha de base), Docling, MinerU2.5-Pro, Marker, PaddleOCR-VL-1.6 e GLM-OCR. Critérios: introdução e conclusão encontradas, similaridade com o texto que o DSpace extrai, páginas por segundo e memória de GPU.
+- **Extração de PDF:** teste com cerca de 30 PDFs do acervo entre [pymupdf4llm](https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/) (linha de base), [Docling](https://docling-project.github.io/docling/), [MinerU2.5-Pro](https://github.com/opendatalab/MinerU), [Marker](https://github.com/datalab-to/marker), [PaddleOCR-VL-1.6](https://github.com/PaddlePaddle/PaddleOCR) e [GLM-OCR](https://github.com/zai-org/GLM-OCR). Referência pública: [OmniDocBench](https://github.com/opendatalab/OmniDocBench). Critérios: introdução e conclusão encontradas, similaridade com o texto que o DSpace extrai, páginas por segundo e memória de GPU.
 
 ## Ponte com o OpenAlex
 
-Um gera, o outro compara. O modelo local encontra os tópicos só nos textos do programa. O classificador do OpenAlex coloca cada trabalho na taxonomia mundial. Os dois só se cruzam depois.
+Um gera, o outro compara. O modelo local encontra os tópicos só nos textos do programa. O [classificador do OpenAlex](https://github.com/ourresearch/openalex-topic-classification) coloca cada trabalho na [taxonomia mundial](https://docs.openalex.org/api-entities/topics). Os dois só se cruzam depois.
 
 ```mermaid
 flowchart LR
@@ -37,10 +37,10 @@ flowchart LR
 
 ## Literatura relacionada (RF-A09)
 
-1. **Candidatos:** artigos da pegada no OpenAlex, mais uma busca textual com os termos do tópico, tudo em cache.
-2. **Pontuação:** `a·cosseno(BGE-M3) + b·BM25 + c·sobreposição de tópicos OpenAlex`, com pesos ajustados numa validação pequena.
+1. **Candidatos:** artigos da pegada no OpenAlex, mais uma busca textual com os termos do tópico, tudo em cache. Custo na [API do OpenAlex](https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication) (conferido em 2026-11-30): sem chave há um orçamento diário de US$ 0,10 e com a chave gratuita, de US$ 1; cada consulta por id custa 0, cada lista US$ 0,0001 e cada busca US$ 0,001; até 30 pedidos por segundo com chave.
+2. **Pontuação:** `a·cosseno(BGE-M3) + b·BM25 + c·sobreposição de tópicos OpenAlex`, com pesos ajustados numa validação pequena. Base: BM25 ([Robertson e Zaragoza, 2009](https://doi.org/10.1561/1500000019)) e busca densa ([Karpukhin et al., 2020](https://doi.org/10.18653/v1/2020.emnlp-main.550)).
 3. **Saída:** os N primeiros por tópico e por trabalho, com o motivo da escolha.
-4. **Avaliação:** precisão@10 contra duas linhas de base (só textual e só semântica).
+4. **Avaliação:** precisão@10 contra duas linhas de base (só textual e só semântica), como em [Järvelin e Kekäläinen (2002)](https://doi.org/10.1145/582415.582418).
 
 ## Verificação quantitativa (RF-A11)
 
@@ -68,7 +68,7 @@ O questionário avalia os tópicos da versão congelada pelo código T01…Tn, q
 | A. Perfil | Vínculo; área de formação (`config/areas_formacao.yaml`, mais "Outra"); tempo de vínculo; função na gestão |
 | B. Sua pesquisa | Tópicos mais próximos da sua pesquisa (até 2) ou "nenhum representa". Para cada tópico escolhido, de 1 a 5: existe no programa; representa a sua pesquisa; o rótulo descreve bem; termos e trabalhos fazem sentido; o equivalente no OpenAlex faz sentido |
 | C. Visão geral | Fidelidade, temas ausentes, evolução, utilidade para ingressantes e para a autoavaliação |
-| D. Usabilidade | SUS (10 itens) |
+| D. Usabilidade | SUS (10 itens), interpretado como em [Bangor, Kortum e Miller (2008)](https://doi.org/10.1080/10447310802205776) |
 | E. Outros (opcional) | Interface, tópico faltando, recomendações |
 
 **Análise (RF-A16):**

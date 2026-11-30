@@ -1,19 +1,19 @@
 # 01 Requisitos
 
-Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão publicada. Os requisitos são identificados, descritos e verificáveis (ISO/IEC/IEEE 29148), e os critérios de pronto estão em `06_backlog.md`.
+Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão publicada. Os requisitos são identificados, descritos e verificáveis ([ISO/IEC/IEEE 29148](https://www.iso.org/standard/72089.html)), e os critérios de pronto estão em `06_backlog.md`.
 
 ## Admin (`/admin`)
 
 | ID | Requisito | Descrição |
 |---|---|---|
-| RF-A01 | Acesso | Na primeira visita a `/admin`, sem usuário no banco, uma tela de configuração cria a conta (e-mail e senha). Depois disso: login com e-mail e senha; senha com hash Argon2id; sessão no servidor com cookie `HttpOnly`, `Secure` e `SameSite=Strict`, válida por 7 dias; 10 tentativas erradas bloqueiam por 15 minutos; troca de senha e de e-mail na página de configurações do admin. Sem sessão, `/admin/**` leva ao login e a API responde 401. Usa bibliotecas consolidadas, sem criptografia própria. |
+| RF-A01 | Acesso | Na primeira visita a `/admin`, sem usuário no banco, uma tela de configuração cria a conta (e-mail e senha). Depois disso: login com e-mail e senha; senha com hash Argon2id; sessão no servidor com cookie `HttpOnly`, `Secure` e `SameSite=Strict`, válida por 7 dias; 10 tentativas erradas bloqueiam por 15 minutos; troca de senha e de e-mail na página de configurações do admin. Sem sessão, `/admin/**` leva ao login e a API responde 401. Usa bibliotecas consolidadas, sem criptografia própria. Referências: [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) e [Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html). |
 | RF-A02 | Programas | Dicionário fixo dos 5 PPGs da UFN (`config/programs.yaml`): coleção, sigla, nomes anteriores, descrição, data de criação e link do questionário. O admin escolhe quais programas processar e quais publicar. O endereço do OAI-PMH é configurável e testável. |
-| RF-A03 | Coleta | OAI-PMH (`xoai`), completa ou incremental (`from=`), retomável. O total é conferido com o `completeListSize` e com a página web. Mostra quantos registros são novos, alterados ou iguais. |
+| RF-A03 | Coleta | [OAI-PMH 2.0](https://www.openarchives.org/OAI/openarchivesprotocol.html) (`xoai`), completa ou incremental (`from=`), retomável. O total é conferido com o `completeListSize` e com a página web. Mostra quantos registros são novos, alterados ou iguais. |
 | RF-A04 | Limpeza e carga | Regras do Artigo 1, adaptadas: nomes, idioma, palavras-chave, datas, deduplicação, ano pela capa. Cada correção fica em auditoria. Registros cujo programa não bate com a coleção vão para revisão. |
 | RF-A05 | Texto completo | PDF para Markdown, com introdução, conclusão e corpo extraídos. Tradução por LLM só do que falta em inglês, marcada como tradução. Só reprocessa o que mudou. |
 | RF-A06 | Modelagem | Modelo, entrada, K ou tamanho mínimo, sementes e vocabulário configuráveis, com o padrão definido na etapa 5. Usa a GPU quando há. Cada execução fica salva com parâmetros e versões. |
 | RF-A07 | Rótulos e facetas | Rótulo PT e EN por LLM para cada tópico, editável. Facetas (nanossistema, aplicação, métodos) com o trecho do texto que serve de evidência. Cada tópico tem um código estável (T01…) dentro da versão. |
-| RF-A08 | OpenAlex | Classificador v2 na GPU, com a API como alternativa. Guarda até 3 tópicos por trabalho, com posição e probabilidade, mais a hierarquia Domain → Field → Subfield → Topic. |
+| RF-A08 | OpenAlex | [Classificador v2](https://github.com/ourresearch/openalex-topic-classification) na GPU, com a API como alternativa. Guarda até 3 tópicos por trabalho, com posição e probabilidade, mais a hierarquia Domain → Field → Subfield → Topic ([Topics](https://docs.openalex.org/api-entities/topics)). |
 | RF-A09 | Literatura relacionada | Artigos do OpenAlex mais próximos de cada tópico e de cada trabalho, com o motivo da escolha (`03_metodo.md`). |
 | RF-A10 | Comparação e tendência | Cruzamento tópico local × OpenAlex nos 4 níveis, séries anuais no mundo e no Brasil, tendência e análise de ausência (`notas/openalex_ausencia.md`). |
 | RF-A11 | Métricas | Métricas de cada execução, globais e por tópico, com comparação entre execuções (`03_metodo.md`). |
@@ -47,7 +47,7 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RNF03 | A dashboard só lê o esquema `pub`: p95 abaixo de 1 s com 160 acessos simultâneos, sem GPU. |
 | RNF04 | Geração na GPU NVIDIA quando há, e por APIs (OpenAlex, Gemini) quando não há. |
 | RNF05 | `media/`, `data/` e `cache/` ficam fora do git. Para a VPS vai só a exportação da versão publicada. |
-| RNF06 | Componentes do FUSE UI como vêm da biblioteca. A animação respeita `prefers-reduced-motion`. |
+| RNF06 | Componentes do [FUSE UI](https://fuseui.overclk.tech/llms.txt) como vêm da biblioteca. A animação usa o módulo [Animation](https://fuseui.overclk.tech/animation.md) e respeita [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). |
 | RNF07 | Telas conferidas em 360, 768 e 1280 px, claro e escuro, PT e EN. Nada depende de passar o mouse. |
 | RNF08 | A parte pública não tem login, cookies de rastreamento nem log de acesso. Senhas com argon2. As respostas do questionário não saem da instância local nem vão para APIs externas. |
 | RNF09 | Segredos só no `.env`. O repositório traz apenas o `.env.example`. |

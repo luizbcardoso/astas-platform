@@ -31,7 +31,8 @@ Atualizado em 2026-11-30.
 - **Interface:**
   - 4 seções (Início, Tópicos, Trabalhos, Mundo) com barra inferior no celular;
   - rede do trabalho com uma biblioteca de grafo dedicada;
-  - logos dos programas, da UFN e da Overclock; ASTAS como nome em texto;
+  - logos dos programas, da UFN e da Overclock, com versões para fundo claro e escuro; ASTAS como nome em texto;
+  - animação com os presets do FUSE e `v-in-view`, sem contagem animada e respeitando o movimento reduzido;
   - protótipo com os dados do Artigo 2 na etapa 2.
 - **Outros:**
   - períodos do Artigo 2 no PPGNano;
@@ -40,44 +41,48 @@ Atualizado em 2026-11-30.
 
 ## A conferir
 
+Conferidos em 2026-11-30 e retirados da lista, com o resultado registrado:
+- versões atuais das bibliotecas (`referencias.md`, tabela de documentação técnica);
+- coluna `vector` com tamanhos diferentes e índice parcial por modelo (`02_arquitetura.md`);
+- saída estruturada do Ollama e contexto padrão de 4K abaixo de 24 GiB de VRAM (`03_metodo.md`, `05_ambiente.md`);
+- nome do Gemini Flash (`referencias.md`);
+- BERTopic com LLM pelo Ollama (`notas/modelagem_com_llm.md`);
+- modelo de embedding com instrução: multilingual-e5-large-instruct (`notas/modelagem_com_llm.md`);
+- custos e limites da API do OpenAlex (`03_metodo.md`);
+- FUSE: Login, Settings Section e Form existem; a Confusion Matrix é só quadrada; os gráficos mostram valores só no tooltip; animação por presets e `v-in-view` (`04_interface.md`);
+- endpoint OAI-PMH do TEDE respondendo ao `Identify`;
+- referências de busca, SUS, WCAG, Nielsen, extração de PDF e modelagem com LLM (`referencias.md`).
+
 ### Técnico (antes de implementar)
 
 | Item | Onde é usado |
 |---|---|
-| Biblioteca de grafo para a rede do trabalho (candidata: Cytoscape.js): versão, licença, tamanho e acessibilidade | E2-13 |
-| Versões atuais de FastAPI, SQLAlchemy, Alembic, Vue, Vite, vue-i18n, PostgreSQL com pgvector, imagem CUDA e FUSE UI (CLI) | E2 |
-| pgvector: vetores de tamanhos diferentes numa coluna, com índice parcial por modelo | E2-04 |
-| Biblioteca de hash Argon2id e de sessão para FastAPI (consolidadas e mantidas) | E2-07 |
-| FUSE: Login, Settings Section e Form para a conta; Confusion Matrix para matriz não quadrada; gráficos com valores visíveis sem tooltip | E2-09, E10 |
-| Ollama: saída estruturada por esquema JSON e `num_ctx` padrão da versão instalada | E5 |
+| Cytoscape.js (3.35.0, MIT, sem dependências): tamanho no bundle, toque e acessibilidade (texto alternativo da rede) | E2-13 |
+| FUSE depois do `add`: biblioteca dos gráficos (provável Unovis), evento de clique no Scatter Chart, animação própria dos gráficos | E2-09, E2-13 |
+| Biblioteca de sessão no servidor para o FastAPI (o hash fica com o argon2-cffi) | E2-07 |
+| Fixar as versões de cada ferramenta ao instalar, com a tag da imagem `pgvector/pgvector` e da imagem CUDA | E2 |
 | API externa compatível com OpenAI (endereço, nome do modelo, preço e limites) | calibração D43 |
-| Nome atual do modelo Gemini Flash | alternativa |
-| BERTopic: API de representação de tópicos com LLM e de embeddings já prontos | E5 |
-| Modelo de embedding com instrução que caiba na A4000 | E5 |
-| OpenAlex: limites e custo com chave; endpoints de contagem por ano e da taxonomia | E7 |
+| Qwen3 com o raciocínio desligado e temperatura 0 na saída estruturada | E5 |
+| OpenAlex: endpoints de contagem por ano (`group_by`) e da taxonomia | E7 |
 | Classificador OpenAlex v2 em 8 bits dentro do container | E7-02 |
 | Extratores: licenças (Marker e MinerU têm limites comerciais) e memória de GPU | E4-01 |
-| Endpoint OAI-PMH do TEDE ainda ativo; checksums de `data/seed` contra o TEDE | E3 |
+| Checksums de `data/seed` contra o TEDE | E3 |
 | Siglas e dados dos programas no site da UFN; áreas do edital contra o PDF | E3-02 |
 
-### Referências (marcadas "a conferir" em `referencias.md`)
+### Marca
 
-- **Engenharia de software e interface:**
-  - Pressman e Maxim; Sommerville (edição e ano);
-  - ISO/IEC/IEEE 29148 e ISO/IEC 25010;
-  - Bangor et al. (2008) sobre o SUS;
-  - Munzner (2014); heurísticas de Nielsen; WCAG 2.2.
-- **Extração de PDF:**
-  - OmniDocBench (autores e DOI) e READoc;
-  - Marker, PaddleOCR-VL-1.6, MinerU2.5-Pro, PaddleOCR-VL-1.5, GLM-OCR e olmOCR-2;
-  - comparação da Needl.ai.
-- **Busca e avaliação:** Robertson e Zaragoza (BM25); Karpukhin et al. (DPR); Järvelin e Kekäläinen (nDCG).
-- **Modelagem com LLM:**
-  - Petukhova et al. (2025); El Ghalayini et al. (2025);
-  - Controllable Clustering (EMNLP 2025); Perspectives;
-  - QualIT, k-LLMmeans, ClusterLLM, GoalEx, SciTopic.
-- **OpenAlex:** estudos sobre a cobertura por idioma e por tipo de documento (ainda por buscar).
-- **Ferramentas:** vue-i18n.
+| Item | Situação |
+|---|---|
+| SVG da Overclock | ainda não recebido |
+| Versões derivadas dos logos (PPGNano para fundo claro, UFN para fundo escuro) | aceite da coordenação do PPGNano e da UFN antes da versão publicada |
+
+### Referências ainda marcadas "a conferir" em `referencias.md`
+
+- Pressman e Maxim; Sommerville (edição e ano);
+- ISO/IEC/IEEE 29148 e ISO/IEC 25010;
+- Munzner (2014);
+- Marker (versão e licença), GLM-OCR e olmOCR (relatórios técnicos);
+- estudos sobre a cobertura do OpenAlex por idioma e por tipo de documento (ainda por buscar).
 
 ## Medido na execução
 
@@ -87,5 +92,4 @@ Critérios em `03_metodo.md` e evidências em `06_backlog.md`:
 - modelo padrão e K;
 - pesos da literatura relacionada;
 - limiar da análise de ausência;
-- se a Confusion Matrix do FUSE serve;
 - texto final do questionário (depois do piloto e do parecer do CEP).

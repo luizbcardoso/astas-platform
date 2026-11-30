@@ -18,6 +18,7 @@ Contexto do ASTAS Platform. Leia nesta ordem: `README.md`, `docs/01_requisitos.m
 - O único banco é o PostgreSQL (com pgvector). Não usar DuckDB.
 - Use os componentes do FUSE UI como vêm da biblioteca, conferidos em https://fuseui.overclk.tech/llms.txt. O que ela não tiver não se imita: compõe-se com os componentes dela ou, só para o grafo, usa-se uma biblioteca dedicada (D45). Registre cada caso.
 - Confira versões e APIs na documentação oficial antes de usar. Não invente funções, componentes nem referências.
+- Toda afirmação técnica em `docs/` leva o link da fonte (documentação oficial, artigo ou guia). As versões conferidas ficam em `docs/referencias.md`.
 - Segredos só no `.env`.
 
 ## Código

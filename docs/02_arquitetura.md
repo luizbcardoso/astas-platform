@@ -4,13 +4,13 @@
 
 | Camada | Tecnologia |
 |---|---|
-| Web (admin e dashboard) | Vue 3, Vite, TypeScript, FUSE UI, vue-i18n |
-| API | FastAPI, SQLAlchemy, Alembic |
-| Worker | Python 3.12 com CUDA: coleta, extração de PDF, modelos, classificador do OpenAlex |
-| Dependências | `uv` com `uv.lock` no Python; `npm` com `package-lock.json` na web; versões exatas |
-| Banco | PostgreSQL com pgvector |
-| LLM | Ollama local (Qwen3 14B) como principal; API externa compatível com OpenAI (ex.: GLM) ou Gemini como alternativa, ativada só se o local falhar na calibração (D43) |
-| Orquestração | Docker Compose, com o worker no perfil `gpu` ou `cpu` |
+| Web (admin e dashboard) | [Vue 3](https://vuejs.org/guide/introduction.html), [Vue Router](https://router.vuejs.org/), [Vite](https://vite.dev/guide/), [TypeScript](https://www.typescriptlang.org/docs/), [FUSE UI](https://fuseui.overclk.tech/llms.txt) (sobre [Tailwind CSS v4](https://tailwindcss.com/docs/installation/using-vite) e [Reka UI](https://reka-ui.com/)), [vue-i18n](https://vue-i18n.intlify.dev/) |
+| API | [FastAPI](https://fastapi.tiangolo.com/), [SQLAlchemy 2](https://docs.sqlalchemy.org/en/20/), [Alembic](https://alembic.sqlalchemy.org/en/latest/), [Pydantic](https://docs.pydantic.dev/latest/) |
+| Worker | Python 3.12 com CUDA: coleta ([OAI-PMH 2.0](https://www.openarchives.org/OAI/openarchivesprotocol.html)), extração de PDF, modelos, [classificador do OpenAlex](https://github.com/ourresearch/openalex-topic-classification) |
+| Dependências | [`uv`](https://docs.astral.sh/uv/) com `uv.lock` no Python; `npm` com [`package-lock.json`](https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json) na web; versões exatas |
+| Banco | [PostgreSQL](https://www.postgresql.org/docs/current/) com [pgvector](https://github.com/pgvector/pgvector) (imagem `pgvector/pgvector`) |
+| LLM | [Ollama](https://docs.ollama.com/) local ([Qwen3 14B](https://huggingface.co/Qwen/Qwen3-14B)) como principal; API externa compatível com OpenAI (ex.: [GLM](https://docs.z.ai/guides/overview/quick-start)) ou [Gemini](https://ai.google.dev/gemini-api/docs/openai) como alternativa, ativada só se o local falhar na calibração (D43) |
+| Orquestração | [Docker Compose](https://docs.docker.com/compose/), com o worker no [perfil](https://docs.docker.com/compose/how-tos/profiles/) `gpu` ([reserva de GPU](https://docs.docker.com/compose/how-tos/gpu-support/)) ou `cpu` |
 
 As versões são fixadas na etapa 2, depois de conferidas na documentação oficial.
 
@@ -56,14 +56,14 @@ classDiagram
 | `OpenAlexTopic` | `id` (id do OpenAlex), `level` (domain, field, subfield, topic), `name`, `parent_id` | A hierarquia do OpenAlex numa tabela só |
 | `PaperOpenAlexTopic` | `paper_id`, `openalex_topic_id`, `rank` (1 a 3), `score`, `source` (local, api) | Como no OpenAlex: o rank 1 é o tópico principal |
 | `Snapshot` | `program_id`, `run_id`, `version`, `status` (draft, published, archived), `published_at`, `frozen_at` | `frozen_at` preenchido impede mudar a versão durante a coleta |
-| `User` | `email`, `password_hash`, `last_login_at` | Criado na tela de configuração da primeira visita. Hash Argon2id |
+| `User` | `email`, `password_hash`, `last_login_at` | Criado na tela de configuração da primeira visita. Hash Argon2id ([RFC 9106](https://www.rfc-editor.org/rfc/rfc9106); parâmetros mínimos do [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html): 19 MiB, t=2, p=1), com [argon2-cffi](https://argon2-cffi.readthedocs.io/) |
 
 **Tabelas de apoio** (fora do diagrama):
 - `job`: fila e log.
 - `audit_event`: correções da limpeza.
 - `review_item`: fusões e divergências a conferir.
 - `metric`: `run_id`, `topic_id` (pode ser vazio), `name`, `value`.
-- `embedding`: `paper_id`, `model`, `input`, `vector`. Todo embedding gerado por qualquer método (BGE-M3, SPECTER2, perfis da entrada C, testes) é guardado aqui.
+- `embedding`: `paper_id`, `model`, `input`, `vector`. Todo embedding gerado por qualquer método (BGE-M3, SPECTER2, perfis da entrada C, testes) é guardado aqui. A coluna é `vector` sem dimensão fixa, e cada modelo tem um índice HNSW parcial por expressão (`(vector::vector(1024)) ... WHERE model = ...`), como no [README do pgvector](https://github.com/pgvector/pgvector#can-i-store-vectors-with-different-dimensions-in-the-same-column). O HNSW indexa até 2.000 dimensões em `vector` e 4.000 em `halfvec`.
 - `document_chunk`: trechos do texto completo.
 - `facet`.
 - `openalex_trend`: `openalex_topic_id`, `year`, `scope` (world, brazil), `count`, `share`.
@@ -84,5 +84,5 @@ O cruzamento tópico local × OpenAlex é calculado por consulta, e não guardad
 
 ## Implantação
 
-- **Local:** todos os serviços, com o worker na GPU e o Ollama no host (`host.docker.internal:11434`).
-- **VPS:** recebe só a exportação do esquema `pub` e os arquivos de `media/` usados por ela. Não tem worker nem GPU. Fica atrás de um Cloudflare Tunnel.
+- **Local:** todos os serviços, com o worker na GPU ([NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)) e o Ollama no host (`host.docker.internal:11434`).
+- **VPS:** recebe só a exportação do esquema `pub` e os arquivos de `media/` usados por ela. Não tem worker nem GPU. Fica atrás de um [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/).

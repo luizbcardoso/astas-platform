@@ -1,57 +1,113 @@
 # 04 Interface
 
+Base: [Vue 3](https://vuejs.org/guide/introduction.html) com [Vue Router](https://router.vuejs.org/) e [FUSE UI](https://fuseui.overclk.tech/). O FUSE é recente, então o contexto dele vem da documentação para LLMs: [llms.txt](https://fuseui.overclk.tech/llms.txt) (em português: [pt/llms.txt](https://fuseui.overclk.tech/pt/llms.txt)). Cada página da documentação existe também em `.md`, por exemplo [button.md](https://fuseui.overclk.tech/components/button.md).
+
+## Como o FUSE funciona
+
+- **Instalação:** [guia oficial](https://fuseui.overclk.tech/getting-started/installation.md).
+  - A CLI `npx @overclock/fuse-ui@latest init` cria o `components.json`, os tokens (`globals.css`), o helper `cn()` e o alias `@`.
+  - `add <componente>` copia o código para o projeto; `diff` mostra o que mudou na biblioteca.
+  - O pacote do npm é só a CLI ([`@overclock/fuse-ui`](https://www.npmjs.com/package/@overclock/fuse-ui), 0.8.0, MIT, conferido em 2026-11-30). Não existe biblioteca compartilhada em tempo de execução.
+- **Requisitos:**
+  - Node 18 ou mais novo;
+  - [Tailwind CSS v4](https://tailwindcss.com/docs/installation/using-vite) com o plugin `@tailwindcss/vite`;
+  - primitivas do [Reka UI](https://reka-ui.com/).
+- **Código-fonte:** o repositório da biblioteca é privado. O que cada componente usa por dentro, por exemplo a biblioteca dos gráficos, só se vê depois do `add`.
+
 ## Tema
 
-- Theming e Dark mode do FUSE (classe `.dark`, `useColorMode`).
+- [Theming](https://fuseui.overclk.tech/getting-started/theming.md) por tokens CSS semânticos e [Dark mode](https://fuseui.overclk.tech/getting-started/dark-mode.md) com a classe `.dark` no `<html>`, controlada por `useColorMode`.
+- O [Theme generator](https://fuseui.overclk.tech/theme-generator) confere o contraste nos dois modos.
 - O padrão segue o aparelho, um botão troca, e a escolha fica no `localStorage`.
-- A paleta de tópicos e áreas é validada nos dois temas, quanto a contraste e daltonismo.
+- A paleta de tópicos e áreas é validada nos dois temas, quanto a contraste e daltonismo ([WCAG 2.2](https://www.w3.org/TR/WCAG22/)).
 
 ## Idiomas
 
 | Camada | Origem | Na tela |
 |---|---|---|
-| Interface (menus, botões) | `pt-BR.json` e `en.json` (vue-i18n) | sem marca |
+| Interface (menus, botões) | `pt-BR.json` e `en.json` ([vue-i18n](https://vue-i18n.intlify.dev/)) | sem marca |
 | Acervo (títulos, resumos, palavras-chave) | Original do TEDE. O que falta é traduzido por IA na geração, registrado em `Paper.provenance` | selo "tradução por IA" |
 | Gerado (rótulos, facetas, texto do método) | Gerado nos dois idiomas e editável no admin | selo "gerado por IA" |
 
 - Nada é traduzido no momento da visita.
 - Troca por `?lang=en` ou pelo botão. O padrão é o idioma do navegador, e na dúvida PT.
-- Datas e números são formatados pelo idioma (`Intl`).
+- Datas e números são formatados pelo idioma com [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl).
+- O FUSE não tem sistema de idiomas próprio. O [Date Picker](https://fuseui.overclk.tech/components/date-picker.md) e o [Number Field](https://fuseui.overclk.tech/components/number-field.md) já formatam conforme o idioma.
 - Os nomes de tópicos do OpenAlex existem só em inglês: aparecem como no original, com a tradução marcada.
 
 ## Layout
 
 | Largura | Navegação | Conteúdo |
 |---|---|---|
-| < 768 px | Barra inferior fixa com as 4 seções (Button e ícones do FUSE) e topo enxuto | Uma coluna, tabelas como lista de cartões |
-| 768 a 1279 px | Navbar | Duas colunas |
-| ≥ 1280 px | App Shell e Sidebar | Grade |
+| < 768 px | Barra inferior fixa com as 4 seções ([Button](https://fuseui.overclk.tech/components/button.md) e ícones do FUSE) e topo enxuto | Uma coluna, tabelas como lista de cartões |
+| 768 a 1279 px | [Navbar](https://fuseui.overclk.tech/components/navbar.md) | Duas colunas |
+| ≥ 1280 px | [App Shell](https://fuseui.overclk.tech/blocks/app-shell.md) e [Sidebar](https://fuseui.overclk.tech/components/sidebar.md) | [Grid](https://fuseui.overclk.tech/components/grid.md) |
 
 - Celular primeiro, uma ideia por tela, valores escritos nos gráficos.
-- Animações do FUSE com `prefers-reduced-motion` e Skeleton no carregamento.
 - Teste também a 240 px, que é o efeito da fonte grande do Android.
 - Nenhum gráfico captura a rolagem da página.
-- Alvos de toque de 44 px.
-- **Rede do trabalho:** biblioteca de grafo dedicada só a esse bloco, com as cores do tema do FUSE, sem zoom pela roda do mouse e sem depender de passar o mouse (D45).
+- Alvos de toque de 44 px ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)).
+- **Rede do trabalho:** uma biblioteca de grafo dedicada só a esse bloco, com as cores do tema do FUSE, sem zoom pela roda do mouse e sem depender de passar o mouse (D45). A candidata é o [Cytoscape.js](https://js.cytoscape.org/) (3.35.0, MIT, sem dependências, conferido no [npm](https://www.npmjs.com/package/cytoscape) em 2026-11-30).
 - **Barra inferior do celular:** montada com Button do FUSE num contêiner fixo (D46).
+
+## Animação
+
+O FUSE tem um módulo de [Animation](https://fuseui.overclk.tech/animation.md) com 32 presets em utilitários do Tailwind. Só os presets usados entram no CSS.
+
+| Recurso | Como | Uso no ASTAS |
+|---|---|---|
+| Entrada | `animate-fade`, `animate-slide-up`, `animate-zoom`, `animate-blur-up` e outros (18 no total) | Cartões e gráficos ao aparecer |
+| Revelação ao rolar | Diretiva `v-in-view` com o prefixo `in-view:` (`npx @overclock/fuse-ui@latest add in-view`). Toca uma vez; com `.repeat`, toca toda vez | Seções abaixo da dobra |
+| Escalonamento | Não há utilitário próprio: cada item recebe um `motion-delay-{ms}` maior | Grade de cartões de tópicos e os 4 números do Início |
+| Tempo | `motion-duration-{ms}`, `motion-delay-{ms}`, `motion-ease-out`, `motion-ease-spring` | Padrão curto, entre 150 e 300 ms |
+| Repetir ao filtrar | Trocar a `key` do elemento ou alternar a classe | Gráfico redesenhado ao mudar o filtro |
+| Movimento reduzido | Com [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion), todo preset termina na hora e os loops param; o conteúdo continua aparecendo | Automático |
+| Carregamento | [Skeleton](https://fuseui.overclk.tech/components/skeleton.md) e [Spinner](https://fuseui.overclk.tech/components/spinner.md), que também param com movimento reduzido | Antes dos dados |
+
+**O que o FUSE não documenta:**
+- **Contagem animada dos números:** o [Stat Card](https://fuseui.overclk.tech/blocks/stat-card.md) não tem. O número entra com `animate-slide-up` ou `animate-fade`, sem contar de 0 até o valor.
+- **Animação interna dos gráficos:** nenhuma página de gráfico fala de animação ao montar nem ao trocar os dados. O movimento vem do preset aplicado ao [Chart Card](https://fuseui.overclk.tech/blocks/chart-card.md) e da troca de `key` ao filtrar. Se o gráfico instalado animar sozinho, isso fica registrado.
+
+## Gráficos do FUSE: o que eles fazem e o que falta
+
+Conferido nas páginas de cada gráfico em 2026-11-30.
+
+| Gráfico | O que traz | Limite para o ASTAS | Saída |
+|---|---|---|---|
+| [Bar Chart](https://fuseui.overclk.tech/charts/bar-chart.md) | `data`, `x`, `series`, `stacked`, `valueFormat`, legenda; tabela oculta para leitor de tela | Os valores só aparecem no tooltip, ao passar o mouse | Totais escritos no Chart Card ou ao lado, com [Bar List](https://fuseui.overclk.tech/charts/bar-list.md) |
+| [Line Chart](https://fuseui.overclk.tech/charts/line-chart.md) | `series`, `curveType` (padrão `CurveType.MonotoneX`), `area`, legenda; o tooltip segue o ponteiro | O mesmo: nada escrito sem passar o mouse | O valor inicial, o final e a variação escritos no cartão |
+| [Scatter Chart](https://fuseui.overclk.tech/charts/scatter-chart.md) | `x`, `y`, `pointSize`, `color`, linha de tendência opcional | Não documenta evento de clique nem destaque de série, e o mapa precisa de "tocar no ponto abre o trabalho" | Conferir depois do `add`; se não houver evento, a lista de trabalhos ao lado faz a ligação |
+| [Confusion Matrix](https://fuseui.overclk.tech/charts/confusion-matrix.md) | Matriz quadrada com um só vetor de `labels`; cada célula mostra o número escrito | Não serve para tópico × período nem para tópico × OpenAlex, que não são quadradas | [Table](https://fuseui.overclk.tech/components/table.md) com a intensidade por célula |
+| [Sparkline](https://fuseui.overclk.tech/charts/sparkline.md), [Donut Chart](https://fuseui.overclk.tech/charts/donut-chart.md) (legenda e rótulo central), [Tracker](https://fuseui.overclk.tech/charts/tracker.md) | Como na documentação | — | Uso direto |
+
+O `CurveType.MonotoneX` é a API do [Unovis](https://unovis.dev/), o que indica que os gráficos do FUSE usam o Unovis. Isso só se confirma depois do `add`.
 
 ## Princípios
 
 - **TL;DR em cada página:** no topo, 2 a 4 números que importam. Abaixo, uma visualização principal. O detalhe fica para quem rolar ou tocar.
 - **Interativo antes de textual:** cartões que abrem, filtros que redesenham os gráficos com animação, pontos que levam ao trabalho.
 - **Poucas métricas e bem explicadas:** cada número tem um rótulo escrito. As métricas técnicas ficam só na página "Como foi feito".
+- **Nada depende de passar o mouse:** os tooltips dos gráficos são um extra. O [Tooltip](https://fuseui.overclk.tech/components/tooltip.md) e o [Hover Card](https://fuseui.overclk.tech/components/hover-card.md) não levam informação que não esteja na tela.
 - **A referência é o `astas-interface`, mas não é para copiar:** menos métricas, mais interação e animação.
 
 ## Marca
 
 | Elemento | Onde aparece | Arquivo |
 |---|---|---|
-| Logo do programa (PPGNano; um por programa) | Topo da dashboard do programa | `web/public/brand/programs/{sigla}.svg`, com o caminho em `config/programs.yaml` (`logo`) |
-| Logo da UFN | Topo ou rodapé, ao lado do logo do programa | `web/public/brand/ufn.svg` |
-| Logo da Overclock | Rodapé, junto ao crédito do FUSE UI | `web/public/brand/overclock.svg` |
-| ASTAS | Topo, como marca textual (nome em tipografia do tema) | sem logo por enquanto; trocar quando houver |
+| Logo do PPGNano | Topo da dashboard do programa | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg`; o caminho fica em `config/programs.yaml` (`logo.on_light`, `logo.on_dark`) |
+| Logo da UFN | Topo ou rodapé, ao lado do logo do programa | `web/public/brand/ufn-on-{light,dark}.svg` |
+| Logo da Overclock | Rodapé, junto ao crédito do FUSE UI | `web/public/brand/overclock.svg` (ainda não recebido) |
+| ASTAS | Topo, como marca textual (nome em tipografia do tema) | sem logo oficial; o ícone provisório do `astas-interface` não é usado |
 
-Os SVGs são usados como recebidos, com versão clara e escura quando existir.
+**Arquivos:**
+- **Originais** (recebidos em 2026-11-30):
+  - `ppgnano-*-on-dark.svg`: o logo do PPGNano é todo branco, para fundo escuro;
+  - `ufn-on-light.svg`: o logo da UFN é azul `#1C4D87` com azuis claros, para fundo claro.
+- **Derivados** (só troca de cor, sem mudar o desenho):
+  - `ppgnano-*-on-light.svg`: branco trocado por `#1C4D87`;
+  - `ufn-on-dark.svg`: `#1C4D87` trocado por branco, com os azuis claros mantidos.
+- **Uso:** o tema escolhe a versão. Os derivados precisam do aceite da coordenação do PPGNano e da UFN antes da versão publicada.
+- **Horizontal ou vertical:** o horizontal vai no topo do computador; o vertical, ou só o emblema, no celular.
 
 ## Navegação
 
@@ -69,63 +125,77 @@ Quatro seções, iguais no celular e no computador:
 ## Páginas
 
 ### Início
-- **Topo:** logos do programa e da UFN, nome do programa e aviso de "não validado" quando for o caso.
-- **4 cartões com números animados:** trabalhos, dissertações/teses, primeiro e último ano, orientadores.
-- **Gráfico principal:** trabalhos por ano, com filtro animado por tipo (Tabs: todos, mestrado, doutorado).
-- **Tópicos em destaque:** 3 a 4 cartões (código, rótulo, tamanho, sparkline). Tocar abre o tópico.
+- **Topo:** logos do programa e da UFN e nome do programa. Quando for o caso, aviso de "não validado" ([Alert](https://fuseui.overclk.tech/components/alert.md)).
+- **4 cartões ([Stat Card](https://fuseui.overclk.tech/blocks/stat-card.md)) com entrada escalonada:** trabalhos, dissertações/teses, primeiro e último ano, orientadores.
+- **Gráfico principal:** trabalhos por ano, com filtro por tipo ([Tabs](https://fuseui.overclk.tech/components/tabs.md): todos, mestrado, doutorado), redesenhado com animação.
+- **Tópicos em destaque:** 3 a 4 cartões ([Card](https://fuseui.overclk.tech/components/card.md): código, rótulo, tamanho, Sparkline). Tocar abre o tópico.
 - **"O que mudou":** um cartão com os tópicos que mais cresceram e os que mais caíram entre o primeiro e o último período.
 
 ### Tópicos
-- **Grade de cartões T01…Tn:** rótulo, tamanho, área e sparkline, com filtro por área.
-- **Mapa dos trabalhos:** dispersão 2D colorida por tópico. Tocar num ponto abre o trabalho, e escolher um tópico destaca os pontos dele.
-- **Matriz tópico × período:** a intensidade mostra o número de trabalhos.
+- **Grade de cartões T01…Tn:** rótulo, tamanho, área e Sparkline, com filtro por área ([Toggle](https://fuseui.overclk.tech/components/toggle.md) ou [Select](https://fuseui.overclk.tech/components/select.md)).
+- **Mapa dos trabalhos:** dispersão 2D colorida por tópico. Tocar num ponto abre o trabalho, e escolher um tópico destaca os pontos dele (ver o limite do Scatter Chart acima).
+- **Matriz tópico × período:** Table com a intensidade mostrando o número de trabalhos.
 
 ### Tópico (`/topicos/T03`)
-- **Cabeçalho:** código, rótulo, número de trabalhos, área e selo "gerado por IA".
+- **Cabeçalho:**
+  - [Breadcrumb](https://fuseui.overclk.tech/components/breadcrumb.md);
+  - código, rótulo, número de trabalhos e área;
+  - selo "gerado por IA" ([Badge](https://fuseui.overclk.tech/components/badge.md)).
 - **Corpo:**
   - termos principais (Bar List);
-  - evolução no tempo (linha);
+  - evolução no tempo (Line Chart);
   - facetas mais comuns (nanossistema, aplicação).
 - **Local × Mundo:**
-  - caminho na taxonomia do OpenAlex (Domain › Field › Subfield › Topic);
+  - caminho na taxonomia do OpenAlex (Domain › Field › Subfield › Topic), escrito como Breadcrumb;
   - tendência no mundo e no Brasil contra a local;
   - aviso de cobertura.
-- **Trabalhos do tópico:** lista de cartões.
+- **Trabalhos do tópico:** lista de cartões com [Pagination](https://fuseui.overclk.tech/components/pagination.md).
 - **Na literatura mundial:** até 5 artigos (título, ano, link).
 
 ### Trabalhos
-- **Busca no topo**, sem diferenciar acentos, com filtros por ano, tipo e tópico.
-- **Resultado em cartões:** título, autor, ano e tópico principal.
+- **Busca no topo** ([Input](https://fuseui.overclk.tech/components/input.md) ou [Command](https://fuseui.overclk.tech/components/command.md)), sem diferenciar acentos.
+- **Filtros** ([Filter Bar](https://fuseui.overclk.tech/blocks/filter-bar.md)):
+  - ano ([Slider](https://fuseui.overclk.tech/components/slider.md) de intervalo);
+  - tipo;
+  - tópico.
+
+  No celular, os filtros abrem num [Sheet](https://fuseui.overclk.tech/components/sheet.md).
+- **Resultado em cartões:** título, autor, ano e tópico principal. Sem resultado, [Empty State](https://fuseui.overclk.tech/components/empty-state.md).
 
 ### Trabalho (`/trabalhos/{handle}`)
 - **Cabeçalho:**
-  - título e tipo (badge);
-  - autor e orientador, com o coorientador só quando houver;
-  - data de defesa.
-- **Palavras-chave** em badges.
-- **Resumo** recolhido, com "ler mais".
+  - título e tipo (Badge);
+  - autor e orientador, com o coorientador só quando houver, e data de defesa, numa [Description List](https://fuseui.overclk.tech/components/description-list.md).
+- **Palavras-chave** em Badges.
+- **Resumo** recolhido em [Collapsible](https://fuseui.overclk.tech/components/collapsible.md), com "ler mais".
 - **Botões:** abrir no TEDE e PDF.
-- **Tópicos deste trabalho:** badges com o peso e uma pequena rede com este trabalho no centro e os mais parecidos ao redor, coloridos pelo tópico.
+- **Tópicos deste trabalho:** Badges com o peso e uma pequena rede com este trabalho no centro e os mais parecidos ao redor, coloridos pelo tópico (D45).
 - **Trabalhos parecidos:** até 5 do programa.
 - **Na literatura mundial:** até 5 artigos do OpenAlex (título, ano, link). São calculados na geração (RF-A09), e a página não chama a API.
 
 ### Mundo
-- **Distribuição do programa:** por Field e Subfield do OpenAlex (Donut e Bar List).
-- **Por tópico:** tendência local contra a mundial e a brasileira, em cartões com sparkline.
+- **Distribuição do programa:** por Field e Subfield do OpenAlex (Donut Chart e Bar List).
+- **Por tópico:** tendência local contra a mundial e a brasileira, em cartões com Sparkline.
 - **"Poucos registros no mundo":** períodos de ausência, com o aviso de que é um indício e não uma prova.
 
 ### Como foi feito
 - **Conteúdo:** de onde vêm os dados, como os tópicos foram encontrados (em linguagem simples), as 3 ou 4 métricas principais com explicação, os limites e os créditos.
+- **Forma:** perguntas e respostas em [Accordion](https://fuseui.overclk.tech/components/accordion.md) ou [FAQ Section](https://fuseui.overclk.tech/blocks/faq-section.md), e os logos no rodapé com [Site Footer](https://fuseui.overclk.tech/blocks/site-footer.md).
 
 ## Componentes FUSE por necessidade
 
+Lista completa em [llms.txt](https://fuseui.overclk.tech/llms.txt) (conferida em 2026-11-30).
+
 | Necessidade | Componentes |
 |---|---|
-| Estrutura | App Shell, Sidebar, Navbar, Page Header, Site Footer |
+| Estrutura | App Shell, Sidebar, Navbar, [Page Header](https://fuseui.overclk.tech/blocks/page-header.md), [Section Header](https://fuseui.overclk.tech/blocks/section-header.md), Site Footer, [Container](https://fuseui.overclk.tech/components/container.md), Grid, [Separator](https://fuseui.overclk.tech/components/separator.md), [Scroll Area](https://fuseui.overclk.tech/components/scroll-area.md) |
 | Números e gráficos | Stat Card, Chart Card, Bar Chart, Line Chart, Sparkline, Donut Chart, Bar List, Scatter Chart, Tracker |
-| Matrizes | Confusion Matrix. Se não servir para matriz não quadrada, Table |
-| Listas e busca | Data Table, Filter Bar, Pagination, Command, Combobox, Tabs, Select |
-| Admin | Login, Stepper, Progress, Activity Feed, Toast, Alert Dialog, Form, Switch, Status |
-| Estados | Skeleton, Spinner, Empty State, Error Page |
+| Conteúdo | Card, Badge, Description List, Collapsible, Accordion, Breadcrumb, Alert |
+| Listas, busca e filtros | [Data Table](https://fuseui.overclk.tech/blocks/data-table.md), Table, Filter Bar, Pagination, Command, [Combobox](https://fuseui.overclk.tech/components/combobox.md), Tabs, Select, Toggle, [Button Group](https://fuseui.overclk.tech/components/button-group.md), Slider, Sheet |
+| Admin | [Login](https://fuseui.overclk.tech/blocks/auth-login.md), [Auth Card](https://fuseui.overclk.tech/blocks/auth-card.md), [Settings Section](https://fuseui.overclk.tech/blocks/settings-section.md), [Form](https://fuseui.overclk.tech/components/form.md), [Stepper](https://fuseui.overclk.tech/components/stepper.md), [Progress](https://fuseui.overclk.tech/components/progress.md), [Activity Feed](https://fuseui.overclk.tech/blocks/activity-feed.md), [Toast](https://fuseui.overclk.tech/components/toast.md), [Alert Dialog](https://fuseui.overclk.tech/components/alert-dialog.md), [Switch](https://fuseui.overclk.tech/components/switch.md), [Status](https://fuseui.overclk.tech/components/status.md), [File Input](https://fuseui.overclk.tech/components/file-input.md) (CSV do formulário no painel qualitativo) |
+| Estados | Skeleton, Spinner, Empty State, [Error Page](https://fuseui.overclk.tech/blocks/error-page.md) |
+| Movimento | Animation (presets e `v-in-view`) |
 
-Fonte: https://fuseui.overclk.tech/llms.txt (conferido em 2026-11-29).
+**Fora do escopo:**
+- [Cookie Consent](https://fuseui.overclk.tech/components/cookie-consent.md): a parte pública não usa cookies.
+- Hover Card e Tooltip como único lugar de uma informação: nada depende de passar o mouse.

@@ -46,7 +46,7 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - CHANG, J. *et al.* Reading tea leaves: how humans interpret topic models. In: NIPS 22, 2009. p. 288-296. Usada em: justificativa da avaliação humana. [A2]
 - LIKERT, R. A technique for the measurement of attitudes. **Archives of Psychology**, n. 140, 1932. Usada em: escala. [A2]
 - BROOKE, J. SUS: a "quick and dirty" usability scale. In: JORDAN, P. W. *et al.* (ed.). **Usability evaluation in industry**. London: Taylor & Francis, 1996. p. 189-194. Usada em: bloco D. [A2]
-- BANGOR, A.; KORTUM, P. T.; MILLER, J. T. An empirical evaluation of the System Usability Scale. **International Journal of Human-Computer Interaction**, v. 24, n. 6, p. 574-594, 2008 (doi:10.1080/10447310802205776). Usada em: interpretação do SUS. [a conferir]
+- BANGOR, A.; KORTUM, P. T.; MILLER, J. T. An empirical evaluation of the System Usability Scale. **International Journal of Human-Computer Interaction**, v. 24, n. 6, p. 574-594, 2008 (doi:10.1080/10447310802205776). Usada em: interpretação do SUS. [conferido 2026-11-30]
 - KRIPPENDORFF, K. **Content analysis**. 4. ed. Thousand Oaks: Sage, 2018. Usada em: concordância. [A2]
 - BARDIN, L. **Análise de conteúdo**. São Paulo: Edições 70, 2016. Usada em: respostas abertas. [A2]
 - BRASIL. Conselho Nacional de Saúde. **Resolução nº 466/2012** e **Resolução nº 510/2016**. Usada em: ética. [A2]
@@ -62,44 +62,104 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - SUOMINEN, A.; TOIVANEN, H. Map of science with topic modeling. **JASIST**, v. 67, n. 10, 2016 (doi:10.1002/asi.23596). Usada em: local × classificação. [A2]
 - XIE, Q.; WALTMAN, L. A comparison of citation-based clustering and topic modeling for science mapping. **Scientometrics**, v. 130, n. 5, 2025 (doi:10.1007/s11192-025-05324-z). Usada em: local × classificação. [A2]
 - Cobertura da OpenAlex por idioma e tipo de documento: a buscar na etapa 7. [a conferir]
-- ROBERTSON, S.; ZARAGOZA, H. The probabilistic relevance framework: BM25 and beyond. **Foundations and Trends in Information Retrieval**, v. 3, n. 4, p. 333-389, 2009 (doi:10.1561/1500000019). Usada em: RF-A09. [a conferir]
-- KARPUKHIN, V. *et al.* Dense passage retrieval for open-domain question answering. In: EMNLP, 2020 (doi:10.18653/v1/2020.emnlp-main.550). Usada em: RF-A09. [a conferir]
-- JÄRVELIN, K.; KEKÄLÄINEN, J. Cumulated gain-based evaluation of IR techniques. **ACM TOIS**, v. 20, n. 4, p. 422-446, 2002 (doi:10.1145/582415.582418). Usada em: precisão@k e nDCG. [a conferir]
+- ROBERTSON, S.; ZARAGOZA, H. The probabilistic relevance framework: BM25 and beyond. **Foundations and Trends in Information Retrieval**, v. 3, n. 4, p. 333-389, 2009 (doi:10.1561/1500000019). Usada em: RF-A09. [conferido 2026-11-30]
+- KARPUKHIN, V. *et al.* Dense passage retrieval for open-domain question answering. In: EMNLP, 2020 (doi:10.18653/v1/2020.emnlp-main.550). Usada em: RF-A09. [conferido 2026-11-30]
+- JÄRVELIN, K.; KEKÄLÄINEN, J. Cumulated gain-based evaluation of IR techniques. **ACM TOIS**, v. 20, n. 4, p. 422-446, 2002 (doi:10.1145/582415.582418). Usada em: precisão@k e nDCG. [conferido 2026-11-30]
 
 ## Extração de PDF (etapa 4)
 
 - LIVATHINOS, N. *et al.* Docling: an efficient open-source toolkit for AI-driven document conversion. arXiv, 2025 (doi:10.48550/arXiv.2501.17887). Usada em: etapa 4. [dissertação]
-- OUYANG, L. *et al.* OmniDocBench: benchmarking diverse PDF document parsing with comprehensive annotations. arXiv, 2024. Disponível em: https://arxiv.org/abs/2412.07626. Usada em: etapa 4. [a conferir: autores e DOI]
-- READoc: a unified benchmark for realistic document structured extraction. arXiv, 2024. Disponível em: https://arxiv.org/abs/2409.05137. Usada em: etapa 4. [a conferir: autores]
-- Marker (Datalab). Disponível em: https://github.com/datalab-to/marker. Licença com limite de receita para uso gratuito. [a conferir: versão]
-- CUI, C. *et al.* PaddleOCR-VL-1.6: expanding the frontier of document parsing with under-optimized region refinement and progressive post-training. arXiv, 2026. Disponível em: https://arxiv.org/abs/2606.03264. Usada em: etapa 4. [a conferir: autores]
-- MinerU2.5-Pro: pushing the limits of data-centric document parsing at scale. arXiv, 2026. Disponível em: https://arxiv.org/abs/2604.04771. Usada em: etapa 4. [a conferir: autores]
-- PaddleOCR-VL-1.5: towards a multi-task 0.9B VLM for robust in-the-wild document parsing. arXiv, 2026. Disponível em: https://arxiv.org/abs/2601.21957. [a conferir: autores]
-- GLM-OCR e olmOCR-2: relatórios técnicos a conferir na etapa 4. [a conferir]
-- Comparação independente: NEEDL.AI. Benchmarking PDF extraction tools. Disponível em: https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools. [a conferir]
+- OUYANG, L.; QU, Y.; ZHOU, H. *et al.* OmniDocBench: benchmarking diverse PDF document parsing with comprehensive annotations. arXiv, 2024. Disponível em: https://arxiv.org/abs/2412.07626. Repositório: https://github.com/opendatalab/OmniDocBench. Usada em: etapa 4. [conferido 2026-11-30]
+- LI, Z.; ABULAITI, A. *et al.* READoc: a unified benchmark for realistic document structured extraction. arXiv, 2024. Disponível em: https://arxiv.org/abs/2409.05137. Usada em: etapa 4. [conferido 2026-11-30]
+- DATALAB. **Marker**. Disponível em: https://github.com/datalab-to/marker. Licença com limite de receita para uso gratuito. [a conferir: versão e licença na etapa 4]
+- ZHANG, Z.; LIU, H. *et al.* PaddleOCR-VL-1.6: expanding the frontier of document parsing with under-optimized region refinement and progressive post-training. arXiv, 2026. Disponível em: https://arxiv.org/abs/2606.03264. Usada em: etapa 4. [conferido 2026-11-30] (primeiro autor corrigido: era Cui, é Zhang)
+- WANG, B.; HE, T. *et al.* MinerU2.5-Pro: pushing the limits of data-centric document parsing at scale. arXiv, 2026. Disponível em: https://arxiv.org/abs/2604.04771. Repositório: https://github.com/opendatalab/MinerU. Usada em: etapa 4. [conferido 2026-11-30]
+- CUI, C.; SUN, T. *et al.* PaddleOCR-VL-1.5: towards a multi-task 0.9B VLM for robust in-the-wild document parsing. arXiv, 2026. Disponível em: https://arxiv.org/abs/2601.21957. [conferido 2026-11-30]
+- GLM-OCR (https://github.com/zai-org/GLM-OCR) e olmOCR (https://github.com/allenai/olmocr): repositórios abertos em 2026-11-30; relatórios técnicos a conferir na etapa 4. [a conferir]
+- Comparação independente: NEEDL.AI. Benchmarking PDF extraction tools. Disponível em: https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools. [página aberta em 2026-11-30; conteúdo a ler na etapa 4]
 
 ## Modelagem com LLM (etapa 5)
 
 Detalhes e links em `notas/modelagem_com_llm.md`.
 
-- PETUKHOVA, A.; MATOS-CARVALHO, J. P.; FACHADA, N. Text clustering with large language model embeddings. **International Journal of Cognitive Computing in Engineering**, v. 6, p. 100-108, 2025 (doi:10.1016/j.ijcce.2024.11.004). [a conferir]
-- EL GHALAYINI *et al.* Topic modeling enhancement using summaries generated by LLM models. In: ACDSA, 2025 (doi:10.1109/ACDSA65407.2025.11166276). [a conferir]
-- QualIT, k-LLMmeans, ClusterLLM, GoalEx, SciTopic, Perspectives e Controllable Clustering (EMNLP 2025 Industry). [a conferir]
+- PETUKHOVA, A.; MATOS-CARVALHO, J. P.; FACHADA, N. Text clustering with large language model embeddings. **International Journal of Cognitive Computing in Engineering**, v. 6, p. 100-108, 2025 (doi:10.1016/j.ijcce.2024.11.004). [conferido 2026-11-30]
+- GHALAYINI, E. *et al.* Topic modeling enhancement using summaries generated by LLM models. In: ACDSA, 2025 (doi:10.1109/ACDSA65407.2025.11166276). [conferido 2026-11-30]
+- PANG-NAYLOR, K. *et al.* Controllable clustering with LLM-driven embeddings. In: EMNLP 2025 Industry Track, p. 686-702 (doi:10.18653/v1/2025.emnlp-industry.48). [conferido 2026-11-30]
+- FISCHER, T.; BIEMANN, C. Perspectives: interactive document clustering in the Discourse Analysis Tool Suite. arXiv, 2026. Disponível em: https://arxiv.org/abs/2602.15540. [conferido 2026-11-30]
+- KAPOOR, S. *et al.* Qualitative Insights Tool (QualIT): LLM enhanced topic modeling. arXiv, 2024. Disponível em: https://arxiv.org/abs/2409.15626. [conferido 2026-11-30]
+- DIAZ-RODRIGUEZ, J. Summaries as centroids for interpretable and scalable text clustering (k-LLMmeans). In: ICLR, 2026. Disponível em: https://arxiv.org/abs/2502.09667. [conferido 2026-11-30]
+- VISWANATHAN, V. *et al.* Large language models enable few-shot clustering. arXiv, 2023. Disponível em: https://arxiv.org/abs/2307.00524. [conferido 2026-11-30]
+- ZHANG, Y.; WANG, Z.; SHANG, J. ClusterLLM: large language models as a guide for text clustering. arXiv, 2023. Disponível em: https://arxiv.org/abs/2305.14871. [conferido 2026-11-30]
+- WANG, Z.; SHANG, J.; ZHONG, R. Goal-driven explainable clustering via language descriptions (GoalEx). arXiv, 2023. Disponível em: https://arxiv.org/abs/2305.13749. [conferido 2026-11-30]
+- LI, P. *et al.* SciTopic: enhancing topic discovery in scientific literature through advanced LLM. arXiv, 2025. Disponível em: https://arxiv.org/abs/2508.20514. [conferido 2026-11-30]
+- KHANDELWAL, T. Investigating the impact of text summarization on topic modeling. arXiv, 2024. Disponível em: https://arxiv.org/abs/2410.09063. [conferido 2026-11-30]
+
+Para artigos de conferência e arXiv, o local de publicação final é conferido de novo antes de citar no artigo.
 
 ## Interface e visualização
 
 - TUFTE, E. R. **The visual display of quantitative information**. 2. ed. Cheshire: Graphics Press, 2001. [A2]
 - MUNZNER, T. **Visualization analysis and design**. Boca Raton: CRC Press, 2014. [a conferir]
-- NIELSEN, J. 10 usability heuristics for user interface design. Nielsen Norman Group, 1994, atualizado. Disponível em: https://www.nngroup.com/articles/ten-usability-heuristics/. [a conferir]
-- W3C. **Web Content Accessibility Guidelines (WCAG) 2.2**. 2023. Disponível em: https://www.w3.org/TR/WCAG22/. [a conferir]
-- VUE I18N. Documentação oficial. Disponível em: https://vue-i18n.intlify.dev/. Usada em: T-UI-02. [a conferir: versão]
-- OVERCLOCK. **FUSE UI**. Disponível em: https://fuseui.overclk.tech/ e https://fuseui.overclk.tech/llms.txt. Usada em: RNF06. [conferido 2026-11-29]
+- NIELSEN, J. 10 usability heuristics for user interface design. Nielsen Norman Group, 1994, atualizado. Disponível em: https://www.nngroup.com/articles/ten-usability-heuristics/. [conferido 2026-11-30]
+- W3C. **Web Content Accessibility Guidelines (WCAG) 2.2**. 2023. Disponível em: https://www.w3.org/TR/WCAG22/. [conferido 2026-11-30]
+- VUE I18N. Documentação oficial. Disponível em: https://vue-i18n.intlify.dev/. Usada em: E2-09. [conferido 2026-11-30] (11.4.24 no npm)
+- OVERCLOCK. **FUSE UI**. Disponível em: https://fuseui.overclk.tech/ e https://fuseui.overclk.tech/llms.txt. Usada em: RNF06. [conferido 2026-11-30]
 
 ## Artigos do próprio ASTAS
 
 - CARDOSO, L. B. *et al.* Automated extraction of a digital library to a structured database from a nanosciences graduate program. Preprint, 2026 (doi:10.13140/RG.2.2.15334.59204). Artigo 1.
 - CARDOSO, L. B. *et al.* Automatic mapping of research lines on nanosciences literature with topic modeling, LLMs and the OpenAlex classifier. Preprint, 2026 (doi:10.13140/RG.2.2.14836.59523). Artigo 2.
 
-## Software e modelos
+## Documentação técnica (conferida em 2026-11-30)
 
-Versões fixadas na etapa em que entram: FastAPI, Vue 3, PostgreSQL, scikit-learn, BERTopic, sentence-transformers, BGE-M3, SPECTER2, Qwen3, Gemma 4, Ollama, Docling, pymupdf4llm e spaCy. Cada um entra com versão e repositório. [a preencher por etapa]
+Versão = a mais recente no npm ou no PyPI nessa data. A versão fixada no projeto é escolhida na etapa em que a ferramenta entra e registrada no `docs/etapaN.md`.
+
+| Ferramenta | Documentação | Versão (licença) |
+|---|---|---|
+| Vue | https://vuejs.org/guide/introduction.html | 3.5.46 (MIT) |
+| Vue Router | https://router.vuejs.org/ | 5.6.0 (MIT) |
+| Vite | https://vite.dev/guide/ | 8.4.0 (MIT) |
+| vue-i18n | https://vue-i18n.intlify.dev/ | 11.4.24 (MIT) |
+| Tailwind CSS | https://tailwindcss.com/docs/installation/using-vite | 4.3.5 (MIT) |
+| Reka UI | https://reka-ui.com/ | 2.12.0 (MIT) |
+| FUSE UI (CLI) | https://fuseui.overclk.tech/llms.txt | 0.8.0 (MIT) |
+| Unovis (provável base dos gráficos do FUSE) | https://unovis.dev/ | 1.8.1 (Apache-2.0) |
+| Cytoscape.js | https://js.cytoscape.org/ | 3.35.0 (MIT) |
+| Playwright | https://playwright.dev/docs/intro | 1.65.1 (Apache-2.0) |
+| Mermaid CLI | https://github.com/mermaid-js/mermaid-cli | 12.2.0 (MIT) |
+| FastAPI | https://fastapi.tiangolo.com/ | 0.165.0 |
+| SQLAlchemy | https://docs.sqlalchemy.org/en/20/ | 2.1.9 |
+| Alembic | https://alembic.sqlalchemy.org/en/latest/ | 1.20.1 |
+| Pydantic | https://docs.pydantic.dev/latest/ | 2.14.4 |
+| argon2-cffi | https://argon2-cffi.readthedocs.io/ | 25.1.0 |
+| uv | https://docs.astral.sh/uv/ | — |
+| PostgreSQL | https://www.postgresql.org/docs/current/ | — |
+| pgvector | https://github.com/pgvector/pgvector | 0.8.7 (imagem `pgvector/pgvector`) |
+| Docker Compose (GPU, perfis) | https://docs.docker.com/compose/how-tos/gpu-support/ e https://docs.docker.com/compose/how-tos/profiles/ | — |
+| NVIDIA Container Toolkit (CDI) | https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html | 1.20.2 instalado |
+| Ollama | https://docs.ollama.com/ (saída estruturada: https://docs.ollama.com/capabilities/structured-outputs; contexto: https://docs.ollama.com/context-length) | 0.33.3 instalado; cliente Python 0.6.3 |
+| Qwen3-14B | https://huggingface.co/Qwen/Qwen3-14B | 32.768 tokens nativos (Apache-2.0) |
+| Gemma 4 | https://ollama.com/library/gemma4 | — |
+| Gemini API (modelos; compatível com OpenAI) | https://aistudio.google.com/docs/models e https://ai.google.dev/gemini-api/docs/openai | Flash estável: `gemini-3.8-flash`; apelido `gemini-flash-latest` |
+| GLM (Z.ai) | https://docs.z.ai/guides/overview/quick-start | — |
+| BERTopic | https://maartengr.github.io/BERTopic/ | 0.17.4 (MIT) |
+| sentence-transformers | https://www.sbert.net/ | 6.3.0 |
+| scikit-learn (NMF, AMI) | https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.NMF.html | 1.9.1 |
+| BGE-M3 | https://huggingface.co/BAAI/bge-m3 | — |
+| SPECTER2 | https://huggingface.co/allenai/specter2 | — |
+| multilingual-e5-large-instruct | https://huggingface.co/intfloat/multilingual-e5-large-instruct | — |
+| Docling | https://docling-project.github.io/docling/ | 2.155.0 |
+| pymupdf4llm | https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/ | 2.2 |
+| OpenAlex (API, tópicos, limites) | https://docs.openalex.org/ , https://docs.openalex.org/api-entities/topics e https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication | — |
+| OAI-PMH 2.0 | https://www.openarchives.org/OAI/openarchivesprotocol.html | Endpoint do TEDE respondeu ao `Identify` em 2026-11-30 |
+| Argon2 (RFC 9106) e OWASP | https://www.rfc-editor.org/rfc/rfc9106 , https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html , https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html , https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html | Argon2id mínimo: 19 MiB, t=2, p=1 |
+| NIST SP 800-63B | https://pages.nist.gov/800-63-4/sp800-63b.html | — |
+| Cloudflare Tunnel | https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/ | — |
+| MDN (`Intl`, `prefers-reduced-motion`) | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl e https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion | — |
+
+## Guias e textos de contexto (não acadêmicos)
+
+- Grootendorst, M. Topic modeling with Llama 2: https://www.maartengrootendorst.com/blog/llama2-topic/
+- BERTopic with local LLM labeling (Llama.cpp + Ollama): https://medium.com/data-science-collective/bertopic-with-local-llm-labeling-llama-cpp-ollama-a-practical-guide-45314e80d723
+- Advanced topic modeling with LLMs (Towards Data Science): https://towardsdatascience.com/advanced-topic-modeling-with-llms/
+- Comparações pgvector × Chroma (2026): https://dev.to/peytongreen_dev/vector-databases-for-python-developers-pgvector-chroma-and-qdrant-compared-2026-5570 , http://aifoss.dev/blog/pgvector-vs-chroma-vs-qdrant-local-rag-2026/ e https://pecollective.com/tools/chroma-vs-pgvector/

@@ -17,18 +17,19 @@ A hipótese é testada contra duas linhas de base:
 ## O que a literatura diz (busca de 2026-11-30)
 
 - **A favor:**
-  - El Ghalayini et al. (ACDSA 2025) resumiram documentos longos com LLM antes do BERTopic e obtiveram tópicos melhores do que com os parágrafos originais.
-  - QualIT (Amazon, 2024) extrai frases-chave por LLM antes de agrupar e supera o BERTopic em coerência e diversidade, mas custa cerca de 5× mais tempo.
-- **Contra o resumo genérico:** Petukhova, Matos-Carvalho e Fachada (2025) mostram que resumir antes de agrupar **não melhora de forma consistente**, porque detalhes que separam os grupos se perdem.
+  - [El Ghalayini et al. (ACDSA 2025)](https://doi.org/10.1109/ACDSA65407.2025.11166276) resumiram documentos longos com LLM antes do BERTopic e obtiveram tópicos melhores do que com os parágrafos originais.
+  - [QualIT](https://arxiv.org/abs/2409.15626) (Amazon, 2024) extrai frases-chave por LLM antes de agrupar e supera o BERTopic em coerência e diversidade, mas custa cerca de 5× mais tempo (2 a 3 h contra cerca de 30 min do BERTopic no 20 Newsgroups, com o Claude 2.1).
+  - [Viswanathan et al. (2023)](https://arxiv.org/abs/2307.00524) geram frases-chave por LLM orientadas à necessidade do agrupamento e juntam o vetor delas ao do documento. Só a instrução, sem exemplos, já ajuda.
+- **Contra o resumo genérico:** [Petukhova, Matos-Carvalho e Fachada (2025)](https://doi.org/10.1016/j.ijcce.2024.11.004) mostram que resumir antes de agrupar **não melhora de forma consistente**, porque detalhes que separam os grupos se perdem.
 - **O caminho que funciona:**
-  - reescrever o texto **orientado a um aspecto**, mantendo o que importa para o agrupamento e retirando o que confunde ("Controllable Clustering with LLM-driven Embeddings", EMNLP 2025 Industry);
-  - reescrita orientada a aspecto, mais embeddings com instrução, mais ajuste fino ("Perspectives", 2026).
+  - controlar o agrupamento com **instrução no embedding e pré-processamento por LLM** voltados a uma perspectiva ([Pang-Naylor et al., "Controllable Clustering with LLM-driven Embeddings", EMNLP 2025 Industry](https://doi.org/10.18653/v1/2025.emnlp-industry.48));
+  - reescrever **por aspecto**, com embeddings com instrução e ajuste fino ([Fischer e Biemann, "Perspectives", 2026](https://arxiv.org/abs/2602.15540)). Eles usaram o Gemma 3 27B para reescrever e o [multilingual-e5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct) para os vetores.
 - **Por isso:** a entrada C não pode ser um resumo genérico. Precisa ser um **perfil orientado ao tema de pesquisa**, com campos fixos.
 
 ## Desenho da entrada C
 
 1. **Contexto:** os metadados e as seções extraídas do PDF cabem inteiros no prompt de cada trabalho (introdução e conclusão têm mediana de cerca de 1.500 palavras). **Não é preciso RAG** para gerar o perfil. O corpo inteiro, quando for necessário, é resumido por seção e depois os resumos são juntados.
-2. **Saída estruturada:** JSON validado por esquema (saída estruturada do Ollama + Pydantic), com os campos:
+2. **Saída estruturada:** JSON validado por esquema ([saída estruturada do Ollama](https://docs.ollama.com/capabilities/structured-outputs) com [Pydantic](https://docs.pydantic.dev/latest/); a documentação recomenda temperatura 0 e repetir o esquema no prompt), com os campos:
    - `research_problem`;
    - `nanosystem`;
    - `methods[]`;
@@ -43,23 +44,24 @@ A hipótese é testada contra duas linhas de base:
    - cada palavra-chave é marcada como presente ou ausente no texto do autor;
    - dois modelos locais geram o perfil, e a concordância é medida;
    - uma amostra é lida por uma pessoa;
-   - temperatura 0, sementes e prompts versionados, e as saídas guardadas em cache.
+   - temperatura 0, sementes e prompts versionados, e as saídas guardadas em cache;
+   - o Qwen3 vem com o modo de raciocínio ligado; para saída estruturada ele é desligado (`enable_thinking=False` ou `/no_think`, ver o [cartão do modelo](https://huggingface.co/Qwen/Qwen3-14B)). A Qwen desaconselha decodificação gulosa no modo de raciocínio, então a temperatura 0 só vale com o raciocínio desligado, e isso entra na calibração (D43).
 4. **Tradução:** o perfil já sai em inglês, o mesmo idioma da entrada A e do classificador do OpenAlex.
-5. **Ferramentas:** as chamadas vão direto ao Ollama, e os vetores ficam no pgvector, que já está no projeto.
+5. **Ferramentas:** as chamadas vão direto ao [Ollama](https://docs.ollama.com/), e os vetores ficam no [pgvector](https://github.com/pgvector/pgvector), que já está no projeto.
    - LangChain e ChromaDB funcionam, mas acrescentam camadas sem ganho aqui.
-   - As comparações de 2026 apontam o pgvector como opção de produção e o Chroma como opção de protótipo.
+   - As comparações de 2026 apontam o pgvector como opção de produção, por juntar vetores e SQL e usar o backup do PostgreSQL, e o Chroma como opção de protótipo. Exemplos: [DEV Community](https://dev.to/peytongreen_dev/vector-databases-for-python-developers-pgvector-chroma-and-qdrant-compared-2026-5570), [aifoss.dev](http://aifoss.dev/blog/pgvector-vs-chroma-vs-qdrant-local-rag-2026/) e [PE Collective](https://pecollective.com/tools/chroma-vs-pgvector/), que tem uma visão menos categórica.
 
 ## Métodos a testar com cada entrada
 
 - NMF (linha de base);
 - BERTopic com k-means e com HDBSCAN;
 - vetores combinados de resumo e texto completo;
-- embeddings com instrução orientada ao tema, por exemplo um modelo de embedding com prefixo de instrução (a conferir);
-- k-LLMmeans (resumos como centroides, ICLR 2026);
+- embeddings com instrução orientada ao tema, por exemplo o [multilingual-e5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct), o mesmo do Perspectives;
+- [k-LLMmeans](https://arxiv.org/abs/2502.09667) (resumos como centroides; aceito no ICLR 2026, com o título "Summaries as Centroids for Interpretable and Scalable Text Clustering");
 - QualIT (frases-chave por LLM antes do agrupamento);
 - TopicGPT (linha de base do Artigo 2).
 
-Os mais caros entram se o tempo de GPU permitir: ClusterLLM e SciTopic, que ajustam o modelo de embedding com tripletos gerados por LLM.
+Os mais caros entram se o tempo de GPU permitir: [ClusterLLM](https://arxiv.org/abs/2305.14871) e [SciTopic](https://arxiv.org/abs/2508.20514), que ajustam o modelo de embedding com tripletos gerados por LLM.
 
 ## Onde o LLM entra no BERTopic
 
@@ -72,7 +74,14 @@ O agrupamento continua com o BERTopic, e o LLM atua em três pontos, testados em
 | **Durante** | Centroides escritos pelo LLM (k-LLMmeans) | k-LLMmeans (ICLR 2026) |
 | **Depois** | Rótulos dos tópicos e frases-chave validadas por similaridade com o texto | Artigo 2 (rótulos) e QualIT |
 
-O BERTopic aceita LLMs na etapa de representação dos tópicos. A API exata da versão usada será conferida na etapa 5.
+O BERTopic aceita LLMs na etapa de representação dos tópicos ([documentação](https://maartengr.github.io/BERTopic/getting_started/representation/llm.html); versão 0.17.4 no PyPI em 2026-11-30). Com o Ollama, o caminho documentado é o `bertopic.representation.OpenAI` apontando para `http://localhost:11434/v1`. A outra forma é ajustar o BERTopic e depois nomear os tópicos com o Ollama, gravando com `update_topic_labels`. Os vetores já calculados entram pelo argumento `embeddings` ([Embeddings](https://maartengr.github.io/BERTopic/getting_started/embeddings/embeddings.html)).
+
+**Guias práticos:**
+- [Topic Modeling with Llama 2](https://www.maartengrootendorst.com/blog/llama2-topic/), do autor do BERTopic;
+- [BERTopic with Local LLM Labeling (Llama.cpp + Ollama)](https://medium.com/data-science-collective/bertopic-with-local-llm-labeling-llama-cpp-ollama-a-practical-guide-45314e80d723);
+- [Advanced Topic Modeling with LLMs](https://towardsdatascience.com/advanced-topic-modeling-with-llms/), na Towards Data Science.
+
+Nenhum desses guias reescreve o documento antes de agrupar: todos usam o LLM depois, para nomear. A reescrita antes do agrupamento só aparece nos artigos acima.
 
 ## Limitações de cada trabalho e o que testar aqui
 
@@ -81,8 +90,8 @@ O BERTopic aceita LLMs na etapa de representação dos tópicos. A API exata da 
 | Petukhova et al. 2025 | Comparou embeddings de LLM e resumo antes de agrupar | O resumo genérico não melhorou de forma consistente; resumidores antigos | Incluir um resumo livre como controle negativo contra o perfil por aspecto |
 | El Ghalayini et al. 2025 (ACDSA) | Resumos por LLM antes do BERTopic em documentos longos | Conferência curta; a linha de base foi só parágrafos; um modelo | Comparar contra o texto completo segmentado (entrada B) e contra os metadados (entrada A) |
 | Controllable Clustering (EMNLP 2025) | Instrução no embedding e pré-processamento por LLM (incluir ou excluir aspectos) | Poucos conjuntos e poucos LLMs; ganho num aspecto custa perda em outro; a instrução só funciona em embeddings derivados de LLM | Medir se o perfil por aspecto melhora o tema e piora outro eixo (por exemplo, a concordância com os orientadores) |
-| Perspectives (2026) | Reescrita por aspecto, instrução e ajuste fino com SetFit; Gemma 3 27B | Um LLM e um embedding; prompts pouco explorados; a reescrita depende do conjunto de dados | Dois LLMs locais e duas versões do prompt; instrução sozinha como variante barata |
-| QualIT (Amazon, 2024) | Frases-chave por LLM, filtradas por similaridade (corte de 10%), k-means em 2 níveis | Avaliado só no 20 Newsgroups, em inglês, com o Claude 2.1; 2 a 3 h contra 30 min do BERTopic; perde coerência com 40 ou 50 tópicos | Frases-chave com o mesmo filtro de similaridade; tempo medido na A4000 |
+| Perspectives (Fischer e Biemann, 2026) | Reescrita por aspecto (resumo ou frases-chave), instrução e ajuste fino com SetFit; Gemma 3 27B e multilingual-e5-large-instruct | Um LLM e um embedding; prompts pouco explorados; poucos exemplos e sensíveis à escolha; a reescrita ganhou em 6 de 9 conjuntos, e a instrução em 8 de 9 nas linhas de resumo (7 de 9 no texto original) | Dois LLMs locais e duas versões do prompt; instrução sozinha como variante barata |
+| QualIT (Amazon, 2024) | Frases-chave por LLM, filtradas por coerência (corte de 10%), k-means em 2 níveis | Avaliado só no 20 Newsgroups, em inglês, com o Claude 2.1; 2 a 3 h contra 30 min do BERTopic; com 40 ou 50 tópicos o BERTopic fica um pouco à frente em coerência (61% contra 62%); os 70% do resumo são o pico com 20 tópicos | Frases-chave com o mesmo filtro de similaridade; tempo medido na A4000 |
 | k-LLMmeans (ICLR 2026) | O LLM resume cada grupo e o resumo vira o centroide | Não supera os métodos mais caros; depende da qualidade do embedding e do resumo | Como variante de agrupamento com as três entradas |
 | TopicGPT (Artigo 2) | O LLM escreve os tópicos | Ficou em último no Artigo 2: tópicos amplos e instáveis, dependentes da ordem de leitura | Só como linha de base |
 | ClusterLLM e SciTopic | Ajuste fino do embedding com tripletos julgados por LLM | Custo de muitas consultas e de treino | Só se as variantes baratas não bastarem |
@@ -109,14 +118,15 @@ Os tópicos da entrada C nascem da **interpretação** do LLM sobre o texto do a
 - Os LLMs tendem a padronizar o vocabulário, o que pode juntar demais os tópicos. Mitigação: medir a diversidade e comparar com A e B.
 - Custo: cerca de 244 chamadas por modelo e por versão do prompt. No PPGNano isso é viável na GPU local.
 
-## Fontes (todas a conferir antes de citar)
+## Fontes (conferidas em 2026-11-30: título, autores e números citados)
 
-- El Ghalayini et al. (2025), ACDSA (doi:10.1109/ACDSA65407.2025.11166276).
+- El Ghalayini, Liu, Patel, Amanzai e Patel (2025), ACDSA (doi:10.1109/ACDSA65407.2025.11166276).
 - Petukhova, Matos-Carvalho, Fachada (2025), *Int. J. Cognitive Computing in Engineering* 6:100–108 (doi:10.1016/j.ijcce.2024.11.004).
-- Controllable Clustering with LLM-driven Embeddings, EMNLP 2025 Industry: https://aclanthology.org/2025.emnlp-industry.48.pdf
-- Perspectives: https://arxiv.org/abs/2602.15540
+- Pang-Naylor et al. (2025), Controllable Clustering with LLM-driven Embeddings, EMNLP 2025 Industry, p. 686–702 (doi:10.18653/v1/2025.emnlp-industry.48).
+- Fischer e Biemann (2026), Perspectives: interactive document clustering in the Discourse Analysis Tool Suite: https://arxiv.org/abs/2602.15540
+- Viswanathan et al. (2023), Large Language Models Enable Few-Shot Clustering: https://arxiv.org/abs/2307.00524
 - QualIT: https://arxiv.org/abs/2409.15626
-- k-LLMmeans: https://arxiv.org/abs/2502.09667
+- Diaz-Rodriguez (2026), Summaries as Centroids (k-LLMmeans), ICLR 2026: https://arxiv.org/abs/2502.09667
 - ClusterLLM: https://arxiv.org/abs/2305.14871
 - GoalEx: https://arxiv.org/abs/2305.13749
 - SciTopic: https://arxiv.org/abs/2508.20514
