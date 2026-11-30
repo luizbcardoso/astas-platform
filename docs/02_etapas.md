@@ -25,7 +25,7 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 - [x] Docker Engine 29.10.1 e Compose v5.8.1 instalados no WSL (2026-11-29).
 - [x] NVIDIA Container Toolkit 1.20.2: GPU visível no container e Ollama alcançável pelo host (2026-11-30, `docs/06_infra_gpu.md`).
 - [ ] Compose com PostgreSQL, API (FastAPI), web (Vue 3 com FUSE UI pela CLI) e worker com perfil GPU.
-- [ ] Migrações dos esquemas `work` e `pub`, fila de jobs, login do administrador no caminho oculto e comando que cria o primeiro usuário.
+- [ ] Migrações dos esquemas `work` e `pub`, fila de jobs, login do administrador em `/admin` e comando que cria o primeiro usuário.
 - [ ] Interface base: T-UI-01 a T-UI-04 (`docs/07_interface.md`).
 - [ ] CI com lint, testes e build.
 

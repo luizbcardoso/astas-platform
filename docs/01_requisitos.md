@@ -4,7 +4,7 @@ Versão 2, de 2026-11-29. Substitui a versão 1 do mesmo dia: o motivo está em 
 
 A plataforma tem **duas visões**:
 
-1. **Painel administrativo**, com login e endereço oculto. Gera tudo: coleta, limpeza, tópicos, OpenAlex, métricas, relatórios e publicação.
+1. **Painel administrativo**, em `/admin`, com login. Gera tudo: coleta, limpeza, tópicos, OpenAlex, métricas, relatórios e publicação.
 2. **Dashboard pública por programa**, sem login. Mostra só a versão publicada, e o PPGNano é o caso de uso.
 
 **Fluxo completo:** o administrador roda o pipeline no painel, confere o relatório e publica. A URL pública fica pronta, o administrador cola o link do formulário e envia a URL aos participantes, que respondem no formulário.
@@ -15,7 +15,7 @@ Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 
 | ID | Requisito | Descrição | P |
 |---|---|---|---|
-| RF-A01 | Acesso | Login com usuário e senha no caminho `ADMIN_PATH` do `.env`, com sessão em cookie `HttpOnly`. O primeiro administrador é criado por comando, sem cadastro público. Qualquer outro caminho de administração responde 404. | M |
+| RF-A01 | Acesso | Painel em `/admin`, protegido por login com usuário e senha e sessão em cookie `HttpOnly`. O primeiro administrador é criado por comando, sem cadastro público. Sem sessão válida, toda rota `/admin/**` leva ao login, e a API do admin responde 401. Proteção contra força bruta: limite de tentativas por IP e espera crescente. | M |
 | RF-A02 | Fonte e programas | URL do OAI-PMH e `metadataPrefix` configuráveis, com teste de conexão (`Identify`). O dicionário fixo traz os 5 PPGs da UFN: coleção, sigla, nomes históricos, descrição, data de criação, site e link do questionário. O administrador marca quais programas são processados e quais são publicados. | M |
 | RF-A03 | Extração otimizada | Coleta completa na primeira vez e incremental depois (`from=` com a data da última coleta). Cada página fica em cache para retomar uma coleta interrompida. O total é conferido com o `completeListSize` e com a contagem da página web. Mostra progresso, tempo e quantos registros são novos, alterados ou iguais. | M |
 | RF-A04 | Limpeza e carga | Regras do Artigo 1: nomes, idioma dos resumos, palavras-chave, datas, deduplicação e ano tirado da capa. Cada correção fica registrada em auditoria. O banco recebe só os programas escolhidos, e o registro cujo nome de programa não bate com a coleção vai para revisão. | M |
@@ -36,7 +36,7 @@ Prioridade: **M** é obrigatório na versão final, **D** é desejável.
 
 | ID | Requisito | Descrição | P |
 |---|---|---|---|
-| RF-D01 | Endereço | `/{sigla}` mostra só a versão publicada. Sigla desconhecida ou programa sem versão publicada respondem 404. A raiz lista os programas publicados. | M |
+| RF-D01 | Endereço | `/dashboard/{sigla}` mostra só a versão publicada. As siglas são fixas: `ppgnano`, `ppgecimat`, `ppgcsv`, `ppgsmi` e `ppgehl` (`config/programs.yaml`). Sigla desconhecida ou programa sem versão publicada respondem 404. `/dashboard` lista os programas publicados e `/` leva para lá. As subpáginas seguem `/dashboard/{sigla}/topicos/T03`, `/dashboard/{sigla}/trabalhos/{handle}` e assim por diante. | M |
 | RF-D02 | Visão geral | Trabalhos publicados, dissertações e teses, distribuição por ano, orientadores, coorientação e acesso aberto. Os números ficam escritos, sem depender de passar o mouse. | M |
 | RF-D03 | Catálogo de tópicos | T01 a Tn, cada um com rótulo, termos, número de trabalhos, área e evolução no tempo. O código aparece em todas as telas, porque é ele que liga a resposta do formulário ao tópico. | M |
 | RF-D04 | Página do tópico | Termos, trabalhos representativos, facetas e evolução. Inclui o bloco "Local × Mundo" (Domain, Field, Subfield e Topic; tendência no mundo e no Brasil; aviso de cobertura) e a literatura mundial relacionada. | M |

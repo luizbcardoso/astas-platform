@@ -12,14 +12,14 @@ Dissertação de mestrado de Luiz Batista Cardoso, Programa de Pós-Graduação 
 flowchart LR
     TEDE[(TEDE<br/>OAI-PMH)] --> W[Worker<br/>coleta, tópicos,<br/>OpenAlex, LLM]
     W --> DB[(PostgreSQL)]
-    A[Painel admin<br/>caminho oculto] --> API[API FastAPI]
+    A[Painel admin<br/>/admin, com login] --> API[API FastAPI]
     API --> DB
     DB --> S[Versão publicada]
-    S --> D[Dashboard pública<br/>/ppgnano]
+    S --> D[Dashboard pública<br/>/dashboard/ppgnano]
 ```
 
-- **Painel administrativo:** num endereço oculto e com login. Configura a fonte do TEDE, escolhe os programas, roda o processamento e publica uma versão.
-- **Dashboard pública:** em `/{sigla}`, sem login. Lê só a versão publicada; nenhum modelo roda enquanto ela está no ar.
+- **Painel administrativo:** em `/admin`, com login. Configura a fonte do TEDE, escolhe os programas, roda o processamento e publica uma versão.
+- **Dashboard pública:** em `/dashboard/{sigla}` (ex.: `/dashboard/ppgnano`), sem login. Lê só a versão publicada; nenhum modelo roda enquanto ela está no ar.
 
 ## Requisitos
 

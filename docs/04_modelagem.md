@@ -42,147 +42,151 @@ flowchart LR
     A5 --- LLM
 ```
 
-## 2. Domínio
+## 2. Domínio (proposta v2, em discussão com o Luiz em 2026-11-30)
+
+A proposta parte das ideias do Luiz (usuário, paper, topics, openalex_topics) com quatro ajustes:
+
+1. **`User` separado de `Researcher`.** `User` é só quem entra no `/admin`. `Researcher` é a pessoa que aparece nos metadados e não faz login. Misturar os dois criaria contas para centenas de pessoas que nunca vão entrar e misturaria dados pessoais com credenciais.
+2. **O papel fica na ligação, não na pessoa.** "Orientador" não é um tipo de pesquisador: a mesma pessoa é autora numa obra e orientadora em outra. A classe `Authorship` liga `Paper` a `Researcher` com o papel (`author`, `advisor`, `co_advisor`, `committee`) e a ordem. A pergunta "quem orientou fulano?" é respondida pelas obras dele, e cada obra pode ter um ou mais orientadores e coorientadores.
+3. **Uma obra pode ter mais de um tópico do OpenAlex.** O OpenAlex guarda até 3 tópicos por obra, cada um com uma nota, e marca o primeiro como `primary_topic`. O classificador devolve a mesma lista ordenada. Por isso `PaperOpenAlexTopic` guarda a posição (1 a 3) e a probabilidade: as comparações usam o principal, e as pegadas e tendências podem usar os 3, com peso.
+4. **Os tópicos locais pertencem a uma execução do modelo.** Cada execução gera os seus tópicos. A versão publicada aponta para uma execução, e é ela que a dashboard e o questionário usam. Uma obra pode ter peso em vários tópicos locais (o NMF dá pesos), e um deles é o principal.
 
 ```mermaid
 classDiagram
+    class User {
+      email
+      password_hash
+      role: admin
+      last_login
+    }
     class Program {
       collection
       slug
-      name_pt
-      name_en
+      acronym
+      name_pt / name_en
       historic_names
       description
       created_on
       questionnaire_url
       enabled
     }
-    class Work {
+    class Paper {
       handle
-      title_pt
-      title_en
       type
       defense_date
-      abstract_pt
-      abstract_en
-      keywords
+      title_pt / title_en (+source)
+      abstract_pt / abstract_en (+source)
+      keywords_pt / keywords_en (+source)
+      cnpq_area
       access
+      funding
+      tede_url
     }
-    class Record {
-      oai_id
-      last_modified
-      merged_into
+    class PaperFile {
+      bundle
+      file_name
+      source_url
+      media_path
+      checksum
+    }
+    class FullText {
+      markdown_path
+      introduction
+      conclusion
+      extractor
     }
     class Researcher {
       name
+      name_variants
       description
     }
     class Authorship {
-      role
-    }
-    class FullText {
-      markdown
-      introduction
-      conclusion
-      converter
+      role: author | advisor | co_advisor | committee
+      position
     }
     class TopicModelRun {
-      model
-      input
-      params
-      seed
-      metrics
+      config
+      status
       created_at
     }
     class Topic {
-      code
-      label_pt
-      label_en
+      code T01..Tn
+      label_pt / label_en (+source)
       top_terms
-      metrics
+      area
     }
-    class WorkTopic {
+    class PaperTopic {
       weight
+      is_main
     }
+    class OpenAlexDomain { openalex_id; name }
+    class OpenAlexField { openalex_id; name }
+    class OpenAlexSubfield { openalex_id; name }
     class OpenAlexTopic {
-      topic_id
-      subfield
-      field
-      domain
+      openalex_id
+      name
+      keywords
+      description
     }
-    class WorkOpenAlex {
-      rank
+    class PaperOpenAlexTopic {
+      rank 1..3
       probability
-      route
+      route: local | api
     }
-    class GlobalTrend {
+    class OpenAlexTrend {
       year
-      scope
+      scope: world | brazil
       count
       share
     }
-    class RelatedWork {
-      openalex_id
-      score
-      reason
-    }
     class Snapshot {
       version
-      published
+      published_at
       manifest
     }
-    class Job {
-      kind
-      status
-      log
-      metrics
-      seconds
-    }
 
-    Program "1" o-- "*" Work
-    Work "1" *-- "1..*" Record : publicado como
-    Work "1" -- "*" Authorship
+    Program "1" o-- "*" Paper
+    Paper "1" *-- "*" PaperFile
+    Paper "1" -- "0..1" FullText
+    Paper "1" -- "1..*" Authorship
     Researcher "1" -- "*" Authorship
-    Work "1" -- "0..1" FullText
     Program "1" o-- "*" TopicModelRun
     TopicModelRun "1" *-- "*" Topic
-    Work "1" -- "*" WorkTopic
-    Topic "1" -- "*" WorkTopic
-    Work "1" -- "*" WorkOpenAlex
-    OpenAlexTopic "1" -- "*" WorkOpenAlex
-    OpenAlexTopic "1" -- "*" GlobalTrend
-    Topic "1" -- "*" RelatedWork
+    Paper "1" -- "*" PaperTopic
+    Topic "1" -- "*" PaperTopic
+    OpenAlexDomain "1" *-- "*" OpenAlexField
+    OpenAlexField "1" *-- "*" OpenAlexSubfield
+    OpenAlexSubfield "1" *-- "*" OpenAlexTopic
+    Paper "1" -- "0..3" PaperOpenAlexTopic
+    OpenAlexTopic "1" -- "*" PaperOpenAlexTopic
+    OpenAlexTopic "1" -- "*" OpenAlexTrend
     Program "1" o-- "*" Snapshot
-    Snapshot "1" --> "1" TopicModelRun : congela
-    Program "1" -- "*" Job
+    Snapshot "*" --> "1" TopicModelRun : congela
 ```
 
-O losango cheio indica composição: o registro não existe sem a obra, e o tópico não existe sem a execução. O losango vazio indica agregação. Um `Snapshot` congela uma execução: é ela que a dashboard mostra e que o questionário avalia.
+**Classes de apoio**, fora do diagrama para não poluir:
+- `Job`: etapas disparadas no admin.
+- `AuditLog`: cada correção da limpeza, com antes, depois e regra.
+- `TopicCrosswalk`: tópico local × entidade do OpenAlex em cada nível, com contagem e participação. É derivada e recalculada a cada execução.
+- `RelatedWork`: obras do OpenAlex sugeridas por tópico ou por obra, com nota e motivo.
+- `Facet`: nanossistema, aplicação e métodos de cada obra, com a evidência e o modelo.
+- `SourceConfig`: endereço do OAI-PMH e prefixo.
+- `QuestionnaireImport` e `QuestionnaireResponse`: só na instância local (RF-A16, RNF08).
 
-## 3. Banco de dados (esboço; as migrações da etapa 2 são a versão que vale)
+**Arquivos (como o `MEDIA_ROOT` do Django).** O banco guarda só o caminho relativo e o checksum. O arquivo fica em `media/`:
+- `media/pdf/{handle}/{arquivo}.pdf`;
+- `media/fulltext/{handle}.md`;
+- `media/figures/{run_id}/...`.
 
-As tabelas ficam em dois esquemas. `work` guarda as tabelas de trabalho, escritas pelo worker. `pub` guarda as tabelas da versão publicada, que só são lidas pela dashboard. Assim a dashboard nunca vê dados pela metade.
+## 3. Onde ficam as métricas e os artefatos (proposta, em discussão)
 
-```mermaid
-erDiagram
-    PROGRAM ||--o{ WORK : tem
-    WORK ||--|{ RECORD : publicado_como
-    WORK ||--o{ AUTHORSHIP : tem
-    RESEARCHER ||--o{ AUTHORSHIP : participa
-    WORK ||--o| FULL_TEXT : tem
-    PROGRAM ||--o{ MODEL_RUN : gera
-    MODEL_RUN ||--|{ TOPIC : contem
-    TOPIC ||--o{ WORK_TOPIC : agrupa
-    WORK ||--o{ WORK_TOPIC : pertence
-    WORK ||--o{ WORK_OPENALEX : classificado
-    OPENALEX_TOPIC ||--o{ WORK_OPENALEX : recebe
-    OPENALEX_TOPIC ||--o{ GLOBAL_TREND : serie
-    TOPIC ||--o{ RELATED_WORK : sugere
-    PROGRAM ||--o{ SNAPSHOT : publica
-    SNAPSHOT }o--|| MODEL_RUN : congela
-    PROGRAM ||--o{ JOB : processa
-    ADMIN_USER ||--o{ JOB : dispara
-```
+| Tipo | Onde | Por quê |
+|---|---|---|
+| Métricas da execução e de cada tópico (coerência, diversidade, estabilidade, AMI…) | **PostgreSQL**, tabela `metric(run_id, scope, topic_id, name, value, params jsonb)` | São pequenas e precisam ser consultadas, comparadas entre execuções no admin, cruzadas com as notas humanas por tópico (RF-A16) e publicadas |
+| Artefatos grandes de cada execução (matriz obra × tópico, coordenadas do mapa, saídas brutas do modelo) | **Arquivos** em `data/runs/{run_id}/` (Parquet ou `.npy`) com `manifest.json` | Não cabem bem numa tabela e só são lidos para gerar figuras ou conferir |
+| Figuras e relatório | `media/figures/{run_id}/` (SVG e PNG) e relatório em HTML | Vão para a dissertação e o artigo |
+| CSV | **Exportado sob demanda** do PostgreSQL pelo relatório (RF-A12) | O CSV é formato de saída para o artigo, não de armazenamento: assim não existem duas cópias da mesma métrica |
+| Cache (respostas de API, saídas de LLM, embeddings, PDFs convertidos) | `cache/`, com o hash da entrada no nome | Pode ser apagado e regerado. Separar `cache/` de `data/` deixa claro o que é seguro apagar |
 
 ## 4. Atividade do pipeline completo
 
@@ -204,7 +208,7 @@ flowchart TD
     Me --> Rev{Administrador aprova?}
     Rev -- não --> M
     Rev -- sim --> P[Publicar versão]
-    P --> U[URL pública /sigla]
+    P --> U[URL pública /dashboard/sigla]
     U --> F[Administrador cola o link do formulário]
     F --> Fim((fim))
 ```
@@ -260,7 +264,7 @@ flowchart LR
         Vv --- Av
     end
     Local -- exporta versão publicada, pull e FTP --> VPS
-    VPS -- Cloudflare Tunnel --> Internet((astas.overclk.tech/ppgnano))
+    VPS -- Cloudflare Tunnel --> Internet((astas.overclk.tech/dashboard/ppgnano))
 ```
 
 Na VPS, a dashboard não recalcula nada (RNF03, RNF05).
@@ -302,7 +306,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    P([Participante]) --> U[abre /ppgnano]
+    P([Participante]) --> U[abre /dashboard/ppgnano]
     U --> B[busca o próprio tema]
     B --> T[vê em quais tópicos T01..Tn ele aparece]
     T --> F[abre o formulário pelo botão]

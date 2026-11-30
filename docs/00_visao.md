@@ -14,12 +14,12 @@ Este repositório é a versão final da plataforma. Ele reúne as três etapas q
 | Tópicos e comparação com o OpenAlex | `astas-topicmodel` | Artigo 2, NMF K=10 sobre os resumos em inglês |
 | Apresentação | `astas-interface` (Dash, só o PPGNano) | Dissertação, questionário do CEP |
 
-Os repositórios de origem não são alterados. O código deles é portado para cá em módulos, com a mesma lógica e as mesmas regras.
+Os repositórios de origem não são alterados. O código deles é a base, adaptado e melhorado aqui (D19): o que muda fica registrado com o motivo.
 
 ## Duas partes
 
-1. **Painel administrativo** (endereço oculto, com login). O administrador configura a fonte do TEDE, escolhe os programas, roda as etapas de processamento e publica uma versão dos dados. Todo cálculo pesado (modelos de tópicos, classificador do OpenAlex, LLM) acontece aqui, fora do ar.
-2. **Dashboard pública** (`/{sigla}`, por exemplo `/ppgnano`). Ela não tem login e lê apenas a versão publicada. Ninguém executa modelo enquanto a página está aberta. Se a sigla não existe ou o programa não foi publicado, a resposta é 404.
+1. **Painel administrativo** (`/admin`, com login). O administrador configura a fonte do TEDE, escolhe os programas, roda as etapas de processamento e publica uma versão dos dados. Todo cálculo pesado (modelos de tópicos, classificador do OpenAlex, LLM) acontece aqui, fora do ar.
+2. **Dashboard pública** (`/dashboard/{sigla}`, por exemplo `/dashboard/ppgnano`). Ela não tem login e lê apenas a versão publicada. Ninguém executa modelo enquanto a página está aberta. Se a sigla não existe ou o programa não foi publicado, a resposta é 404.
 
 ## Foco
 
@@ -35,8 +35,8 @@ O centro da dashboard são os **tópicos e a relação deles com os trabalhos**:
 
 | Ator | O que faz |
 |---|---|
-| Visitante | Abre `/{sigla}`, explora tópicos, trabalhos e pesquisadores e busca por palavra. Inclui os participantes do questionário. |
-| Administrador | Entra pelo endereço oculto, configura, processa, revisa e publica. |
+| Visitante | Abre `/dashboard/{sigla}`, explora tópicos, trabalhos e pesquisadores e busca por palavra. Inclui os participantes do questionário. |
+| Administrador | Entra em `/admin`, configura, processa, revisa e publica. |
 | TEDE (sistema externo) | Fornece os registros por OAI-PMH. |
 | OpenAlex (sistema externo) | Fornece a classificação de tópicos (por API ou pelo classificador local) e as contagens mundiais por ano. |
 | Provedor de LLM (sistema externo) | Ollama local (padrão) ou Gemini Flash por API. Gera rótulos, traduções e descrições. |

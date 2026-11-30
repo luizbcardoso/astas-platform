@@ -19,7 +19,7 @@ Data: 2026-11-30. Detalha RF-D11, RNF06, RNF07 e RNF10. As versões das bibliote
 
 - Nada é traduzido na hora em que o visitante abre a página. A dashboard só lê a versão publicada (RNF03).
 - **Troca de idioma:**
-  - parâmetro na URL (`/ppgnano?lang=en`), para que o link enviado já abra no idioma certo;
+  - parâmetro na URL (`/dashboard/ppgnano?lang=en`), para que o link enviado já abra no idioma certo;
   - botão no topo;
   - sem parâmetro, vale o idioma do navegador, e na dúvida o PT;
   - a escolha fica no `localStorage`.
