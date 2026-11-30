@@ -41,7 +41,7 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
   - Docling, de pipeline;
   - MinerU 2.5, de pipeline e com VLM;
   - Marker;
-  - um VLM de OCR que caiba na A4000 (olmOCR-2 ou DeepSeek-OCR, que já está em cache).
+  - um VLM de OCR pequeno que caiba na A4000 (PaddleOCR-VL-1.6 com 0,9B, MinerU2.5-Pro com 1,2B ou GLM-OCR com 0,9B, os primeiros do OmniDocBench v1.6; o DeepSeek-OCR saiu por ter nota bem menor).
 - [ ] Métricas:
   - parte das obras em que introdução e conclusão são encontradas (o Artigo 2 chegou a 238 de 244);
   - similaridade com o arquivo TEXT que o próprio DSpace extrai;

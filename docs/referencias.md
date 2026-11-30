@@ -72,7 +72,10 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - OUYANG, L. *et al.* OmniDocBench: benchmarking diverse PDF document parsing with comprehensive annotations. arXiv, 2024. Disponível em: https://arxiv.org/abs/2412.07626. Usada em: etapa 4. [a conferir: autores e DOI]
 - READoc: a unified benchmark for realistic document structured extraction. arXiv, 2024. Disponível em: https://arxiv.org/abs/2409.05137. Usada em: etapa 4. [a conferir: autores]
 - Marker (Datalab). Disponível em: https://github.com/datalab-to/marker. Licença com limite de receita para uso gratuito. [a conferir: versão]
-- MinerU (OpenDataLab), olmOCR-2 (Allen AI) e DeepSeek-OCR: repositórios e relatórios técnicos a conferir na etapa 4. [a conferir]
+- CUI, C. *et al.* PaddleOCR-VL-1.6: expanding the frontier of document parsing with under-optimized region refinement and progressive post-training. arXiv, 2026. Disponível em: https://arxiv.org/abs/2606.03264. Usada em: etapa 4. [a conferir: autores]
+- MinerU2.5-Pro: pushing the limits of data-centric document parsing at scale. arXiv, 2026. Disponível em: https://arxiv.org/abs/2604.04771. Usada em: etapa 4. [a conferir: autores]
+- PaddleOCR-VL-1.5: towards a multi-task 0.9B VLM for robust in-the-wild document parsing. arXiv, 2026. Disponível em: https://arxiv.org/abs/2601.21957. [a conferir: autores]
+- GLM-OCR e olmOCR-2: relatórios técnicos a conferir na etapa 4. [a conferir]
 - Comparação independente: NEEDL.AI. Benchmarking PDF extraction tools. Disponível em: https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools. [a conferir]
 
 ## Interface e visualização

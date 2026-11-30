@@ -51,4 +51,23 @@ Se esse comando mostrar a A4000, a GPU funciona dentro dos containers e a etapa 
 
 ## Ollama
 
+Em 2026-11-29 o serviço passou a escutar em `0.0.0.0:11434` (override `OLLAMA_HOST` no systemd), para que os containers alcancem o Ollama.
+
+## Limpeza de disco (2026-11-29)
+
+O WSL fica num `ext4.vhdx` no C: do Windows. O arquivo tinha 156 GB, enquanto o WSL usava 134 GB, e o C: estava com 94% ocupados.
+
+| Item apagado | Tamanho |
+|---|---|
+| Cache do pip e do uv | cerca de 7 GB efetivos |
+| Modelo Phi-3-mini (sem uso) | 7,2 GB |
+| Modelo DeepSeek-OCR (superado por modelos menores; ver etapa 4) | 6,3 GB |
+
+Depois da limpeza o WSL passou de 134 para 113 GB usados.
+
+Antes de apagar, conferimos que nenhum desses modelos usava a pasta `blobs` compartilhada do cache do Hugging Face. Os projetos pessoais ficaram intactos.
+
+O C: só recupera o espaço depois de compactar o vhdx, num PowerShell de administrador no Windows: `wsl --shutdown` e depois `wsl --manage <distro> --set-sparse true`.
+
+
 O Ollama roda fora do Docker, no próprio WSL (`localhost:11434`), já com `qwen3:14b`. O worker dentro do container acessa o Ollama pelo endereço do host. Os detalhes ficam para a etapa 2.
