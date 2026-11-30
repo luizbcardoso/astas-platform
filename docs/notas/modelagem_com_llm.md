@@ -2,6 +2,8 @@
 
 Data: 2026-11-30. Hipótese de trabalho para a etapa 5 e candidata a artigo próprio.
 
+Tudo aqui é ponto de partida tirado da literatura. Métodos, configuração do LLM e forma de montar o contexto são decididos por experimento nesta plataforma, com os números registrados em `docs/experimentos/`. O que a literatura indica pode não se repetir neste acervo.
+
 ## Hipótese
 
 Um texto escrito por LLM, curto e voltado ao tema de pesquisa, montado a partir dos metadados e do PDF (palavras-chave, resumo, introdução, resultados e conclusão), produz tópicos melhores do que os metadados sozinhos ou o PDF sozinho. Isso pesa mais num programa multidisciplinar como o PPGNano.
@@ -28,7 +30,7 @@ A hipótese é testada contra duas linhas de base:
 
 ## Desenho da entrada C
 
-1. **Contexto:** os metadados e as seções extraídas do PDF cabem inteiros no prompt de cada trabalho (introdução e conclusão têm mediana de cerca de 1.500 palavras). **Não é preciso RAG** para gerar o perfil. O corpo inteiro, quando for necessário, é resumido por seção e depois os resumos são juntados.
+1. **Contexto:** como montar o texto que o LLM lê é decidido por experimento (seção "Contexto longo" abaixo).
 2. **Saída estruturada:** JSON validado por esquema ([saída estruturada do Ollama](https://docs.ollama.com/capabilities/structured-outputs) com [Pydantic](https://docs.pydantic.dev/latest/); a documentação recomenda temperatura 0 e repetir o esquema no prompt), com os campos:
    - `research_problem`;
    - `nanosystem`;
@@ -50,6 +52,60 @@ A hipótese é testada contra duas linhas de base:
 5. **Ferramentas:** as chamadas vão direto ao [Ollama](https://docs.ollama.com/), e os vetores ficam no [pgvector](https://github.com/pgvector/pgvector), que já está no projeto.
    - LangChain e ChromaDB funcionam, mas acrescentam camadas sem ganho aqui.
    - As comparações de 2026 apontam o pgvector como opção de produção, por juntar vetores e SQL e usar o backup do PostgreSQL, e o Chroma como opção de protótipo. Exemplos: [DEV Community](https://dev.to/peytongreen_dev/vector-databases-for-python-developers-pgvector-chroma-and-qdrant-compared-2026-5570), [aifoss.dev](http://aifoss.dev/blog/pgvector-vs-chroma-vs-qdrant-local-rag-2026/) e [PE Collective](https://pecollective.com/tools/chroma-vs-pgvector/), que tem uma visão menos categórica.
+
+## Contexto longo: o que testar
+
+**O problema:**
+- Uma dissertação ou tese tem dezenas a centenas de páginas, então 1/5 dela passa facilmente de 10 mil palavras.
+- Em português, isso dá algo como 15 a 25 mil tokens. A estimativa é conferida com o tokenizador do Qwen3 na etapa 4.
+- Isso cabe nos 32.768 tokens nativos do [Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B), mas no limite.
+- Caber não quer dizer ser bem usado:
+  - os modelos usam pior a informação no meio de um contexto longo ([Liu et al., "Lost in the Middle", TACL 2024](https://aclanthology.org/2024.tacl-1.9/));
+  - o contexto efetivo costuma ser bem menor que o anunciado: [RULER](https://arxiv.org/abs/2404.06654) mede o tamanho em que a acurácia se mantém, e no [NoLiMa](https://arxiv.org/abs/2502.05167) muitos modelos anunciados com 128K caem antes de 2K tokens quando a pergunta não repete as palavras do texto.
+
+**Estratégias, todas com a mesma saída (perfil JSON com evidência):**
+
+| ID | Estratégia | Custo | Risco |
+|---|---|---|---|
+| S1 | Só as seções curtas (resumo, introdução e conclusão) num prompt de 16K | baixo | perder métodos e resultados que só estão no corpo |
+| S2 | Uma chamada por seção, cada uma extraindo os campos com evidência, e depois uma chamada que junta (map-reduce) | médio | a fusão pode perder detalhes ou duplicar |
+| S3 | Recuperação por campo: o texto vai em trechos para o `document_chunk` (pgvector); para cada campo, os trechos mais próximos da descrição do campo entram no prompt | médio | trecho certo não recuperado |
+| S4 | 1/5 do trabalho inteiro num prompt de 32K no Qwen3 (cache de cerca de 5,2 GB mais 9,3 GB do modelo, no limite dos 16 GB) | alto na GPU | memória e perda no meio |
+| S5 | 1/5 ou mais num prompt pela API com contexto longo (GLM), como referência de teto | custo de API | dados saem da máquina, mas são públicos no TEDE |
+
+**Como comparar (amostra de 20 trabalhos, a mesma da calibração D43):**
+- evidência conferida no texto;
+- campos preenchidos;
+- concordância dos campos com o S5;
+- tempo e memória.
+
+Se a S3 não ganhar da S2, a recuperação sai e fica registrado o porquê.
+
+**GLM na API:**
+- O GLM-5.3-Flash custa US$ 0,15 por milhão de tokens de entrada e US$ 0,50 de saída, e o GLM-4.7-Flash é gratuito ([preços da Z.ai](https://docs.z.ai/guides/overview/pricing), conferidos em 2026-11-30).
+- O tamanho do contexto não está na página oficial de preços. Fontes de terceiros dão 200K para o GLM-4.7-Flash ([TypingMind](https://custom.typingmind.com/tools/estimate-llm-usage-costs/zai/glm-4-7-flash), [OpenRouter](https://openrouter.ai/z-ai/glm-4.7-flash), que mostra 131K) e 1M para o GLM-5.3-Flash no OpenRouter. O valor é conferido na documentação da Z.ai antes de usar.
+- Com 244 trabalhos e cerca de 30 mil tokens cada, a entrada soma uns 7,3 milhões de tokens, perto de US$ 1,10 no GLM-5.3-Flash. Cabe no limite de US$ 15.
+
+## Configuração do LLM: o que testar
+
+O Qwen3 tem modo de raciocínio, que pode ser ligado ou desligado pelo campo `think` do Ollama ([Thinking](https://docs.ollama.com/capabilities/thinking)). O raciocínio vem em `message.thinking`, separado da resposta.
+
+A Qwen recomenda ([cartão do modelo](https://huggingface.co/Qwen/Qwen3-14B)):
+- **com raciocínio:** temperatura 0,6, TopP 0,95 e TopK 20, sem decodificação gulosa;
+- **sem raciocínio:** temperatura 0,7, TopP 0,8 e TopK 20.
+
+A [documentação de saída estruturada do Ollama](https://docs.ollama.com/capabilities/structured-outputs) sugere temperatura 0. As duas recomendações se contradizem, então o teste decide:
+
+| ID | Raciocínio | Temperatura |
+|---|---|---|
+| C1 | desligado | 0 |
+| C2 | ligado | 0 |
+| C3 | ligado | 0,5, subindo de 0,1 em 0,1 enquanto melhorar |
+
+**Como medir:**
+- cada configuração roda na amostra de 20 trabalhos, com os mesmos critérios da calibração D43: JSON válido, evidência conferida e concordância;
+- com temperatura acima de 0, cada trabalho roda 3 vezes, para medir também a estabilidade;
+- o tempo por trabalho entra na tabela, porque o raciocínio multiplica os tokens gerados.
 
 ## Métodos a testar com cada entrada
 
@@ -99,7 +155,7 @@ Nenhum desses guias reescreve o documento antes de agrupar: todos usam o LLM dep
 ## Erros da hipótese inicial, já corrigidos
 
 - **Resumo genérico:** não funciona de forma consistente (Petukhova et al., 2025). Virou um perfil por aspecto, com campos fixos.
-- **RAG com ChromaDB e LangChain:** desnecessários. O perfil de cada trabalho cabe no contexto do modelo, e os vetores já ficam no pgvector.
+- **ChromaDB e LangChain:** desnecessários, porque os vetores já ficam no pgvector e as chamadas vão direto ao Ollama. A **recuperação de trechos (RAG)** em si não foi descartada: entra como uma das estratégias de contexto testadas abaixo e só fica se ajudar.
 - **BERTopic como auxiliar do LLM:** o mais comum é o contrário, com o LLM preparando ou nomeando e o BERTopic agrupando.
 - **Escolher o modelo pela concordância com o OpenAlex:** circular. O OpenAlex fica como validação externa (D41).
 

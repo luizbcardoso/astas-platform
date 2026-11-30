@@ -11,10 +11,12 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 
 ## Engenharia de software e requisitos
 
-- PRESSMAN, R. S.; MAXIM, B. R. **Engenharia de software**: uma abordagem profissional. 9. ed. Porto Alegre: AMGH, 2021. Usada em: etapa 1, requisitos e modelagem. [a conferir: edição e ano]
-- SOMMERVILLE, I. **Engenharia de software**. 10. ed. São Paulo: Pearson, 2019. Usada em: etapa 1. [a conferir: edição e ano]
-- INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. **ISO/IEC/IEEE 29148**: systems and software engineering, life cycle processes, requirements engineering. Genebra: ISO, 2018. Usada em: etapa 1, forma dos requisitos. [a conferir]
-- INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. **ISO/IEC 25010**: systems and software quality requirements and evaluation (SQuaRE), product quality model. Genebra: ISO, 2023. Usada em: requisitos não funcionais. [a conferir]
+- PRESSMAN, R. S.; MAXIM, B. R. **Engenharia de software**: uma abordagem profissional. 9. ed. Porto Alegre: AMGH, 2021. ISBN 9786558040101. Tradução da 9. ed. em inglês (McGraw-Hill, 2019; ISBN 9781259872976), a mais recente. Usada em: etapa 1, requisitos e modelagem. [conferido 2026-11-30]
+- SOMMERVILLE, I. **Engenharia de software**. 10. ed. São Paulo: Pearson Education do Brasil, 2018. ISBN 9788543024974. Tradução da 10. ed. em inglês (Pearson, 2016), a mais recente; algumas fontes dão 2019 para a tradução, então o ano é conferido no colofão ao citar. Usada em: etapa 1. [conferido 2026-11-30]
+- INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. **ISO/IEC/IEEE 29148:2018**: systems and software engineering, life cycle processes, requirements engineering. Genebra: ISO, 2018. Disponível em: https://www.iso.org/standard/72089.html. Usada em: etapa 1, forma dos requisitos. [conferido 2026-11-30]
+- INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. **ISO/IEC 25010:2023**: systems and software engineering, systems and software quality requirements and evaluation (SQuaRE), product quality model. Genebra: ISO, 2023. Disponível em: https://www.iso.org/standard/78176.html. Usada em: requisitos não funcionais. [conferido 2026-11-30]
+- INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. **ISO 9241-210:2019**: ergonomics of human-system interaction, part 210: human-centred design for interactive systems. Genebra: ISO, 2019. Disponível em: https://www.iso.org/standard/77520.html. Confirmada na revisão de 2025. Usada em: piloto e ajustes da interface. [conferido 2026-11-30]
+- INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. **ISO 9241-11:2018**: ergonomics of human-system interaction, part 11: usability, definitions and concepts. Genebra: ISO, 2018. Disponível em: https://www.iso.org/standard/63500.html. Usada em: definição de usabilidade (eficácia, eficiência, satisfação), que o SUS mede em parte. [conferido 2026-11-30]
 - OBJECT MANAGEMENT GROUP. **OMG Unified Modeling Language (OMG UML)**: version 2.5.1. Needham: OMG, 2017. Disponível em: https://www.omg.org/spec/UML/2.5.1. Usada em: etapa 1, diagramas. [A1]
 - HEVNER, A. R. *et al.* Design science in information systems research. **MIS Quarterly**, v. 28, n. 1, p. 75-105, 2004 (doi:10.2307/25148625). Usada em: método geral. [A2]
 
@@ -66,6 +68,18 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - KARPUKHIN, V. *et al.* Dense passage retrieval for open-domain question answering. In: EMNLP, 2020 (doi:10.18653/v1/2020.emnlp-main.550). Usada em: RF-A09. [conferido 2026-11-30]
 - JÄRVELIN, K.; KEKÄLÄINEN, J. Cumulated gain-based evaluation of IR techniques. **ACM TOIS**, v. 20, n. 4, p. 422-446, 2002 (doi:10.1145/582415.582418). Usada em: precisão@k e nDCG. [conferido 2026-11-30]
 
+## Contexto longo em LLMs (etapa 5)
+
+- LIU, N. F. *et al.* Lost in the middle: how language models use long contexts. **TACL**, v. 12, p. 157-173, 2024 (doi:10.1162/tacl_a_00638). [conferido 2026-11-30]
+- HSIEH, C.-P. *et al.* RULER: what's the real context size of your long-context language models? arXiv, 2024. Disponível em: https://arxiv.org/abs/2404.06654. [conferido 2026-11-30]
+- MODARRESSI, A. *et al.* NoLiMa: long-context evaluation beyond literal matching. In: ICML, 2025. Disponível em: https://arxiv.org/abs/2502.05167. [conferido 2026-11-30]
+
+## ODS (bônus)
+
+- UNITED NATIONS. **The 17 goals**. Disponível em: https://sdgs.un.org/goals. [conferido 2026-11-30]
+- IPEA. **Objetivos de Desenvolvimento Sustentável**: metas brasileiras. Disponível em: https://www.ipea.gov.br/ods/. [conferido 2026-11-30]
+- OPENALEX. **SDGs**. Disponível em: https://help.openalex.org/data/sdgs/. [conferido 2026-11-30]
+
 ## Extração de PDF (etapa 4)
 
 - LIVATHINOS, N. *et al.* Docling: an efficient open-source toolkit for AI-driven document conversion. arXiv, 2025 (doi:10.48550/arXiv.2501.17887). Usada em: etapa 4. [dissertação]
@@ -99,7 +113,7 @@ Para artigos de conferência e arXiv, o local de publicação final é conferido
 ## Interface e visualização
 
 - TUFTE, E. R. **The visual display of quantitative information**. 2. ed. Cheshire: Graphics Press, 2001. [A2]
-- MUNZNER, T. **Visualization analysis and design**. Boca Raton: CRC Press, 2014. [a conferir]
+- MUNZNER, T. **Visualization analysis and design**. Boca Raton: A K Peters/CRC Press, 2014 (doi:10.1201/b17511). [conferido 2026-11-30]
 - NIELSEN, J. 10 usability heuristics for user interface design. Nielsen Norman Group, 1994, atualizado. Disponível em: https://www.nngroup.com/articles/ten-usability-heuristics/. [conferido 2026-11-30]
 - W3C. **Web Content Accessibility Guidelines (WCAG) 2.2**. 2023. Disponível em: https://www.w3.org/TR/WCAG22/. [conferido 2026-11-30]
 - VUE I18N. Documentação oficial. Disponível em: https://vue-i18n.intlify.dev/. Usada em: E2-09. [conferido 2026-11-30] (11.4.24 no npm)
@@ -137,18 +151,18 @@ Versão = a mais recente no npm ou no PyPI nessa data. A versão fixada no proje
 | pgvector | https://github.com/pgvector/pgvector | 0.8.7 (imagem `pgvector/pgvector`) |
 | Docker Compose (GPU, perfis) | https://docs.docker.com/compose/how-tos/gpu-support/ e https://docs.docker.com/compose/how-tos/profiles/ | — |
 | NVIDIA Container Toolkit (CDI) | https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html | 1.20.2 instalado |
-| Ollama | https://docs.ollama.com/ (saída estruturada: https://docs.ollama.com/capabilities/structured-outputs; contexto: https://docs.ollama.com/context-length) | 0.33.3 instalado; cliente Python 0.6.3 |
+| Ollama | https://docs.ollama.com/ (saída estruturada: https://docs.ollama.com/capabilities/structured-outputs; contexto: https://docs.ollama.com/context-length; raciocínio: https://docs.ollama.com/capabilities/thinking) | 0.33.3 instalado; cliente Python 0.6.3 |
 | Qwen3-14B | https://huggingface.co/Qwen/Qwen3-14B | 32.768 tokens nativos (Apache-2.0) |
 | Gemma 4 | https://ollama.com/library/gemma4 | — |
 | Gemini API (modelos; compatível com OpenAI) | https://aistudio.google.com/docs/models e https://ai.google.dev/gemini-api/docs/openai | Flash estável: `gemini-3.8-flash`; apelido `gemini-flash-latest` |
-| GLM (Z.ai) | https://docs.z.ai/guides/overview/quick-start | — |
+| GLM (Z.ai) | https://docs.z.ai/guides/overview/quick-start e preços em https://docs.z.ai/guides/overview/pricing | GLM-5.3-Flash US$ 0,15 / 0,50 por 1M tokens; GLM-4.7-Flash gratuito |
 | BERTopic | https://maartengr.github.io/BERTopic/ | 0.17.4 (MIT) |
 | sentence-transformers | https://www.sbert.net/ | 6.3.0 |
 | scikit-learn (NMF, AMI) | https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.NMF.html | 1.9.1 |
 | BGE-M3 | https://huggingface.co/BAAI/bge-m3 | — |
 | SPECTER2 | https://huggingface.co/allenai/specter2 | — |
 | multilingual-e5-large-instruct | https://huggingface.co/intfloat/multilingual-e5-large-instruct | — |
-| Docling | https://docling-project.github.io/docling/ | 2.155.0 |
+| Docling | https://docling-project.github.io/docling/ (GPU: https://docling-project.github.io/docling/usage/gpu/) | 2.155.0 |
 | pymupdf4llm | https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/ | 2.2 |
 | OpenAlex (API, tópicos, limites) | https://docs.openalex.org/ , https://docs.openalex.org/api-entities/topics e https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication | — |
 | OAI-PMH 2.0 | https://www.openarchives.org/OAI/openarchivesprotocol.html | Endpoint do TEDE respondeu ao `Identify` em 2026-11-30 |

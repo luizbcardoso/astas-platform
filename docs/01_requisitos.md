@@ -34,7 +34,7 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-D05 | Tópicos × trabalhos | Mapa 2D dos trabalhos por tópico e matriz ano × tópico. Tocar num ponto abre o trabalho. |
 | RF-D06 | Busca | Por palavra em título, resumo, palavras-chave e nomes, sem diferenciar acentos, mostrando os tópicos onde o termo aparece. |
 | RF-D07 | Trabalho | Metadados, autores e orientadores, banca (como texto), tópicos, tópicos do OpenAlex, trabalhos parecidos, literatura relacionada e link para o TEDE. |
-| RF-D08 | Método | Página curta: origem dos dados, modelo, métricas em linguagem simples e limites. |
+| RF-D08 | Método | Página curta: significado do nome ASTAS, origem dos dados, modelo, métricas em linguagem simples e limites. |
 | RF-D09 | Questionário | Botão para o formulário, visível só quando o programa tem link. |
 | RF-D10 | Idioma e tema | PT e EN, tema claro e escuro, desenho primeiro para o celular (`04_interface.md`). |
 

@@ -96,16 +96,23 @@ O `CurveType.MonotoneX` é a API do [Unovis](https://unovis.dev/), o que indica 
 |---|---|---|
 | Logo do PPGNano | Topo da dashboard do programa | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg`; o caminho fica em `config/programs.yaml` (`logo.on_light`, `logo.on_dark`) |
 | Logo da UFN | Topo ou rodapé, ao lado do logo do programa | `web/public/brand/ufn-on-{light,dark}.svg` |
-| Logo da Overclock | Rodapé, junto ao crédito do FUSE UI | `web/public/brand/overclock.svg` (ainda não recebido) |
-| ASTAS | Topo, como marca textual (nome em tipografia do tema) | sem logo oficial; o ícone provisório do `astas-interface` não é usado |
+| Logo da Overclock | Rodapé, junto ao crédito do FUSE UI | `web/public/brand/overclock-{horizontal,vertical}-on-{light,dark}.svg` |
+| ASTAS | Topo: símbolo e nome; no celular e no favicon, só o símbolo | `web/public/brand/astas/astas-{icon,horizontal}-{solid,outline}-on-{light,dark}.svg` (proposta, D51) |
 
 **Arquivos:**
 - **Originais** (recebidos em 2026-11-30):
   - `ppgnano-*-on-dark.svg`: o logo do PPGNano é todo branco, para fundo escuro;
-  - `ufn-on-light.svg`: o logo da UFN é azul `#1C4D87` com azuis claros, para fundo claro.
+  - `ufn-on-light.svg`: o logo da UFN é azul `#1C4D87` com azuis claros, para fundo claro;
+  - `overclock-*-on-light.svg`: monocromático preto (`#111111`).
 - **Derivados** (só troca de cor, sem mudar o desenho):
   - `ppgnano-*-on-light.svg`: branco trocado por `#1C4D87`;
-  - `ufn-on-dark.svg`: `#1C4D87` trocado por branco, com os azuis claros mantidos.
+  - `ufn-on-dark.svg`: `#1C4D87` trocado por branco, com os azuis claros mantidos;
+  - `overclock-*-on-dark.svg`: `#111111` trocado por branco.
+- **ASTAS (proposta):**
+  - desenho próprio de uma rede, com um nó central e cinco ao redor, de tamanhos diferentes, em versão cheia e em contorno;
+  - a ideia veio de ícones de rede de banco de imagens, mas o desenho não os copia, porque esses ícones exigem licença ou atribuição;
+  - o nome ASTAS vai como texto no SVG (fonte do sistema); na versão final, o texto é convertido em curvas ou o nome fica no HTML com a fonte do tema.
+- **Nome:** AI-Driven Scientific Trend Analysis System. A página "Como foi feito" explica cada parte: IA que encontra os temas, produção científica do programa, tendência no tempo e no mundo, e sistema que gera e publica.
 - **Uso:** o tema escolhe a versão. Os derivados precisam do aceite da coordenação do PPGNano e da UFN antes da versão publicada.
 - **Horizontal ou vertical:** o horizontal vai no topo do computador; o vertical, ou só o emblema, no celular.
 
@@ -179,7 +186,7 @@ Quatro seções, iguais no celular e no computador:
 - **"Poucos registros no mundo":** períodos de ausência, com o aviso de que é um indício e não uma prova.
 
 ### Como foi feito
-- **Conteúdo:** de onde vêm os dados, como os tópicos foram encontrados (em linguagem simples), as 3 ou 4 métricas principais com explicação, os limites e os créditos.
+- **Conteúdo:** o que significa o nome ASTAS, de onde vêm os dados, como os tópicos foram encontrados (em linguagem simples), as 3 ou 4 métricas principais com explicação, os limites e os créditos.
 - **Forma:** perguntas e respostas em [Accordion](https://fuseui.overclk.tech/components/accordion.md) ou [FAQ Section](https://fuseui.overclk.tech/blocks/faq-section.md), e os logos no rodapé com [Site Footer](https://fuseui.overclk.tech/blocks/site-footer.md).
 
 ## Componentes FUSE por necessidade

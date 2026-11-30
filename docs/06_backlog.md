@@ -55,10 +55,10 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 
 | ID | Tarefa | Evidência |
 |---|---|---|
-| E4-01 | Levantar extratores: versão, licença, GPU | tabela com fontes |
+| E4-01 | Docling na GPU no container do worker | `AcceleratorDevice.CUDA` ativo; páginas por segundo na A4000 |
 | E4-02 | Amostra de cerca de 30 PDFs e referência | amostra aprovada |
-| E4-03 | Teste dos extratores, um por vez na GPU | tabela comparativa (`03_metodo.md`) |
-| E4-04 | Escolha do extrator | decisão com números |
+| E4-03 | Docling contra o pymupdf4llm na amostra; os outros extratores só se o Docling falhar | tabela comparativa (`03_metodo.md`) |
+| E4-04 | Confirmação do extrator e contagem de tokens por seção (tokenizador do Qwen3) | decisão com números; distribuição de tokens de 1/5 do trabalho |
 | E4-05 | Extração do corpus inteiro | introdução e conclusão em pelo menos 238 de 244 |
 | E4-06 | Tradução do que falta | contagem por campo; amostra lida |
 | E4-07 | Embeddings no pgvector | teste de vizinhos de um trabalho conhecido |
@@ -70,7 +70,9 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E5-01 | Reproduzir o NMF K=10 do Artigo 2 | AMI ≈ 1 ou diferença explicada |
 | E5-02 | Métricas com testes (RF-A11) | valores do Artigo 2 reproduzidos |
 | E5-03 | Grade de candidatos | execuções gravadas |
-| E5-04 | Resumo estruturado por LLM e comparação com os metadados originais | tabela de métricas e AMI |
+| E5-04a | Configuração do LLM: C1, C2 e C3 na amostra de calibração | tabela com JSON válido, evidência, concordância, estabilidade e tempo |
+| E5-04b | Estratégias de contexto S1 a S5 na mesma amostra | tabela com evidência, campos, concordância com S5, tempo e memória; RAG mantido ou retirado com o motivo |
+| E5-04c | Perfil por LLM (entrada C) no corpus e comparação com as entradas A e B | tabela de métricas e AMI |
 | E5-05 | Regra de escolha e checagens independentes | ranking documentado |
 | E5-06 | Modelo padrão da fase 1 e configuração no admin | execução padrão reproduzível |
 

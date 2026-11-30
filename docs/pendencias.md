@@ -1,6 +1,6 @@
 # Pendências
 
-Atualizado em 2026-11-30.
+Atualizado em 2026-11-30 (segunda revisão).
 - **Decidido:** resumo abaixo; o detalhe e o motivo de cada item estão em `decisoes.md`.
 - **A conferir:** itens que precisam ser checados na fonte antes de usar ou citar.
 - **Medido na execução:** decisões que dependem de dados, com o critério já fixado em `03_metodo.md` e `06_backlog.md`.
@@ -21,8 +21,9 @@ Atualizado em 2026-11-30.
   - NMF K=10 como linha de base;
   - escolha do modelo só por critérios internos; OpenAlex, tendência e questionário são validação externa;
   - LLM local como principal, com API externa como alternativa decidida por calibração;
-  - o LLM recebe seções do PDF, nunca o PDF inteiro, com contexto de 16K tokens;
-  - sem LangChain, sem ChromaDB e sem RAG na geração dos perfis.
+  - Docling na GPU como extrator padrão;
+  - contexto e configuração do LLM decididos por experimento (D53), com a recuperação de trechos como uma das estratégias;
+  - sem LangChain e sem ChromaDB.
 - **Questionário:**
   - blocos A a E, com o catálogo T01…Tn (T01 é o maior tópico) e a opção "nenhum representa";
   - áreas de formação tiradas do edital;
@@ -31,7 +32,8 @@ Atualizado em 2026-11-30.
 - **Interface:**
   - 4 seções (Início, Tópicos, Trabalhos, Mundo) com barra inferior no celular;
   - rede do trabalho com uma biblioteca de grafo dedicada;
-  - logos dos programas, da UFN e da Overclock, com versões para fundo claro e escuro; ASTAS como nome em texto;
+  - logos dos programas, da UFN e da Overclock, com versões para fundo claro e escuro;
+  - nome AI-Driven Scientific Trend Analysis System, com logo próprio (proposta) e explicação na página "Como foi feito";
   - animação com os presets do FUSE e `v-in-view`, sem contagem animada e respeitando o movimento reduzido;
   - protótipo com os dados do Artigo 2 na etapa 2.
 - **Outros:**
@@ -53,6 +55,8 @@ Conferidos em 2026-11-30 e retirados da lista, com o resultado registrado:
 - endpoint OAI-PMH do TEDE respondendo ao `Identify`;
 - referências de busca, SUS, WCAG, Nielsen, extração de PDF e modelagem com LLM (`referencias.md`).
 
+Conferidos depois, no mesmo dia: edições de Pressman e Sommerville, normas ISO, Munzner (`referencias.md`); endpoint `group_by` do OpenAlex (testado com ODS).
+
 ### Técnico (antes de implementar)
 
 | Item | Onde é usado |
@@ -61,11 +65,9 @@ Conferidos em 2026-11-30 e retirados da lista, com o resultado registrado:
 | FUSE depois do `add`: biblioteca dos gráficos (provável Unovis), evento de clique no Scatter Chart, animação própria dos gráficos | E2-09, E2-13 |
 | Biblioteca de sessão no servidor para o FastAPI (o hash fica com o argon2-cffi) | E2-07 |
 | Fixar as versões de cada ferramenta ao instalar, com a tag da imagem `pgvector/pgvector` e da imagem CUDA | E2 |
-| API externa compatível com OpenAI (endereço, nome do modelo, preço e limites) | calibração D43 |
-| Qwen3 com o raciocínio desligado e temperatura 0 na saída estruturada | E5 |
-| OpenAlex: endpoints de contagem por ano (`group_by`) e da taxonomia | E7 |
+| Docling com CUDA dentro do container do worker | E4-01 |
+| Contexto do GLM-5.3-Flash e do GLM-4.7-Flash na documentação oficial da Z.ai (terceiros dizem 200K e 1M) | E5-04b |
 | Classificador OpenAlex v2 em 8 bits dentro do container | E7-02 |
-| Extratores: licenças (Marker e MinerU têm limites comerciais) e memória de GPU | E4-01 |
 | Checksums de `data/seed` contra o TEDE | E3 |
 | Siglas e dados dos programas no site da UFN; áreas do edital contra o PDF | E3-02 |
 
@@ -73,16 +75,23 @@ Conferidos em 2026-11-30 e retirados da lista, com o resultado registrado:
 
 | Item | Situação |
 |---|---|
-| SVG da Overclock | ainda não recebido |
+| Logo do ASTAS (proposta, D51) | aprovar; depois, converter o texto em curvas ou deixar o nome no HTML |
 | Versões derivadas dos logos (PPGNano para fundo claro, UFN para fundo escuro) | aceite da coordenação do PPGNano e da UFN antes da versão publicada |
 
 ### Referências ainda marcadas "a conferir" em `referencias.md`
 
-- Pressman e Maxim; Sommerville (edição e ano);
-- ISO/IEC/IEEE 29148 e ISO/IEC 25010;
-- Munzner (2014);
-- Marker (versão e licença), GLM-OCR e olmOCR (relatórios técnicos);
-- estudos sobre a cobertura do OpenAlex por idioma e por tipo de documento (ainda por buscar).
+- Marker, GLM-OCR e olmOCR (só se o Docling falhar);
+- estudos sobre a cobertura do OpenAlex por idioma e por tipo de documento (etapa 7).
+
+### Bônus
+
+- ODS dos trabalhos do programa (`notas/ods.md`): ver se o classificador de ODS do OpenAlex é aberto; se não for, usar um LLM local.
+
+### Fora do código
+
+- Parecer do CEP (reunião prevista para 15/12), que libera o piloto com participantes e a coleta.
+- Domínio e VPS da versão pública (hoje o `astas-interface` está em astas.overclk.tech, D08).
+- Repositório remoto: o projeto está só local, sem push.
 
 ## Medido na execução
 

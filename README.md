@@ -1,6 +1,6 @@
 # ASTAS Platform
 
-**AI-Driven Scientometrics Trend Analysis System.** Mapeia os tópicos de pesquisa das teses e dissertações de um programa de pós-graduação e os compara com a literatura mundial do OpenAlex.
+**AI-Driven Scientific Trend Analysis System.** Mapeia os tópicos de pesquisa das teses e dissertações de um programa de pós-graduação e os compara com a literatura mundial do OpenAlex.
 
 Versão final do ASTAS, desenvolvido no Programa de Pós-Graduação em Nanociências (PPGNano) da Universidade Franciscana (UFN). Ela substitui três repositórios anteriores, que ficam como registro dos artigos: `astas-minimal` (coleta), `astas-topicmodel` (tópicos e OpenAlex) e `astas-interface` (primeira dashboard).
 
