@@ -186,9 +186,21 @@ Fase atual: **exploração e refinamento** (D31). Os tópicos podem mudar e nada
 
 ## Modelo de primeira mensagem para cada conversa
 
+Comece com o modo plano (Shift+Tab) e cole:
+
 ```
 Leia o CLAUDE.md e os docs que ele indica, principalmente docs/08_backlog.md.
 Fase atual: exploração e refinamento.
 Tarefas desta conversa: <E2-01 a E2-04>.
 Siga o protocolo do 08_backlog.md: plano primeiro (espere meu ok), passos pequenos com commit, testes, evidência, documentação, e pare ao final.
+<Se a tarefa pedir: "Use subagente Explore para ler <repositório antigo>" ou "Use subagente para pesquisar <tema> com links e DOIs".>
 ```
+
+**Comandos que o Luiz digita** (é o jeito garantido de acontecer):
+
+| Quando | Comando |
+|---|---|
+| Código das tarefas terminado, antes do commit final | `/code-review high` (sem `--fix`, para ver os problemas primeiro) |
+| Etapas com muito código (2, 3, 5, 10) | `/simplify` |
+| Fim de etapa grande (antes do piloto) | `/code-review max` (gasta muito limite) |
+| Fim da conversa | `/clear` |
