@@ -67,7 +67,7 @@ Fase atual: **exploração e refinamento** (D31). Os tópicos podem mudar e nada
 | E2-10 | T-UI-04: teste automático de capturas com Playwright (rotas × larguras + 240 px × temas × idiomas), reprovando erro de console e transbordo horizontal | relatório do teste passando |
 | E2-11 | Validar os diagramas Mermaid de `docs/` com o mermaid-cli instalado no projeto (`web/`) | comando de validação sem erro; diagramas corrigidos se preciso |
 | E2-12 | CI no GitHub Actions: lint (ruff, eslint), testes, build das imagens e validação dos diagramas | workflow passando localmente (`act` ou execução equivalente) |
-| E2-13 | `docs/09_etapa2_infra.md` com versões, decisões e falhas | documento revisado pelo Luiz |
+| E2-13 | `docs/10_etapa2_infra.md` com versões, decisões e falhas | documento revisado pelo Luiz |
 
 ## Etapa 3. Programas, extração e carga
 
@@ -83,7 +83,7 @@ Fase atual: **exploração e refinamento** (D31). Os tópicos podem mudar e nada
 | E3-08 | Ano da defesa recuperado da capa e verificação de que o programa bate com a coleção | 10 de 12 no PPGNano; divergências em `review_item` |
 | E3-09 | Carga em `work.paper` e tabelas ligadas, com os PDFs em `media/` a partir de `data/seed/`, checksums conferidos contra o TEDE | 1085 obras, 244 no PPGNano; checksums iguais ou divergência listada |
 | E3-10 | Telas do admin: fonte, programas, coleta com progresso e revisão | capturas e teste ponta a ponta |
-| E3-11 | `docs/10_etapa3_dados.md`, com cada melhoria em relação ao Artigo 1 | revisado |
+| E3-11 | `docs/11_etapa3_dados.md`, com cada melhoria em relação ao Artigo 1 | revisado |
 
 ## Etapa 4. Corpus e extração de PDF
 
@@ -96,7 +96,7 @@ Fase atual: **exploração e refinamento** (D31). Os tópicos podem mudar e nada
 | E4-05 | Extração do corpus inteiro: Markdown em `media/`, introdução, conclusão, corpo e trechos | introdução e conclusão em ≥ 238 de 244 obras (Artigo 2) ou diferença explicada |
 | E4-06 | Tradução por LLM só do que falta, com origem e modelo (T-UI-05/06) | contagem por campo; amostra de 10 lida |
 | E4-07 | Embeddings no pgvector: BGE-M3 dos resumos, dos trechos e combinado; SPECTER2 | contagens; teste de vizinhos de uma obra conhecida |
-| E4-08 | `docs/11_etapa4_corpus.md` | revisado |
+| E4-08 | `docs/12_etapa4_corpus.md` | revisado |
 
 ## Etapa 5. Modelo definitivo
 
@@ -108,7 +108,7 @@ Fase atual: **exploração e refinamento** (D31). Os tópicos podem mudar e nada
 | E5-04 | Resumo estruturado por LLM a partir do texto completo, como entrada nova; TopicGPT revisitado | comparação com os tópicos dos metadados originais (AMI e métricas) |
 | E5-05 | Regra de escolha v2 e checagens independentes (texto completo, bootstrap, mesmas obras) | ranking e checagens em `docs/experimentos/` |
 | E5-06 | Escolha do modelo padrão da fase 1 (não é congelamento) e tela de configuração no admin | decisão registrada; execução padrão reproduzível |
-| E5-07 | `docs/12_etapa5_modelo.md`, com tudo que foi testado e descartado | revisado |
+| E5-07 | `docs/13_etapa5_modelo.md`, com tudo que foi testado e descartado | revisado |
 
 ## Etapa 6. Rótulos e facetas
 
@@ -185,6 +185,8 @@ Fase atual: **exploração e refinamento** (D31). Os tópicos podem mudar e nada
 ---
 
 ## Modelo de primeira mensagem para cada conversa
+
+Os prompts prontos de cada conversa (S01 a S24) estão em `docs/09_roteiro_sessoes.md`.
 
 Comece com o modo plano (Shift+Tab) e cole:
 

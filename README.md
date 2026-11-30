@@ -42,6 +42,7 @@ flowchart LR
 | [06_infra_gpu.md](docs/06_infra_gpu.md) | Docker, GPU, Ollama e disco |
 | [07_interface.md](docs/07_interface.md) | Tema, idiomas e celular, com tarefas |
 | [08_backlog.md](docs/08_backlog.md) | Tarefas por etapa, critérios de pronto e protocolo |
+| [09_roteiro_sessoes.md](docs/09_roteiro_sessoes.md) | Ordem das conversas, prompts e checagens |
 | [referencias.md](docs/referencias.md) | Referências com DOI |
 | [notas/openalex_ausencia.md](docs/notas/openalex_ausencia.md) | Períodos sem registros no OpenAlex |
 
