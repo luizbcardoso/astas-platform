@@ -66,6 +66,15 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - KARPUKHIN, V. *et al.* Dense passage retrieval for open-domain question answering. In: EMNLP, 2020 (doi:10.18653/v1/2020.emnlp-main.550). Usada em: RF-A09. [a conferir]
 - JÄRVELIN, K.; KEKÄLÄINEN, J. Cumulated gain-based evaluation of IR techniques. **ACM TOIS**, v. 20, n. 4, p. 422-446, 2002 (doi:10.1145/582415.582418). Usada em: precisão@k e nDCG. [a conferir]
 
+## Extração de PDF (etapa 4)
+
+- LIVATHINOS, N. *et al.* Docling: an efficient open-source toolkit for AI-driven document conversion. arXiv, 2025 (doi:10.48550/arXiv.2501.17887). Usada em: etapa 4. [dissertação]
+- OUYANG, L. *et al.* OmniDocBench: benchmarking diverse PDF document parsing with comprehensive annotations. arXiv, 2024. Disponível em: https://arxiv.org/abs/2412.07626. Usada em: etapa 4. [a conferir: autores e DOI]
+- READoc: a unified benchmark for realistic document structured extraction. arXiv, 2024. Disponível em: https://arxiv.org/abs/2409.05137. Usada em: etapa 4. [a conferir: autores]
+- Marker (Datalab). Disponível em: https://github.com/datalab-to/marker. Licença com limite de receita para uso gratuito. [a conferir: versão]
+- MinerU (OpenDataLab), olmOCR-2 (Allen AI) e DeepSeek-OCR: repositórios e relatórios técnicos a conferir na etapa 4. [a conferir]
+- Comparação independente: NEEDL.AI. Benchmarking PDF extraction tools. Disponível em: https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools. [a conferir]
+
 ## Interface e visualização
 
 - TUFTE, E. R. **The visual display of quantitative information**. 2. ed. Cheshire: Graphics Press, 2001. [A2]

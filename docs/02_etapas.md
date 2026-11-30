@@ -30,18 +30,37 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 
 ## Etapa 3. Programas, extração e carga (RF-A02 a A04, A14)
 - [ ] Coletor das páginas da UFN e do TEDE: dicionário dos 5 programas e lista de áreas de formação do edital do PPGNano.
-- [ ] Porte do pipeline do `astas-minimal`, com coleta completa e incremental.
+- [ ] Adaptação do pipeline do `astas-minimal` (não é um porte: o que der para melhorar é melhorado e registrado em `docs/03_decisoes.md`), com coleta completa e incremental. Os metadados brutos são coletados de novo a cada teste.
 - [ ] Conferência dos totais: 1085 obras no geral e 244 no PPGNano.
 
 ## Etapa 4. Corpus (RF-A05)
-- [ ] Comparar pymupdf4llm e Docling num subconjunto.
-- [ ] Extrair introdução, conclusão e corpo.
-- [ ] Traduzir o inglês que falta.
-- [ ] Gerar os embeddings em cache.
+- [ ] Dados estáticos: os PDFs não mudam depois do depósito. Os 282 PDFs já baixados (`astas-topicmodel/data/pdf`, 960 MB) entram como cache de desenvolvimento, com checksum conferido contra o TEDE; o download pelo sistema continua obrigatório para quem clona.
+- [ ] Banco de teste de extração: amostra estratificada de cerca de 30 PDFs (lote migrado de 2018, depósitos recentes, com e sem páginas de assinatura, teses longas com artigos anexados e algum escaneado, se houver).
+- [ ] Candidatos:
+  - pymupdf4llm 2.1, a linha de base do Artigo 2;
+  - Docling, de pipeline;
+  - MinerU 2.5, de pipeline e com VLM;
+  - Marker;
+  - um VLM de OCR que caiba na A4000 (olmOCR-2 ou DeepSeek-OCR, que já está em cache).
+- [ ] Métricas:
+  - parte das obras em que introdução e conclusão são encontradas (o Artigo 2 chegou a 238 de 244);
+  - similaridade com o arquivo TEXT que o próprio DSpace extrai;
+  - páginas por segundo e memória de GPU;
+  - leitura manual de 10 documentos.
+- [ ] Ver a licença de cada ferramenta: a do Marker tem limite de receita para uso gratuito.
+- [ ] Escolher a ferramenta, extrair introdução, conclusão e corpo e traduzir o inglês que falta.
+- [ ] Gerar os embeddings em cache: BGE-M3 dos resumos e dos trechos do texto completo, e SPECTER2.
+- [ ] RAG não entra na extração. Serve para recuperar trechos e responder perguntas sobre os textos. Aqui pode ajudar nas etapas 5 e 6, dando trechos do texto completo ao LLM que resume ou rotula, e isso é testado lá.
 
 ## Etapa 5. Modelo definitivo (RF-A06, A11)
 - [ ] Reproduzir o NMF K=10 do Artigo 2.
-- [ ] Testar os candidatos: BERTopic k-means, vetores combinados e variante hierárquica.
+- [ ] Testar os candidatos: BERTopic k-means, vetores combinados de resumo e texto completo, e variante hierárquica.
+- [ ] Modelagem assistida por LLM com o texto completo:
+  - entrada nova: um resumo estruturado (objetivo, nanossistema, método, aplicação, resultado) escrito pelo Qwen3 local a partir das seções extraídas;
+  - TopicGPT revisitado com essa entrada;
+  - os tópicos resultantes comparados com os que vêm dos metadados originais (resumos e palavras-chave do autor), pelas mesmas métricas e pela AMI.
+
+  O Artigo 2 já testou TopicGPT, rótulos, validação e facetas só com título e resumo; o texto completo ficou como trabalho futuro.
 - [ ] Aplicar a regra v2, as checagens independentes e congelar o modelo.
 
 ## Etapa 6. Rótulos e facetas (RF-A07)
