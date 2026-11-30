@@ -22,6 +22,8 @@ Os experimentos, bons e ruins, ficam em `docs/experimentos/`.
 
 Os tópicos que a modelagem encontrar na fase 1 são a base do questionário, mas só viram o questionário na fase 3.
 
+As tarefas detalhadas de cada etapa, com o critério de pronto, estão em `docs/08_backlog.md`.
+
 **Caminho crítico para a coleta:** etapas 2, 3, 4, 5, 6, 7, 9 e 10.
 
 ## Etapa 0. Fundação

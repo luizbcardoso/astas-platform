@@ -41,6 +41,7 @@ flowchart LR
 | [05_verificacao.md](docs/05_verificacao.md) | Verificação quantitativa e qualitativa |
 | [06_infra_gpu.md](docs/06_infra_gpu.md) | Docker, GPU, Ollama e disco |
 | [07_interface.md](docs/07_interface.md) | Tema, idiomas e celular, com tarefas |
+| [08_backlog.md](docs/08_backlog.md) | Tarefas por etapa, critérios de pronto e protocolo |
 | [referencias.md](docs/referencias.md) | Referências com DOI |
 | [notas/openalex_ausencia.md](docs/notas/openalex_ausencia.md) | Períodos sem registros no OpenAlex |
 

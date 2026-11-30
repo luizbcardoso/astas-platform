@@ -42,7 +42,7 @@ flowchart LR
     A5 --- LLM
 ```
 
-## 2. Domínio (proposta v2, em discussão com o Luiz em 2026-11-30)
+## 2. Domínio (v2, aprovado em 2026-11-30)
 
 A proposta parte das ideias do Luiz (usuário, paper, topics, openalex_topics) com quatro ajustes:
 
@@ -194,6 +194,394 @@ classDiagram
 Decisões desta conversa:
 - **Palavras-chave:** listas dentro do trabalho, como vêm do TEDE. Agrupar palavras-chave entre trabalhos fica de fora, porque os tópicos já fazem esse papel.
 - **Pesquisador:** sem página própria na dashboard. Os nomes aparecem dentro do trabalho, que tem link para o TEDE.
+
+## 3a. Banco de dados (PostgreSQL)
+
+Este é o desenho de referência para as migrações da etapa 2. Os nomes de tabelas e colunas ficam em inglês (`CLAUDE.md`). Qualquer mudança na implementação atualiza este diagrama no mesmo commit.
+
+**Dois esquemas:**
+- **`work`:** tudo que o worker e o admin escrevem.
+- **`pub`:** cópia somente leitura da versão publicada, que é a única coisa que a dashboard lê. Publicar copia as linhas de `work` para `pub` com o `snapshot_id`. Voltar a uma versão anterior troca o `snapshot` ativo. A exportação para a VPS é um `pg_dump` só do esquema `pub` mais os arquivos de `media/` usados.
+
+### Acervo (work)
+
+```mermaid
+erDiagram
+    SOURCE_CONFIG {
+        int id PK
+        text oai_url
+        text metadata_prefix
+    }
+    PROGRAM {
+        int id PK
+        text collection UK
+        text slug UK
+        text acronym
+        text name_pt
+        text name_en
+        text_arr historic_names
+        text description_pt
+        text description_en
+        date created_on
+        text site_url
+        text questionnaire_url
+        bool enabled
+        jsonb sources
+    }
+    HARVEST {
+        int id PK
+        text mode "full|incremental"
+        timestamptz from_date
+        int declared_total
+        int n_new
+        int n_changed
+        int n_same
+        timestamptz started_at
+        timestamptz finished_at
+    }
+    RAW_RECORD {
+        text oai_id PK
+        text collection
+        timestamptz datestamp
+        text xml
+        text sha256
+        int harvest_id FK
+    }
+    PAPER {
+        int id PK
+        int program_id FK
+        text handle UK
+        text type
+        date defense_date
+        text date_precision
+        text date_source
+        text title_pt
+        text title_en
+        text title_en_source "author|ia"
+        text abstract_pt
+        text abstract_en
+        text abstract_en_source
+        text_arr keywords_pt
+        text_arr keywords_en
+        text keywords_en_source
+        text cnpq_area
+        text access
+        date embargo_until
+        text_arr funding
+        text_arr committee_names
+        text tede_url
+        text_arr merged_oai_ids
+        timestamptz last_modified
+    }
+    PAPER_FILE {
+        int id PK
+        int paper_id FK
+        text bundle
+        text file_name
+        text source_url
+        text media_path
+        text checksum
+        bigint size_bytes
+    }
+    FULL_TEXT {
+        int paper_id PK
+        text markdown_path
+        text introduction
+        text conclusion
+        int body_words
+        text extractor
+        text extractor_version
+    }
+    FULLTEXT_CHUNK {
+        int paper_id FK
+        int idx
+        text section
+        text text
+    }
+    RESEARCHER {
+        int id PK
+        text name
+        text name_folded
+        text_arr name_variants
+    }
+    AUTHORSHIP {
+        int paper_id FK
+        int researcher_id FK
+        text role "author|advisor|co_advisor"
+        int position
+    }
+    AUDIT_LOG {
+        bigint id PK
+        int job_id FK
+        text entity
+        text entity_id
+        text field
+        text before
+        text after
+        text rule
+    }
+    REVIEW_ITEM {
+        int id PK
+        text kind "name_merge|program_mismatch"
+        jsonb payload
+        text status
+    }
+    EMBEDDING {
+        int paper_id FK
+        text model
+        text input "abstract_en|abstract_pt|fulltext|combined"
+        vector vec
+    }
+
+    HARVEST ||--o{
+        RAW_RECORD : traz
+    PROGRAM ||--o{
+        PAPER : tem
+    PAPER ||--o{
+        PAPER_FILE : tem
+    PAPER ||--o| FULL_TEXT : tem
+    PAPER ||--o{
+        FULLTEXT_CHUNK : dividido
+    PAPER ||--|{
+        AUTHORSHIP : tem
+    RESEARCHER ||--o{
+        AUTHORSHIP : participa
+    PAPER ||--o{
+        EMBEDDING : representado
+```
+
+### Tópicos e OpenAlex (work)
+
+```mermaid
+erDiagram
+    MODEL_RUN {
+        int id PK
+        int program_id FK
+        jsonb config
+        int seed
+        jsonb versions
+        text status
+        timestamptz started_at
+        timestamptz finished_at
+    }
+    TOPIC {
+        int id PK
+        int run_id FK
+        text code "T01.."
+        text label_pt
+        text label_en
+        text label_source "llm|admin"
+        text label_model
+        jsonb top_terms
+        text area
+        int size
+    }
+    PAPER_TOPIC {
+        int run_id FK
+        int paper_id FK
+        int topic_id FK
+        real weight
+        bool is_main
+    }
+    PAPER_MAP {
+        int run_id FK
+        int paper_id FK
+        real x
+        real y
+    }
+    METRIC {
+        bigint id PK
+        int run_id FK
+        text scope "run|topic"
+        int topic_id FK
+        text name
+        double value
+        jsonb params
+    }
+    FACET {
+        int paper_id FK
+        text kind "nanosystem|application|method"
+        text value
+        text evidence
+        text model
+    }
+    OA_DOMAIN {
+        text id PK
+        text name
+    }
+    OA_FIELD {
+        text id PK
+        text domain_id FK
+        text name
+    }
+    OA_SUBFIELD {
+        text id PK
+        text field_id FK
+        text name
+    }
+    OA_TOPIC {
+        text id PK
+        text subfield_id FK
+        text name
+        text_arr keywords
+        text description
+    }
+    PAPER_OA_TOPIC {
+        int paper_id FK
+        text oa_topic_id FK
+        int rank "1..3"
+        real probability
+        text route "local|api"
+        text classifier_version
+    }
+    CROSSWALK {
+        int run_id FK
+        int topic_id FK
+        text level "domain|field|subfield|topic"
+        text oa_entity_id
+        int n_papers
+        real share
+    }
+    OA_TREND {
+        text level
+        text oa_entity_id
+        int year
+        text scope "world|brazil"
+        int count
+        int total
+        real share
+    }
+    RELATED_WORK {
+        bigint id PK
+        int run_id FK
+        int topic_id FK
+        int paper_id FK
+        text openalex_work_id
+        text title
+        int year
+        text doi
+        real score
+        jsonb reasons
+        int rank
+    }
+
+    MODEL_RUN ||--|{
+        TOPIC : gera
+    TOPIC ||--o{
+        PAPER_TOPIC : agrupa
+    MODEL_RUN ||--o{
+        PAPER_MAP : posiciona
+    MODEL_RUN ||--o{
+        METRIC : mede
+    OA_DOMAIN ||--|{
+        OA_FIELD : contem
+    OA_FIELD ||--|{
+        OA_SUBFIELD : contem
+    OA_SUBFIELD ||--|{
+        OA_TOPIC : contem
+    OA_TOPIC ||--o{
+        PAPER_OA_TOPIC : recebe
+    TOPIC ||--o{
+        CROSSWALK : cruza
+    TOPIC ||--o{
+        RELATED_WORK : sugere
+```
+
+`PAPER_TOPIC`, `PAPER_MAP`, `FACET` e `PAPER_OA_TOPIC` ligam-se a `PAPER` do diagrama do acervo.
+
+### Operação, publicação e questionário
+
+```mermaid
+erDiagram
+    APP_USER {
+        int id PK
+        text email UK
+        text password_hash "argon2"
+        bool must_change_password
+        timestamptz last_login_at
+    }
+    SESSION {
+        text id PK
+        int user_id FK
+        timestamptz expires_at
+    }
+    LOGIN_ATTEMPT {
+        bigint id PK
+        inet ip
+        bool success
+        timestamptz at
+    }
+    JOB {
+        int id PK
+        text kind
+        int program_id FK
+        jsonb params
+        text status "queued|running|done|failed|canceled"
+        real progress
+        text log
+        jsonb metrics
+        timestamptz started_at
+        timestamptz finished_at
+    }
+    SNAPSHOT {
+        int id PK
+        int program_id FK
+        int run_id FK
+        int version
+        text status "draft|published|archived"
+        bool locked
+        timestamptz published_at
+        jsonb manifest
+    }
+    CACHE {
+        text key PK "sha256 da entrada"
+        text kind "llm|openalex|tede"
+        text provider
+        text model
+        jsonb response
+        timestamptz created_at
+    }
+    QUESTIONNAIRE_IMPORT {
+        int id PK
+        int snapshot_id FK
+        text phase "pilot|collection"
+        text file_name
+        timestamptz imported_at
+    }
+    QUESTIONNAIRE_RESPONSE {
+        int id PK
+        int import_id FK
+        jsonb profile
+        text_arr chosen_topics
+        jsonb answers
+        jsonb open_text
+    }
+    ANALYSIS_REPORT {
+        int id PK
+        int import_id FK
+        text text_md
+        text author "manual|llm"
+        text model
+        timestamptz updated_at
+    }
+
+    APP_USER ||--o{
+        SESSION : abre
+    APP_USER ||--o{
+        JOB : dispara
+    SNAPSHOT ||--o{
+        QUESTIONNAIRE_IMPORT : avaliado_por
+    QUESTIONNAIRE_IMPORT ||--|{
+        QUESTIONNAIRE_RESPONSE : contem
+    QUESTIONNAIRE_IMPORT ||--o{
+        ANALYSIS_REPORT : analisa
+```
+
+**Regras que valem para todas as tabelas:**
+- **Questionário:** `QUESTIONNAIRE_*` e `ANALYSIS_REPORT` existem só na instância local. Nunca são copiadas para `pub` nem exportadas (RNF08).
+- **Versão travada:** `SNAPSHOT.locked = true` impede despublicar ou trocar a versão durante a coleta (fase 4, D31).
+- **Embeddings:** a dimensão do `vector` depende do modelo (BGE-M3 tem 1024, SPECTER2 tem 768). A etapa 2 decide entre uma tabela por modelo e uma coluna por dimensão, e registra a escolha em `03_decisoes.md`.
+- **Esquema `pub`:** tem as tabelas `program`, `paper`, `authorship`, `researcher`, `topic`, `paper_topic`, `paper_map`, `facet`, `oa_*`, `paper_oa_topic`, `crosswalk`, `oa_trend`, `related_work`, `similar_paper` e `metric` (só as métricas que a página do método mostra), cada uma com `snapshot_id`.
 
 ## 4. Atividade do pipeline completo
 
