@@ -98,6 +98,7 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - BRAUN, V.; CLARKE, V. Using thematic analysis in psychology. **Qualitative Research in Psychology**, v. 3, n. 2, p. 77-101, 2006 (doi:10.1191/1478088706qp063oa). [conferido 2026-12-01]
 - GOOGLE. **View & manage form responses** (download .csv e ligação com o Planilhas). Disponível em: https://support.google.com/docs/answer/139706. [conferido 2026-12-01]
 - GOOGLE. **Forms API: forms.responses**. Disponível em: https://developers.google.com/workspace/forms/api/reference/rest/v1/forms.responses. [conferido 2026-12-01]
+- Grade de múltipla escolha no celular (guia não oficial): https://www.pipiform.com/blog/google-forms-multiple-choice-grid-iphone/. [conferido 2026-12-01]
 - Exportação das grades do Google Forms (guia não oficial): https://doc2form.dev/blog/multiple-choice-grid-google-forms/. [conferido 2026-12-01]
 
 ## Testes do classificador de ODS (etapa 7)
@@ -107,6 +108,12 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - PIELOU, E. C. The measurement of diversity in different types of biological collections. **Journal of Theoretical Biology**, v. 13, p. 131-144, 1966 (doi:10.1016/0022-5193(66)90013-0). [conferido 2026-12-01]
 - PYTORCH. **Reproducibility**. Disponível em: https://docs.pytorch.org/docs/stable/notes/randomness.html. [conferido 2026-12-01]
 - OPENALEX. **SDGs** (endpoint com os nomes em inglês). Disponível em: https://api.openalex.org/sdgs. [conferido 2026-12-01]
+
+## Interface: rede e desempenho
+
+- FRANZ, M. *et al.* Cytoscape.js: a graph theory library for visualisation and analysis. **Bioinformatics**, v. 32, n. 2, p. 309-311, 2016 (doi:10.1093/bioinformatics/btv557). [conferido 2026-12-01]
+- GOOGLE. **Web Vitals**. Disponível em: https://web.dev/articles/vitals. [conferido 2026-12-01]
+- BUNDLEPHOBIA. **cytoscape@3.35.0**. Disponível em: https://bundlephobia.com/package/cytoscape@3.35.0. [conferido 2026-12-01]
 
 ## Extração de PDF (etapa 4)
 

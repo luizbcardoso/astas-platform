@@ -83,6 +83,12 @@ Uma rede pequena: o trabalho no centro e até 5 parecidos ao redor, com no máxi
 - **Componente:**
   - um componente Vue próprio, pequeno, sem pacote de terceiros que embrulhe o Cytoscape;
   - carregado só na página do trabalho (`import()` dinâmico), para não pesar nas outras.
+- **Vale a pena?** O agente decide no protótipo (E2-13) se a rede mostra algo que a lista "Trabalhos parecidos" não mostra. Se não mostrar, a rede sai e a biblioteca não entra.
+- **Por que Cytoscape.js:** é a biblioteca de redes mais usada no JavaScript ([artigo](https://doi.org/10.1093/bioinformatics/btv557); cerca de 27 milhões de downloads por semana no [npm](https://www.npmjs.com/package/cytoscape), em parte por ser usada pelo Mermaid). Ela desenha sozinha, sem código de desenho nosso. O [d3-force](https://d3js.org/d3-force) é menor, mas obriga a escrever o desenho; o vis-network e o Sigma.js têm tamanho parecido e menos uso.
+- **Limite (limiar):**
+  - a biblioteca pesa cerca de 139 KB comprimida ([Bundlephobia](https://bundlephobia.com/package/cytoscape@3.35.0)) e só carrega na página do trabalho;
+  - essa página precisa ficar dentro das metas "boas" do [Core Web Vitals](https://web.dev/articles/vitals) no celular: maior conteúdo visível em até 2,5 s, resposta ao toque em até 200 ms e deslocamento da página até 0,1, medidos com o Lighthouse no modo celular;
+  - o espaço da rede fica reservado, para a página não pular quando ela aparece.
 - **Acessibilidade:** o canvas não é lido por leitor de tela. A lista "Trabalhos parecidos", logo abaixo, traz a mesma informação em texto, e o bloco tem um `aria-label` que aponta para ela.
 
 ## Animação

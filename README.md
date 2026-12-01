@@ -35,6 +35,7 @@ flowchart LR
 | [06_backlog.md](docs/06_backlog.md) | Fases, etapas, tarefas e critérios de pronto |
 | [decisoes.md](docs/decisoes.md) | Decisões e motivos |
 | [pendencias.md](docs/pendencias.md) | O que está decidido, o que falta conferir e o que se mede na execução |
+| [questionario.md](docs/questionario.md) | Formulário pronto para o Google Forms e livro de códigos |
 | [referencias.md](docs/referencias.md) | Fontes |
 | [notas/](docs/notas/) | Notas de método para os artigos |
 

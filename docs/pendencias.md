@@ -83,10 +83,10 @@ Conferidos em 2026-12-01:
 
 | Item | Onde é usado |
 |---|---|
-| Tamanho do Cytoscape.js no bundle e toque no celular | E2-13 |
-| FUSE depois do `add`: biblioteca dos gráficos (provável Unovis), evento de clique no Scatter Chart, animação própria dos gráficos | E2-09, E2-13 |
+| Rede do trabalho: o agente decide no protótipo se a rede acrescenta algo à lista "Trabalhos parecidos". Se ficar, o limite é o da seção "Rede do trabalho" de `04_interface.md`: a página do trabalho dentro das metas do Core Web Vitals | E2-13 |
+| FUSE: o código dos componentes só aparece depois de instalados. Conferir então se o gráfico de dispersão deixa tocar num ponto para abrir o trabalho; se não deixar, o mapa leva uma lista ao lado | E2-09, E2-13 |
 | Fixar as versões de cada ferramenta ao instalar, com as tags das imagens `pgvector/pgvector` e CUDA | E2 |
-| Docling e PyTorch `cu130` no mesmo worker, com o log mostrando `cuda` | E4-01 |
+| Docling (conversor de PDF para texto): conferir que, dentro do Docker, ele usa a GPU, com o log mostrando `cuda` e a medida de páginas por segundo; se não usar, roda na CPU, mais devagar | E4-01 |
 | Classificador de tópicos v2 em 8 bits dentro do container (no Artigo 2 rodou fora dele) | E7-02 |
 | Siglas e dados dos programas no site da UFN; áreas do edital contra o PDF | E3-02 |
 
@@ -105,8 +105,9 @@ Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial
 
 ### Fora do código
 
-- Parecer do CEP (reunião prevista para 15/12), que libera o piloto com participantes e a coleta.
-- Domínio da versão pública (hoje o `astas-interface` está em astas.overclk.tech, D08).
+- Parecer do CEP: pode chegar a qualquer momento. No mesmo dia o formulário é enviado (`questionario.md`, pronto), com a coleta sobre o sistema que já está no ar (astas.overclk.tech, tópicos do Artigo 2).
+- ODS na coleta: a seção 5 do formulário só entra se os ODS estiverem visíveis no sistema no ar (decisão do Luiz).
+- Endereço: sugestão de manter astas.overclk.tech durante a coleta e para a plataforma final (D67).
 
 ## Medido na execução
 
