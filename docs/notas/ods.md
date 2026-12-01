@@ -2,7 +2,34 @@
 
 Data: 2026-12-01. Os ODS são um requisito adicional, feito **depois dos tópicos** (etapa 7b do backlog). O modelo já vem pronto do OpenAlex. O trabalho do ASTAS é **validar** o classificador no domínio do PPGNano e mostrar o resultado. Na dissertação, cada tópico local ganha o perfil dos Objetivos de Desenvolvimento Sustentável dos seus trabalhos.
 
-Os 17 objetivos são os da [Agenda 2030 da ONU](https://sdgs.un.org/goals) ([em português](https://brasil.un.org/pt-br/sdgs); metas adaptadas ao Brasil pelo [Ipea](https://www.ipea.gov.br/ods/)). O Brasil adotou ainda um ODS 18, Igualdade Étnico-Racial ([Movimento Nacional ODS](https://movimentoods.org.br/materiais/)). O classificador não cobre o ODS 18, e por isso a dashboard mostra só os 17 da ONU.
+Os 17 objetivos são os da [Agenda 2030 da ONU](https://sdgs.un.org/goals) ([em português](https://brasil.un.org/pt-br/sdgs); metas adaptadas ao Brasil pelo [Ipea](https://www.ipea.gov.br/ods/)). O Brasil adotou ainda um ODS 18, Igualdade Étnico-Racial ([Movimento Nacional ODS](https://movimentoods.org.br/materiais/)), que o modelo não prevê. Por isso o ASTAS trabalha só com os 17 que o modelo prevê (D63).
+
+## Nomes
+
+- **Português:** a adaptação brasileira do [Ipea](https://www.ipea.gov.br/ods/).
+- **Inglês:** o nome que o OpenAlex devolve em [`/sdgs`](https://api.openalex.org/sdgs).
+
+Os dois foram conferidos em 2026-12-01 e ficam na tabela `Sdg` (`name_pt`, `name_en`), carregada de `config/sdgs.yaml`.
+
+| Nº | Português (Ipea) | Inglês (OpenAlex) |
+|---|---|---|
+| 1 | Erradicação da Pobreza | No poverty |
+| 2 | Fome Zero e Agricultura Sustentável | Zero hunger |
+| 3 | Saúde e Bem-estar | Good health and well-being |
+| 4 | Educação de Qualidade | Quality education |
+| 5 | Igualdade de Gênero | Gender equality |
+| 6 | Água Potável e Saneamento | Clean water and sanitation |
+| 7 | Energia Acessível e Limpa | Affordable and clean energy |
+| 8 | Trabalho Decente e Crescimento Econômico | Decent work and economic growth |
+| 9 | Indústria, Inovação e Infraestrutura | Industry, innovation and infrastructure |
+| 10 | Redução das Desigualdades | Reduced inequalities |
+| 11 | Cidades e Comunidades Sustentáveis | Sustainable cities and communities |
+| 12 | Consumo e Produção Sustentáveis | Responsible consumption and production |
+| 13 | Ação Contra a Mudança Global do Clima | Climate action |
+| 14 | Vida na Água | Life below water |
+| 15 | Vida Terrestre | Life on land |
+| 16 | Paz, Justiça e Instituições Eficazes | Peace, justice, and strong institutions |
+| 17 | Parcerias e Meios de Implementação | Partnerships for the goals |
 
 ## Como o OpenAlex classifica
 
@@ -67,10 +94,35 @@ O agente reproduz o benchmark deles, mede a diferença da rota local e só entã
 | V4. Limiar e exibição | Qual corte e como mostrar | Curva de precisão por faixa de score do V3, comparada com a calibração publicada | Limiar da dashboard; força do selo, se houver |
 | V5. Análise | ODS por tópico e período | Agregação dos 244 trabalhos e comparação com o mundo e o Brasil na pegada | Tabelas e figura para a dissertação |
 
+| V6. Questionário | O que acha quem conhece o trabalho | Bloco F (abaixo), depois da coleta | Precisão e revocação por objetivo, comparadas com o V3 |
+
 **Cuidados:**
 - o gabarito do OpenAlex é de LLMs, então o V3 precisa de julgamento humano para não comparar LLM com LLM;
 - os objetivos com poucos casos no PPGNano entram no relatório com o intervalo, sem conclusão;
 - o ODS 9 e o 12 são lidos com atenção especial (fracos no benchmark e prováveis no programa).
+
+## Questionário: bloco F (opcional, D62)
+
+O participante escolhe um trabalho que conhece ou com que trabalhou, não necessariamente o seu, e copia o código da página do trabalho.
+
+| Pergunta | Tipo no Forms | Mede |
+|---|---|---|
+| F1. Código do trabalho | Resposta curta | Liga a resposta aos ODS e aos tópicos do OpenAlex marcados nesse trabalho |
+| F2. Os ODS marcados neste trabalho estão corretos | Escala de 1 a 5 | Opinião geral |
+| F3. Quais ODS marcados não deveriam estar | Caixas de seleção (17 e "nenhum") | Precisão por objetivo |
+| F4. Quais ODS faltaram | Caixas de seleção (17 e "nenhum") | Revocação por objetivo |
+| F5. Qual é o ODS mais relevante para este trabalho | Múltipla escolha (17 e "nenhum") | Melhor relevância, comparada com o ODS de maior score |
+| F6. Os tópicos do OpenAlex deste trabalho fazem sentido | Escala de 1 a 5 | A mesma pergunta do bloco B, agora por trabalho |
+
+**Cálculo (RF-A16):**
+- com M, os ODS marcados; S, os que "não deveriam estar"; e F, os que "faltaram";
+- precisão = (|M| − |S|) / |M|;
+- revocação = (|M| − |S|) / (|M| − |S| + |F|);
+- os resultados são agregados por objetivo, com intervalo, e comparados com o V3 e com os números publicados pelo OpenAlex.
+
+**Limites:**
+- o participante vê os selos antes de responder, o que puxa a avaliação para o que o sistema mostrou; por isso o V3, cego, continua sendo a medida principal;
+- a análise só vale para os objetivos com pelo menos 3 respostas.
 
 ## O que a dashboard mostra (RF-D11)
 
@@ -110,7 +162,7 @@ O agente reproduz o benchmark deles, mede a diferença da rota local e só entã
    - nenhum ícone encosta no logo do ASTAS;
    - a página "Como foi feito" diz que a marcação é automática e não endossada pela ONU.
 
-**Cores nos gráficos:** a cor oficial identifica o objetivo nos selos. Nos gráficos, a paleta passa antes pelo validador de daltonismo. Vários pares oficiais são próximos (2 e 12, 3 e 15, 6 e 14), e por isso cada barra leva também o número e o nome do objetivo.
+**Cores:** cada ODS tem a sua cor oficial, fixa, nos selos e nos gráficos (D63). Vários pares oficiais são parecidos (2 e 12, 3 e 15, 6 e 14), e por isso a cor nunca aparece sozinha: há sempre o número e o nome ao lado. O agente confere pelo validador e pelas capturas, e o Luiz aprova.
 
 ## Primeira olhada (2026-11-30)
 

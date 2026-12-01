@@ -34,11 +34,11 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-D04 | Tópico | Termos, trabalhos representativos, facetas, evolução, bloco "Local × Mundo" (hierarquia OpenAlex, tendência, aviso de cobertura) e literatura relacionada. |
 | RF-D05 | Tópicos × trabalhos | Mapa 2D dos trabalhos por tópico e matriz ano × tópico. Tocar num ponto abre o trabalho. |
 | RF-D06 | Busca | Por palavra em título, resumo, palavras-chave e nomes, sem diferenciar acentos, mostrando os tópicos onde o termo aparece. |
-| RF-D07 | Trabalho | Metadados, autores e orientadores, banca (como texto), tópicos, ODS, tópicos do OpenAlex, trabalhos parecidos, literatura relacionada e link para o TEDE. |
+| RF-D07 | Trabalho | Metadados, autores e orientadores, banca (como texto), tópicos, ODS, tópicos do OpenAlex, trabalhos parecidos, literatura relacionada e link para o TEDE. Mostra o código do trabalho com um botão de copiar, para o bloco F do questionário. |
 | RF-D08 | Método | Página curta: significado do nome ASTAS, ODS com que o próprio ASTAS contribui, origem dos dados, modelo, métricas em linguagem simples e limites. |
 | RF-D09 | Questionário | Botão para o formulário, visível só quando o programa tem link. |
 | RF-D10 | Idioma e tema | PT e EN, tema claro e escuro, desenho primeiro para o celular (`04_interface.md`). |
-| RF-D11 | ODS | ODS como selos no trabalho, com os ícones oficiais usados como manda a [diretriz da ONU](https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf); distribuição dos ODS em cada tópico e no programa, com a evolução por período; aviso de que a marcação é automática, com os números da validação, e de que não há endosso da ONU. |
+| RF-D11 | ODS | ODS como selos no trabalho, só os 17 que o modelo prevê, com o nome adaptado pelo [Ipea](https://www.ipea.gov.br/ods/) em português e o nome do [OpenAlex](https://api.openalex.org/sdgs) em inglês, e com os ícones oficiais usados como manda a [diretriz da ONU](https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf); distribuição dos ODS em cada tópico e no programa, com a evolução por período; aviso de que a marcação é automática, com os números da validação, e de que não há endosso da ONU. |
 
 ## Não funcionais
 

@@ -106,6 +106,7 @@ O modelo vem pronto do OpenAlex; o trabalho é validar (`notas/ods.md`, RF-A17).
 | E7b-03 | V3: amostra estratificada dos 244 trabalhos julgada pela rubrica do OpenAlex por um LLM local e por duas pessoas, sem ver o score | precisão, revocação e F1 por objetivo; kappa; comparação com os números publicados |
 | E7b-04 | V4: limiar da dashboard pela precisão por faixa de score | limiar com o motivo |
 | E7b-05 | V5: ODS por tópico e período e comparação com o mundo e o Brasil | tabelas e figura |
+| E7b-06 | V6: bloco F do questionário (depois da coleta) contra o V3 | precisão e revocação por objetivo nas duas fontes |
 
 ### Etapa 8. Literatura relacionada
 
@@ -141,7 +142,7 @@ O modelo vem pronto do OpenAlex; o trabalho é validar (`notas/ods.md`, RF-A17).
 
 | ID | Tarefa | Evidência |
 |---|---|---|
-| E11-01 | Elaborar o questionário a partir de `03_metodo.md`, no formato do Google Forms | questionário revisado |
+| E11-01 | Elaborar o questionário a partir de `03_metodo.md`, no formato do Google Forms, com o bloco F (ODS e OpenAlex de um trabalho) | questionário revisado |
 | E11-02 | Painel qualitativo (RF-A16), que lê o CSV no formato que o Forms exporta | testes de cálculo com valores conhecidos |
 | E11-02b | Dados fictícios no formato do Forms, gerados na hora para mostrar o painel no admin e depois apagados; nem os dados nem o gerador entram no git | painel revisado pelo Luiz |
 | E11-02c | CSV real exportado do Forms importado e calculado na hora | resultado igual ao conferido à mão numa amostra |

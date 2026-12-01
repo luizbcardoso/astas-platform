@@ -111,6 +111,7 @@ O questionário avalia os tópicos da versão congelada pelo código T01…Tn, q
 | C. Visão geral | Fidelidade, temas ausentes, evolução, utilidade para ingressantes e para a autoavaliação |
 | D. Usabilidade | SUS (10 itens), interpretado como em [Bangor, Kortum e Miller (2008)](https://doi.org/10.1080/10447310802205776) |
 | E. Outros (opcional) | Interface, tópico faltando, recomendações |
+| F. Um trabalho que você conhece (opcional) | Código do trabalho (copiado da página dele). De 1 a 5: os ODS marcados estão corretos; os tópicos do OpenAlex fazem sentido (a mesma pergunta do bloco B, agora por trabalho). Quais ODS marcados não deveriam estar; quais faltaram; qual é o mais relevante (as três com os 17 ODS e "nenhum"). Detalhe em `notas/ods.md` |
 
 **Análise (RF-A16):**
 - mediana e parte de 4 e 5 por item e por tópico;
@@ -119,7 +120,8 @@ O questionário avalia os tópicos da versão congelada pelo código T01…Tn, q
 - Kruskal-Wallis por vínculo e por área;
 - escore SUS;
 - **Spearman entre a nota humana e as métricas de cada tópico**, que é o elo entre as duas frentes;
-- análise de conteúdo das respostas abertas.
+- análise de conteúdo das respostas abertas;
+- bloco F: precisão e revocação dos ODS por trabalho, a partir dos marcados que "não deveriam estar" e dos que "faltaram", agregadas por objetivo e comparadas com o V3 de `notas/ods.md`.
 
 Subgrupos com menos de 3 respostas não são divulgados.
 

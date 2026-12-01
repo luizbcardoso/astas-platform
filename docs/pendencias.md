@@ -88,6 +88,8 @@ Conferidos em 2026-12-01:
 | ODS: rota local contra a API; texto do `Venue` | E7b-02 |
 | ODS: segunda pessoa para julgar a amostra do V3 (quem?) | E7b-03 |
 | Diretrizes da ONU: conferir se há versão mais nova que a de 2023 ao implementar | E10-08 |
+| Ícones dos ODS em português da ONU Brasil (2018): o texto deles pode diferir dos nomes do Ipea (por exemplo, ODS 12); decidir entre o ícone em português e o em inglês com o nome do Ipea ao lado | E10-08 |
+| Forms: como o CSV exporta as caixas de seleção (separador entre opções; nomes de ODS com vírgula, como o 9) | E11-02 |
 | Siglas e dados dos programas no site da UFN; áreas do edital contra o PDF | E3-02 |
 
 Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial do GLM (decidido junto com o Luiz na hora).
@@ -106,6 +108,7 @@ Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial
 ### Fora do código
 
 - Parecer do CEP (reunião prevista para 15/12), que libera o piloto com participantes e a coleta.
+- Bloco F do questionário (D62): o código do trabalho pode identificar quem escolhe o próprio trabalho. Conferir se o projeto enviado ao CEP cobre isso ou se precisa de emenda. O texto do bloco pede "um trabalho que você conhece" e não pergunta se é o seu.
 - Domínio da versão pública (hoje o `astas-interface` está em astas.overclk.tech, D08).
 
 ## Medido na execução

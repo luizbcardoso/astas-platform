@@ -19,7 +19,15 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html) com [Vue Router](https:
 - [Theming](https://fuseui.overclk.tech/getting-started/theming.md) por tokens CSS semânticos e [Dark mode](https://fuseui.overclk.tech/getting-started/dark-mode.md) com a classe `.dark` no `<html>`, controlada por `useColorMode`.
 - O [Theme generator](https://fuseui.overclk.tech/theme-generator) confere o contraste nos dois modos.
 - O padrão segue o aparelho, um botão troca, e a escolha fica no `localStorage`.
-- A paleta de tópicos e áreas é validada nos dois temas, quanto a contraste e daltonismo ([WCAG 2.2](https://www.w3.org/TR/WCAG22/)).
+- **Cores por categoria, definidas à mão (D63):** cada categoria tem uma cor fixa, gravada num arquivo de configuração. A cor acompanha a categoria em todas as telas, e nunca a posição dela num ranking.
+  - Tópicos: uma cor por código T01…Tn.
+  - Áreas do OpenAlex: uma cor por Domain.
+  - ODS: as cores oficiais da ONU (`notas/ods.md`).
+- **Conferência das cores:**
+  - a paleta é validada nos dois temas, quanto a contraste e daltonismo ([WCAG 2.2](https://www.w3.org/TR/WCAG22/));
+  - o agente olha as capturas de cada tela e ajusta o que ficar confuso ou ilegível;
+  - o Luiz aprova pelas capturas;
+  - nenhuma categoria depende só da cor: há sempre o código, o número ou o nome ao lado.
 
 ## Idiomas
 
@@ -206,6 +214,7 @@ Quatro seções, iguais no celular e no computador:
 - **Palavras-chave** em Badges.
 - **Resumo** recolhido em [Collapsible](https://fuseui.overclk.tech/components/collapsible.md), com "ler mais".
 - **Botões:** abrir no TEDE e PDF.
+- **Código do trabalho:** com botão de copiar ([Button](https://fuseui.overclk.tech/components/button.md) e [Toast](https://fuseui.overclk.tech/components/toast.md)), para colar no bloco F do questionário.
 - **ODS:** selos com o ícone oficial, o número e o nome de cada objetivo marcado (RF-D11), com o aviso de marcação automática; regras de uso dos ícones em `notas/ods.md`.
 - **Tópicos deste trabalho:** Badges com o peso e uma pequena rede com este trabalho no centro e os mais parecidos ao redor, coloridos pelo tópico (D45).
 - **Trabalhos parecidos:** até 5 do programa.
