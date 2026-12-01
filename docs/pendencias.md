@@ -68,11 +68,13 @@ Conferidos depois, no mesmo dia:
 - MD5 dos PDFs no xoai do TEDE;
 - classificador de ODS aberto e local;
 - opções do Cytoscape.js;
-- Docling com CUDA;
+- Docling com CUDA, testado de fato no Docker em 2026-12-01 (`guias/docling_docker.md`);
 - regras de marca da Overclock;
 - repositório remoto (`origin` no GitHub).
 
 Conferidos em 2026-12-01:
+- Docling na GPU dentro do Docker (D69);
+- endereço final astas.overclk.tech (D67);
 - origem do "acerta 7 em 10" dos ODS: gabarito de dois LLMs em 2.000 trabalhos gerais, mais a avaliação humana do Aurora survey (`notas/ods.md`);
 - diretrizes da ONU para os ícones e as cores dos ODS, versão de 2023 (`notas/ods.md`); os ícones não serão usados;
 - nomes dos ODS no Ipea e no OpenAlex;
@@ -84,9 +86,7 @@ Conferidos em 2026-12-01:
 | Item | Onde é usado |
 |---|---|
 | Rede do trabalho: o agente decide no protótipo se a rede acrescenta algo à lista "Trabalhos parecidos". Se ficar, o limite é o da seção "Rede do trabalho" de `04_interface.md`: a página do trabalho dentro das metas do Core Web Vitals | E2-13 |
-| FUSE: o código dos componentes só aparece depois de instalados. Conferir então se o gráfico de dispersão deixa tocar num ponto para abrir o trabalho; se não deixar, o mapa leva uma lista ao lado | E2-09, E2-13 |
 | Fixar as versões de cada ferramenta ao instalar, com as tags das imagens `pgvector/pgvector` e CUDA | E2 |
-| Docling (conversor de PDF para texto): conferir que, dentro do Docker, ele usa a GPU, com o log mostrando `cuda` e a medida de páginas por segundo; se não usar, roda na CPU, mais devagar | E4-01 |
 | Classificador de tópicos v2 em 8 bits dentro do container (no Artigo 2 rodou fora dele) | E7-02 |
 | Siglas e dados dos programas no site da UFN; áreas do edital contra o PDF | E3-02 |
 
@@ -105,9 +105,18 @@ Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial
 
 ### Fora do código
 
-- Parecer do CEP: pode chegar a qualquer momento. No mesmo dia o formulário é enviado (`questionario.md`, pronto), com a coleta sobre o sistema que já está no ar (astas.overclk.tech, tópicos do Artigo 2).
-- ODS na coleta: a seção 5 do formulário só entra se os ODS estiverem visíveis no sistema no ar (decisão do Luiz).
-- Endereço: sugestão de manter astas.overclk.tech durante a coleta e para a plataforma final (D67).
+- Parecer do CEP: o TCLE está em revisão. O formulário (`questionario.md`) é testado pelo Luiz e pelo orientador e só é enviado depois da aprovação.
+
+### Ferramentas que podem sair
+
+Só estas ainda não estão garantidas. Cada uma fica se mostrar valor no teste indicado.
+
+| Ferramenta | Para quê | Fica se |
+|---|---|---|
+| Cytoscape.js | Rede do trabalho | A rede mostrar algo que a lista "Trabalhos parecidos" não mostra, dentro das metas do Core Web Vitals (E2-13) |
+| pymupdf4llm | Extrator alternativo de PDF | O Docling falhar na amostra (E4-03) |
+| Recuperação de trechos (RAG) | Contexto do LLM | Ganhar das outras estratégias de contexto (E5-04b) |
+| API do GLM | Teto de comparação do LLM | O Qwen3 local não for confiável na calibração (decisão do Luiz) |
 
 ## Medido na execução
 

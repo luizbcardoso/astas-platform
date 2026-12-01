@@ -1,8 +1,14 @@
 # Questionário (rascunho pronto para o Google Forms)
 
-Data: 2026-12-01. Montado a partir de `03_metodo.md` (D64, D66) para a coleta logo depois do parecer do CEP.
+Data: 2026-12-01. Montado a partir de `03_metodo.md` (D64, D66).
 
-**Base da coleta:** o sistema que já está no ar, https://astas.overclk.tech, com os 10 tópicos do Artigo 2 (NMF K=10). É a linha de base da dissertação, e o link não muda durante a coleta. A numeração 1 a 10 é a mesma das telas.
+**Base da coleta:** a dashboard desta plataforma, em https://astas.overclk.tech/dashboard/ppgnano, com a versão congelada (T01…Tn) e os ODS (D67).
+
+**Fluxo:**
+1. O TCLE já foi enviado e está em revisão no CEP.
+2. O Luiz e o orientador testam o formulário e a dashboard.
+3. O retorno dos dois volta para o Claude, que fecha a versão final.
+4. O formulário só é enviado depois da aprovação do CEP.
 
 **Configuração do formulário:**
 - não coletar e-mail;
@@ -45,26 +51,13 @@ As áreas vêm do edital do programa (`config/areas_formacao.yaml`, mestrado e d
 
 ## Seção 2. Explore o sistema
 
-Texto: Abra **https://astas.overclk.tech** no celular ou no computador e explore por alguns minutos. Na busca, digite palavras da sua área de pesquisa (por exemplo, "curcumina" ou "nanotubos") e veja em quais tópicos ela aparece. Se você ainda não tem uma área definida, escolha uma que você conheça ou avalie o conjunto.
+Texto: Abra **https://astas.overclk.tech/dashboard/ppgnano** no celular ou no computador e explore por alguns minutos. Na busca, digite palavras da sua área de pesquisa (por exemplo, "curcumina" ou "nanotubos") e veja em quais tópicos ela aparece. Se você ainda não tem uma área definida, escolha uma que você conheça ou avalie o conjunto.
 
 | Código | Pergunta | Tipo | Opções |
 |---|---|---|---|
 | T0 | Qual tópico mais se aproxima da sua área de pesquisa ou de uma área que você conhece? | Múltipla escolha, com "Ir para a seção com base na resposta" | Opções 1 a 10 → seção 3 · Última opção → seção 4 |
 
-As opções de T0:
-1. Tópico 1: Nanocarregadores para entrega de fármacos em modelos animais
-2. Tópico 2: Entrega de fármaco por nanocápsulas para a pele
-3. Tópico 3: Síntese e aplicações de nanotubos de carbono
-4. Tópico 4: Nanomateriais para remoção de poluentes no tratamento de águas
-5. Tópico 5: Interações entre grafeno e moléculas
-6. Tópico 6: Desenvolvimento e avaliação de sistemas nanoestruturados com óleos essenciais
-7. Tópico 7: Materiais nanocompósitos para aplicações médicas e de radiação
-8. Tópico 8: Formulações nanoestruturadas para tratamento da inflamação e doenças
-9. Tópico 9: Análise de expressão gênica e vias biológicas no câncer
-10. Tópico 10: Desenvolvimento e caracterização de formulações lipossomais
-11. Ainda não tenho área definida / prefiro avaliar o conjunto
-
-Os rótulos são os que estão no ar em 2026-12-01. Se algum mudar antes da coleta, copie de novo da aba Tópicos.
+As opções de T0 são os tópicos da versão congelada, no formato "T01: rótulo", copiados da página Tópicos no dia do congelamento. A última opção é "Ainda não tenho área definida / prefiro avaliar o conjunto".
 
 ## Seção 3. O tópico que você escolheu
 
@@ -73,7 +66,7 @@ Os rótulos são os que estão no ar em 2026-12-01. Se algum mudar antes da cole
 | T1 | O tópico representa bem essa área de pesquisa. |
 | T2 | O nome do tópico descreve bem o tema. |
 | T3 | Os trabalhos listados no tópico pertencem a ele. |
-| T4 | A ligação do tópico com a literatura mundial (aba "Local e global") faz sentido. |
+| T4 | A ligação do tópico com a literatura mundial (seção Mundo) faz sentido. |
 
 ## Seção 4. O conjunto
 
@@ -84,8 +77,6 @@ Os rótulos são os que estão no ar em 2026-12-01. Se algum mudar antes da cole
 | G3 | O sistema ajuda a entender as linhas de pesquisa do programa. |
 
 ## Seção 5. ODS (adicional)
-
-Só entra se os ODS estiverem visíveis no sistema no dia do envio. Se não estiverem, a seção sai.
 
 | Código | Afirmação |
 |---|---|
@@ -104,12 +95,12 @@ Só entra se os ODS estiverem visíveis no sistema no dia do envio. Se não esti
 
 ## Antes de enviar
 
-- [ ] Colar o TCLE aprovado na seção 0.
-- [ ] Conferir as ramificações: C0 "Não" encerra; T0 opção 11 pula para a seção 4.
-- [ ] Decidir sobre a seção 5 (ODS).
-- [ ] Preencher num celular real e num computador, e conferir que nenhuma pergunta precisa de rolagem para o lado.
+- [ ] Colar o TCLE na versão aprovada pelo CEP.
+- [ ] Copiar os rótulos T01…Tn da versão congelada para a pergunta T0.
+- [ ] Conferir as ramificações: C0 "Não" encerra; a última opção de T0 pula para a seção 4.
+- [ ] Teste do Luiz e do orientador, num celular real e num computador; conferir que nenhuma pergunta precisa de rolagem para o lado; retorno repassado ao Claude.
 - [ ] Enviar uma resposta de teste, baixar o CSV (Respostas → Mais → Baixar respostas (.csv)), conferir as colunas e apagar a resposta de teste.
-- [ ] Colar o link do formulário no botão "Responder questionário" do sistema.
+- [ ] Colar o link do formulário no admin (RF-D10), para o botão "Responder questionário" aparecer.
 
 ## Livro de códigos (para o painel, D66)
 
@@ -119,7 +110,7 @@ Só entra se os ODS estiverem visíveis no sistema no dia do envio. Se não esti
 | C0 | `consent` | Sim / Não |
 | P1 | `role` | 6 categorias |
 | P2 | `training_area` | 23 categorias |
-| T0 | `topic` | 1 a 10, ou `none` |
+| T0 | `topic` | T01…Tn, ou `none` |
 | T1–T4, G1–G3, S1–S2 | `T1`…`S2` | 1 a 5; "Não sei avaliar" e vazio → ausente, contados à parte |
 | F1 | `comment` | texto |
 

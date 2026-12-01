@@ -236,6 +236,8 @@ Quatro seções, iguais no celular e no computador:
 
 ## Componentes FUSE por necessidade
 
+Sugestão da pesquisa, não lista fechada: o agente instala o FUSE e escolhe os componentes na etapa E2-09, com o código deles à vista (D68).
+
 Lista completa em [llms.txt](https://fuseui.overclk.tech/llms.txt) (conferida em 2026-11-30).
 
 | Necessidade | Componentes |

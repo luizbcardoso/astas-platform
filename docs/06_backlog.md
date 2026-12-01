@@ -30,7 +30,7 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E2-06 | Fila de jobs no PostgreSQL, também pela linha de comando | dois workers não pegam o mesmo job; job de exemplo vai de queued a done |
 | E2-07 | Configuração na primeira visita, login, sessão no banco e troca de senha (RF-A01, D55) | testes: configuração só sem usuário, senha errada, bloqueio após 10 erros, expiração, troca de senha, 401 sem sessão |
 | E2-08 | Rotas públicas (RF-D01) | teste: lista, programa e 404 |
-| E2-09 | FUSE, tema, i18n e layout base (`04_interface.md`) | capturas 360/768/1280 × claro/escuro × PT/EN |
+| E2-09 | O agente instala o FUSE e escolhe os componentes (D68); tema, i18n e layout base (`04_interface.md`) | capturas 360/768/1280 × claro/escuro × PT/EN |
 | E2-10 | Teste automático de capturas (Playwright), com 240 px | reprova erro de console e transbordo horizontal |
 | E2-11 | Validação dos diagramas Mermaid no projeto | sem erro |
 | E2-13 | Protótipo navegável: as 4 seções e as páginas de tópico e trabalho (`04_interface.md`), com dados do Artigo 2 exportados uma vez para arquivos JSON em `data/fixtures/` | navegação revisada no celular e no computador; ajustes registrados antes da etapa 3 |
@@ -55,10 +55,10 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 
 | ID | Tarefa | Evidência |
 |---|---|---|
-| E4-01 | Docling na GPU no container do worker | `AcceleratorDevice.CUDA` ativo; páginas por segundo na A4000 |
+| E4-01 | Docling na GPU no container do worker, seguindo `guias/docling_docker.md` (teste prévio: 5,6 p/s) | `Accelerator device: 'cuda:0'` no log; páginas por segundo na A4000 |
 | E4-02 | Amostra de cerca de 30 PDFs e referência | amostra aprovada |
 | E4-03 | Docling contra o pymupdf4llm na amostra; os outros extratores só se o Docling falhar | tabela comparativa (`03_metodo.md`) |
-| E4-04 | Confirmação do extrator e contagem de tokens por seção (tokenizador do Qwen3) | decisão com números; distribuição de tokens de 1/5 do trabalho |
+| E4-04 | Confirmação do extrator e seções pelo sumário e por títulos numerados, não só pelos `##` (`guias/docling_docker.md`); contagem de tokens por seção (tokenizador do Qwen3) | decisão com números; distribuição de tokens de 1/5 do trabalho |
 | E4-05 | Extração do corpus inteiro | introdução e conclusão em pelo menos 238 de 244 |
 | E4-06 | Tradução do que falta | contagem por campo; amostra lida |
 | E4-07 | Embeddings no pgvector | teste de vizinhos de um trabalho conhecido |
