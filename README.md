@@ -37,7 +37,7 @@ flowchart LR
 | [pendencias.md](docs/pendencias.md) | O que está decidido, o que falta conferir e o que se mede na execução |
 | [questionario.md](docs/questionario.md) | Formulário pronto para o Google Forms e livro de códigos |
 | [referencias.md](docs/referencias.md) | Fontes |
-| [guias/](docs/guias/) | Guias testados para o agente (ex.: Docling no Docker) |
+| [guias/](docs/guias/) | Guias testados para o agente: Docling no Docker, extração dos PDFs (com código de referência) |
 | [notas/](docs/notas/) | Notas de método para os artigos |
 
 ## Créditos

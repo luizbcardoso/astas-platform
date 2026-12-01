@@ -55,11 +55,11 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 
 | ID | Tarefa | Evidência |
 |---|---|---|
-| E4-01 | Docling na GPU no container do worker, seguindo `guias/docling_docker.md` (teste prévio: 5,6 p/s) | `Accelerator device: 'cuda:0'` no log; páginas por segundo na A4000 |
-| E4-02 | Amostra de cerca de 30 PDFs e referência | amostra aprovada |
-| E4-03 | Docling contra o pymupdf4llm na amostra; os outros extratores só se o Docling falhar | tabela comparativa (`03_metodo.md`) |
-| E4-04 | Confirmação do extrator e seções pelo sumário e por títulos numerados, não só pelos `##` (`guias/docling_docker.md`); contagem de tokens por seção (tokenizador do Qwen3) | decisão com números; distribuição de tokens de 1/5 do trabalho |
-| E4-05 | Extração do corpus inteiro | introdução e conclusão em pelo menos 238 de 244 |
+| E4-01 | Portar a escolha da versão (D71) para a carga, com o motivo no banco e os casos de conferência no admin | `versoes.md` reproduzido; 12 parciais marcadas |
+| E4-02 | Portar a extração em camadas e o corte de seções (`guias/extracao_pdf/`), com testes nos casos do catálogo | testes por grupo do catálogo; 244 e 243 de 244 |
+| E4-03 | Amostra de 30 trabalhos conferida a olho (começo e fim de cada seção), estratificada pelos grupos do catálogo | amostra aprovada |
+| E4-04 | Tokens por seção com o tokenizador do Qwen3; confirmação de que o contexto cabe na estratégia S1 | distribuição de tokens |
+| E4-05 | Extração do corpus inteiro; OCR (PaddleOCR-VL-1.6) só se alguma página de contexto pedir; Docling só para tabelas, se necessário | introdução e conclusão em pelo menos 242 de 244 |
 | E4-06 | Tradução do que falta | contagem por campo; amostra lida |
 | E4-07 | Embeddings no pgvector | teste de vizinhos de um trabalho conhecido |
 

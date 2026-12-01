@@ -117,6 +117,13 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 
 ## Extração de PDF (etapa 4)
 
+- PYMUPDF. **FAQ** (texto vazio ou ilegível e OCR só onde falta). Disponível em: https://pymupdf.readthedocs.io/en/latest/faq/index.html. [conferido 2026-12-01]
+- PYPDF. **Documentation**. Disponível em: https://pypdf.readthedocs.io/. Versão 7.2.0. [conferido 2026-12-01]
+- OPENDATALAB. **OmniDocBench** (ranking de 26/11/2026). Disponível em: https://github.com/opendatalab/OmniDocBench. [conferido 2026-12-01]
+- PADDLEPADDLE. **PaddleOCR-VL-1.6**. Hugging Face, 2026. Disponível em: https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6. Apache-2.0. [conferido 2026-12-01]
+- ZAI. **GLM-OCR**. Hugging Face, 2026. Disponível em: https://huggingface.co/zai-org/GLM-OCR. MIT. [conferido 2026-12-01]
+- DEEPSEEK-AI. DeepSeek-OCR 2: visual causal flow. arXiv, 2026. Disponível em: https://arxiv.org/abs/2601.20552. [conferido 2026-12-01]
+
 - LIVATHINOS, N. *et al.* Docling: an efficient open-source toolkit for AI-driven document conversion. arXiv, 2025 (doi:10.48550/arXiv.2501.17887). Usada em: etapa 4. [dissertação]
 - OUYANG, L.; QU, Y.; ZHOU, H. *et al.* OmniDocBench: benchmarking diverse PDF document parsing with comprehensive annotations. arXiv, 2024. Disponível em: https://arxiv.org/abs/2412.07626. Repositório: https://github.com/opendatalab/OmniDocBench. Usada em: etapa 4. [conferido 2026-11-30]
 - LI, Z.; ABULAITI, A. *et al.* READoc: a unified benchmark for realistic document structured extraction. arXiv, 2024. Disponível em: https://arxiv.org/abs/2409.05137. Usada em: etapa 4. [conferido 2026-11-30]

@@ -21,7 +21,7 @@ Atualizado em 2026-12-01 (quarta revisão).
   - NMF K=10 como linha de base;
   - escolha do modelo só por critérios internos; OpenAlex, tendência e questionário são validação externa;
   - LLM local como principal, com API externa como alternativa decidida por calibração;
-  - Docling na GPU como extrator padrão;
+  - extração direta em camadas, com OCR só onde falta e versão final escolhida antes (D70, D71);
   - ODS de cada trabalho pelo classificador aberto do OpenAlex, local, junto com a classificação do OpenAlex, com os testes dos outros algoritmos e etiquetas sem ícones (RF-A17, D65);
   - GPU com um job por vez e o Ollama descarregado antes (D57);
   - contexto e configuração do LLM decididos por experimento (D53), com a recuperação de trechos como uma das estratégias;
@@ -73,6 +73,7 @@ Conferidos depois, no mesmo dia:
 - repositório remoto (`origin` no GitHub).
 
 Conferidos em 2026-12-01:
+- extração e versões dos 244 trabalhos (D70, D71, `guias/extracao_pdf/`);
 - Docling na GPU dentro do Docker (D69);
 - endereço final astas.overclk.tech (D67);
 - origem do "acerta 7 em 10" dos ODS: gabarito de dois LLMs em 2.000 trabalhos gerais, mais a avaliação humana do Aurora survey (`notas/ods.md`);
@@ -100,7 +101,7 @@ Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial
 
 ### Referências ainda marcadas "a conferir" em `referencias.md`
 
-- Marker, GLM-OCR e olmOCR (só se o Docling falhar);
+- licenças dos primeiros do OmniDocBench (Sangfor-OCR, Youtu-Parsing-Omni, OXR-1.0, TeleOCR), se o OCR for ligado;
 - estudos sobre a cobertura do OpenAlex por idioma e por tipo de documento (etapa 7).
 
 ### Fora do código
@@ -114,7 +115,8 @@ Só estas ainda não estão garantidas. Cada uma fica se mostrar valor no teste 
 | Ferramenta | Para quê | Fica se |
 |---|---|---|
 | Cytoscape.js | Rede do trabalho | A rede mostrar algo que a lista "Trabalhos parecidos" não mostra, dentro das metas do Core Web Vitals (E2-13) |
-| pymupdf4llm | Extrator alternativo de PDF | O Docling falhar na amostra (E4-03) |
+| Docling | Tabelas e figuras dos PDFs | Alguma análise precisar de tabelas (hoje nenhuma) |
+| PaddleOCR-VL-1.6 | OCR das páginas sem texto | Alguma página de contexto não tiver texto (hoje nenhuma no PPGNano) |
 | Recuperação de trechos (RAG) | Contexto do LLM | Ganhar das outras estratégias de contexto (E5-04b) |
 | API do GLM | Teto de comparação do LLM | O Qwen3 local não for confiável na calibração (decisão do Luiz) |
 
