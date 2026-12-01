@@ -47,8 +47,8 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 
 - CHANG, J. *et al.* Reading tea leaves: how humans interpret topic models. In: NIPS 22, 2009. p. 288-296. Usada em: justificativa da avaliação humana. [A2]
 - LIKERT, R. A technique for the measurement of attitudes. **Archives of Psychology**, n. 140, 1932. Usada em: escala. [A2]
-- BROOKE, J. SUS: a "quick and dirty" usability scale. In: JORDAN, P. W. *et al.* (ed.). **Usability evaluation in industry**. London: Taylor & Francis, 1996. p. 189-194. Usada em: bloco D. [A2]
-- BANGOR, A.; KORTUM, P. T.; MILLER, J. T. An empirical evaluation of the System Usability Scale. **International Journal of Human-Computer Interaction**, v. 24, n. 6, p. 574-594, 2008 (doi:10.1080/10447310802205776). Usada em: interpretação do SUS. [conferido 2026-11-30]
+- BROOKE, J. SUS: a "quick and dirty" usability scale. In: JORDAN, P. W. *et al.* (ed.). **Usability evaluation in industry**. London: Taylor & Francis, 1996. p. 189-194. Usada em: bloco D. [A2] Fora do questionário desde D64.
+- BANGOR, A.; KORTUM, P. T.; MILLER, J. T. An empirical evaluation of the System Usability Scale. **International Journal of Human-Computer Interaction**, v. 24, n. 6, p. 574-594, 2008 (doi:10.1080/10447310802205776). Usada em: interpretação do SUS. [conferido 2026-11-30] Fora do questionário desde D64.
 - KRIPPENDORFF, K. **Content analysis**. 4. ed. Thousand Oaks: Sage, 2018. Usada em: concordância. [A2]
 - BARDIN, L. **Análise de conteúdo**. São Paulo: Edições 70, 2016. Usada em: respostas abertas. [A2]
 - BRASIL. Conselho Nacional de Saúde. **Resolução nº 466/2012** e **Resolução nº 510/2016**. Usada em: ética. [A2]
@@ -86,6 +86,25 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - KASHNITSKY, Y. *et al.* Evaluating approaches to identifying research supporting the United Nations Sustainable Development Goals. **Quantitative Science Studies**, v. 5, n. 2, p. 408-425, 2024 (doi:10.1162/qss_a_00304). [conferido 2026-12-01]
 - UNITED NATIONS. **Guidelines for the use of the SDG logo including the colour wheel, and 17 icons**. Set. 2023. Disponível em: https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf. Arquivos em: https://www.un.org/sustainabledevelopment/news/communications-material/. Usada em: E10-08. [conferido 2026-12-01]
 - ONU BRASIL. **Uso de logomarcas da ONU**. 2018. Disponível em: https://brasil.un.org/pt-br/80916-uso-de-logomarcas-da-onu. Ícones dos ODS em português. [conferido 2026-12-01]
+
+## Questionário e análise (etapa 11)
+
+- GALESIC, M.; BOSNJAK, M. Effects of questionnaire length on participation and indicators of response quality in a web survey. **Public Opinion Quarterly**, v. 73, n. 2, p. 349-360, 2009 (doi:10.1093/poq/nfp031). [conferido 2026-12-01]
+- KROSNICK, J. A. *et al.* The impact of "no opinion" response options on data quality. **Public Opinion Quarterly**, v. 66, n. 3, p. 371-403, 2002 (doi:10.1086/341394). [conferido 2026-12-01]
+- JAMIESON, S. Likert scales: how to (ab)use them. **Medical Education**, v. 38, n. 12, p. 1217-1218, 2004 (doi:10.1111/j.1365-2929.2004.02012.x). [conferido 2026-12-01]
+- SULLIVAN, G. M.; ARTINO, A. R. Analyzing and interpreting data from Likert-type scales. **Journal of Graduate Medical Education**, v. 5, n. 4, p. 541-542, 2013 (doi:10.4300/JGME-5-4-18). [conferido 2026-12-01]
+- HEIBERGER, R. M.; ROBBINS, N. B. Design of diverging stacked bar charts for Likert scales and other applications. **Journal of Statistical Software**, v. 57, n. 5, 2014 (doi:10.18637/jss.v057.i05). [conferido 2026-12-01]
+- BARDIN, L. **Análise de conteúdo**. Tradução de Luís Antero Reto e Augusto Pinheiro. São Paulo: Edições 70, 2016. 279 p. ISBN 978-85-62938-04-7 (reimpressão da edição de 2011). [conferido 2026-12-01]
+- BRAUN, V.; CLARKE, V. Using thematic analysis in psychology. **Qualitative Research in Psychology**, v. 3, n. 2, p. 77-101, 2006 (doi:10.1191/1478088706qp063oa). [conferido 2026-12-01]
+- Exportação das grades do Google Forms (guia não oficial): https://doc2form.dev/blog/multiple-choice-grid-google-forms/. [conferido 2026-12-01]
+
+## Testes do classificador de ODS (etapa 7)
+
+- JACCARD, P. The distribution of the flora in the alpine zone. **New Phytologist**, v. 11, n. 2, p. 37-50, 1912 (doi:10.1111/j.1469-8137.1912.tb05611.x). [conferido 2026-12-01]
+- SHANNON, C. E. A mathematical theory of communication. **Bell System Technical Journal**, v. 27, n. 3, p. 379-423, 1948 (doi:10.1002/j.1538-7305.1948.tb01338.x). [conferido 2026-12-01]
+- PIELOU, E. C. The measurement of diversity in different types of biological collections. **Journal of Theoretical Biology**, v. 13, p. 131-144, 1966 (doi:10.1016/0022-5193(66)90013-0). [conferido 2026-12-01]
+- PYTORCH. **Reproducibility**. Disponível em: https://docs.pytorch.org/docs/stable/notes/randomness.html. [conferido 2026-12-01]
+- OPENALEX. **SDGs** (endpoint com os nomes em inglês). Disponível em: https://api.openalex.org/sdgs. [conferido 2026-12-01]
 
 ## Extração de PDF (etapa 4)
 

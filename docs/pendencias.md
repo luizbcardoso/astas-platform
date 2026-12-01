@@ -22,12 +22,12 @@ Atualizado em 2026-12-01 (quarta revisão).
   - escolha do modelo só por critérios internos; OpenAlex, tendência e questionário são validação externa;
   - LLM local como principal, com API externa como alternativa decidida por calibração;
   - Docling na GPU como extrator padrão;
-  - ODS de cada trabalho pelo classificador aberto do OpenAlex, local, feito depois dos tópicos e validado em 5 passos (RF-A17, D61);
+  - ODS de cada trabalho pelo classificador aberto do OpenAlex, local, junto com a classificação do OpenAlex, com os testes dos outros algoritmos e etiquetas sem ícones (RF-A17, D65);
   - GPU com um job por vez e o Ollama descarregado antes (D57);
   - contexto e configuração do LLM decididos por experimento (D53), com a recuperação de trechos como uma das estratégias;
   - sem LangChain e sem ChromaDB.
 - **Questionário:**
-  - blocos A a E, com o catálogo T01…Tn (T01 é o maior tópico) e a opção "nenhum representa";
+  - só para validar os tópicos: função, área de formação, um tópico conhecido (ou "sem área definida"), afirmações em grade com "Não sei avaliar", 2 sobre ODS e um comentário livre (D64);
   - áreas de formação tiradas do edital;
   - análise só na instância local;
   - fases: exploração (atual) → piloto → congelamento → coleta → análise.
@@ -74,7 +74,10 @@ Conferidos depois, no mesmo dia:
 
 Conferidos em 2026-12-01:
 - origem do "acerta 7 em 10" dos ODS: gabarito de dois LLMs em 2.000 trabalhos gerais, mais a avaliação humana do Aurora survey (`notas/ods.md`);
-- diretrizes da ONU para os ícones e as cores dos ODS, versão de 2023 (`notas/ods.md`).
+- diretrizes da ONU para os ícones e as cores dos ODS, versão de 2023 (`notas/ods.md`); os ícones não serão usados;
+- nomes dos ODS no Ipea e no OpenAlex;
+- exportação das grades do Google Forms (uma coluna por linha);
+- métodos de análise de itens de escala e referências.
 
 ### Técnico (conferido na implementação)
 
@@ -85,11 +88,6 @@ Conferidos em 2026-12-01:
 | Fixar as versões de cada ferramenta ao instalar, com as tags das imagens `pgvector/pgvector` e CUDA | E2 |
 | Docling e PyTorch `cu130` no mesmo worker, com o log mostrando `cuda` | E4-01 |
 | Classificador de tópicos v2 em 8 bits dentro do container (no Artigo 2 rodou fora dele) | E7-02 |
-| ODS: rota local contra a API; texto do `Venue` | E7b-02 |
-| ODS: segunda pessoa para julgar a amostra do V3 (quem?) | E7b-03 |
-| Diretrizes da ONU: conferir se há versão mais nova que a de 2023 ao implementar | E10-08 |
-| Ícones dos ODS em português da ONU Brasil (2018): o texto deles pode diferir dos nomes do Ipea (por exemplo, ODS 12); decidir entre o ícone em português e o em inglês com o nome do Ipea ao lado | E10-08 |
-| Forms: como o CSV exporta as caixas de seleção (separador entre opções; nomes de ODS com vírgula, como o 9) | E11-02 |
 | Siglas e dados dos programas no site da UFN; áreas do edital contra o PDF | E3-02 |
 
 Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial do GLM (decidido junto com o Luiz na hora).
@@ -108,7 +106,7 @@ Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial
 ### Fora do código
 
 - Parecer do CEP (reunião prevista para 15/12), que libera o piloto com participantes e a coleta.
-- Bloco F do questionário (D62): o código do trabalho pode identificar quem escolhe o próprio trabalho. Conferir se o projeto enviado ao CEP cobre isso ou se precisa de emenda. O texto do bloco pede "um trabalho que você conhece" e não pergunta se é o seu.
+- Questionário simplificado (D64): sem o SUS e com perguntas diferentes da versão enviada ao CEP. Conferir com o CEP se precisa de emenda ou se basta o ajuste depois do piloto. A coordenação é um grupo pequeno, então os resultados dela saem junto com os dos docentes.
 - Domínio da versão pública (hoje o `astas-interface` está em astas.overclk.tech, D08).
 
 ## Medido na execução
@@ -119,5 +117,4 @@ Critérios em `03_metodo.md` e evidências em `06_backlog.md`:
 - modelo padrão e K;
 - pesos da literatura relacionada;
 - limiar da análise de ausência;
-- limiar dos ODS na dashboard;
 - texto final do questionário (depois do piloto e do parecer do CEP).

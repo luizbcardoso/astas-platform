@@ -22,7 +22,7 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-A14 | Revisão | Fusão de pesquisadores duplicados e conferência de nomes de programa. |
 | RF-A15 | Publicação | Publicar, despublicar, voltar a uma versão anterior e congelar a versão durante a coleta. Exportar a versão para outra instância. |
 | RF-A16 | Análise qualitativa | Importa o CSV no formato que o Google Forms exporta (piloto ou coleta) e calcula na hora as estatísticas e gráficos de `03_metodo.md`. O texto de resultados é escrito à mão ou rascunhado pelo LLM local. Só existe na instância local. |
-| RF-A17 | ODS | Cada trabalho recebe os Objetivos de Desenvolvimento Sustentável com o [classificador aberto do OpenAlex](https://github.com/ourresearch/openalex-sdgs), rodado na máquina local: o mesmo texto do OpenAlex (título, resumo e local de publicação), vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) e a camada de 17 objetivos. Guarda o `score` de cada objetivo; o limiar de marcação parte de 0,4 e é fixado pela validação no domínio (V1 a V4 em `notas/ods.md`), feita depois dos tópicos. Agrega por tópico, por período e por programa, e cruza com os tópicos locais (`notas/ods.md`). |
+| RF-A17 | ODS | Cada trabalho recebe os Objetivos de Desenvolvimento Sustentável com o [classificador aberto do OpenAlex](https://github.com/ourresearch/openalex-sdgs), rodado na máquina local junto com a classificação do OpenAlex. Entrada: título e resumo em inglês. Usa o vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) e a camada de 17 objetivos. Guarda a média dos scores de 3 execuções e marca os objetivos com 0,4 ou mais, como o OpenAlex. Agrega por tópico e por programa, sem comparar com trabalhos de fora do programa. Validado com os testes de consistência, disponibilidade, diversidade e concordância (`notas/ods.md`). |
 
 ## Dashboard (`/dashboard/{sigla}`)
 
@@ -34,11 +34,11 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-D04 | Tópico | Termos, trabalhos representativos, facetas, evolução, bloco "Local × Mundo" (hierarquia OpenAlex, tendência, aviso de cobertura) e literatura relacionada. |
 | RF-D05 | Tópicos × trabalhos | Mapa 2D dos trabalhos por tópico e matriz ano × tópico. Tocar num ponto abre o trabalho. |
 | RF-D06 | Busca | Por palavra em título, resumo, palavras-chave e nomes, sem diferenciar acentos, mostrando os tópicos onde o termo aparece. |
-| RF-D07 | Trabalho | Metadados, autores e orientadores, banca (como texto), tópicos, ODS, tópicos do OpenAlex, trabalhos parecidos, literatura relacionada e link para o TEDE. Mostra o código do trabalho com um botão de copiar, para o bloco F do questionário. |
+| RF-D07 | Trabalho | Metadados, autores e orientadores, banca (como texto), tópicos, ODS, tópicos do OpenAlex, trabalhos parecidos, literatura relacionada e link para o TEDE. |
 | RF-D08 | Método | Página curta: significado do nome ASTAS, ODS com que o próprio ASTAS contribui, origem dos dados, modelo, métricas em linguagem simples e limites. |
 | RF-D09 | Questionário | Botão para o formulário, visível só quando o programa tem link. |
 | RF-D10 | Idioma e tema | PT e EN, tema claro e escuro, desenho primeiro para o celular (`04_interface.md`). |
-| RF-D11 | ODS | ODS como selos no trabalho, só os 17 que o modelo prevê, com o nome adaptado pelo [Ipea](https://www.ipea.gov.br/ods/) em português e o nome do [OpenAlex](https://api.openalex.org/sdgs) em inglês, e com os ícones oficiais usados como manda a [diretriz da ONU](https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf); distribuição dos ODS em cada tópico e no programa, com a evolução por período; aviso de que a marcação é automática, com os números da validação, e de que não há endosso da ONU. |
+| RF-D11 | ODS | Etiquetas pequenas e coloridas no trabalho, só com os 17 que o modelo prevê: em português, o nome adaptado pelo [Ipea](https://www.ipea.gov.br/ods/); em inglês, o nome do [OpenAlex](https://api.openalex.org/sdgs). Sem ícones. Distribuição dos ODS em cada tópico e no programa, filtro por ODS na busca e aviso de que a marcação é automática. |
 
 ## Não funcionais
 

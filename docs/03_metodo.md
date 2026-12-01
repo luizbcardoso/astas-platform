@@ -43,24 +43,14 @@ flowchart LR
 
 ## ODS (RF-A17)
 
-Acompanha os tópicos na dissertação: cada tópico local ganha o perfil de ODS dos seus trabalhos. Detalhes em `notas/ods.md`.
+Os ODS vêm junto com a classificação do OpenAlex. O modelo é o [classificador aberto do OpenAlex](https://github.com/ourresearch/openalex-sdgs), rodado localmente com o limiar padrão de 0,4. Os testes são os mesmos dos outros algoritmos:
+- **instalação:** os scores publicados são refeitos;
+- **consistência:** 3 execuções, das quais se tira a média;
+- **disponibilidade:** quantos trabalhos têm ODS;
+- **diversidade:** quantos objetivos aparecem, com a entropia normalizada;
+- **concordância:** um LLM local julga 30 trabalhos com a rubrica do OpenAlex.
 
-- **Classificador:** o do OpenAlex desde outubro de 2026, aberto ([repositório](https://github.com/ourresearch/openalex-sdgs); código MIT, pesos CC0).
-  - Um LLM julgou cerca de 200 mil trabalhos, objetivo por objetivo, e uma camada de 17 × 1.024 pesos aprendeu esses julgamentos.
-  - A entrada é o vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) sobre o texto `Title: … Abstract: … Venue: …`, cortado em 2.000 caracteres (`classifier/embed.py`).
-- **No ASTAS:**
-  - roda local, na GPU ou mesmo na CPU, porque o modelo de embedding é pequeno;
-  - usa título e resumo em inglês, iguais aos da entrada A;
-  - o local de publicação fica vazio ou recebe o nome do programa, o que for mais próximo do benchmark (testado).
-- **Confiabilidade publicada** ([benchmarks](https://github.com/ourresearch/openalex-sdgs/blob/main/benchmarks/README.md)):
-  - F1 de 0,70 (IC 0,67–0,73) contra 0,29 do classificador antigo, em 2.000 trabalhos sorteados do OpenAlex com gabarito feito por **dois LLMs** (Claude Opus 5.5 e GPT-6.1 Sol);
-  - F1 de 75,5 contra 63,6 em 8.767 julgamentos de 244 pesquisadores ([Aurora survey](https://doi.org/10.5281/zenodo.3813230)), numa amostra que favorece o antigo;
-  - os ODS 9, 10, 12, 14 e 17 ficam abaixo de 0,50, e a regra nova diz que "um novo dispositivo, material ou método não é, por si só, ODS 9";
-  - selos com score entre 0,4 e 0,5 acertam 34% das vezes.
-- **Validação no ASTAS** (etapa 7b, depois dos tópicos): reproduzir o benchmark, medir a rota local contra a API, julgar uma amostra estratificada do PPGNano com a rubrica do OpenAlex por um LLM local e por duas pessoas, e fixar o limiar pela precisão medida (`notas/ods.md`).
-- **Análises:**
-  - ODS por tópico local e por período;
-  - comparação com o perfil de ODS mundial e brasileiro da pegada de cada tópico (filtro `sustainable_development_goals.id` e `group_by` na API do OpenAlex).
+A validação qualitativa são duas perguntas do questionário. Os números publicados pelo OpenAlex (F1 de 0,70, com gabarito de LLMs em trabalhos gerais) servem de referência. Detalhes em `notas/ods.md`.
 
 ## Uso da GPU
 
@@ -102,27 +92,41 @@ Todas as métricas são calculadas no total da execução e por tópico.
 
 ## Verificação qualitativa (questionário, rascunho)
 
-O questionário avalia os tópicos da versão congelada pelo código T01…Tn, que aparece na dashboard e no formulário. Nenhum dado pessoal é coletado.
+**Objetivo:** só validar os tópicos, isto é, se a área de pesquisa que a pessoa conhece aparece bem representada. Os ODS entram como adicional. Usabilidade e comparação de trabalhos ficam de fora (D64).
 
-| Bloco | Conteúdo |
-|---|---|
-| A. Perfil | Vínculo; área de formação (`config/areas_formacao.yaml`, mais "Outra"); tempo de vínculo; função na gestão |
-| B. Sua pesquisa | Tópicos mais próximos da sua pesquisa (até 2) ou "nenhum representa". Para cada tópico escolhido, de 1 a 5: existe no programa; representa a sua pesquisa; o rótulo descreve bem; termos e trabalhos fazem sentido; o equivalente no OpenAlex faz sentido |
-| C. Visão geral | Fidelidade, temas ausentes, evolução, utilidade para ingressantes e para a autoavaliação |
-| D. Usabilidade | SUS (10 itens), interpretado como em [Bangor, Kortum e Miller (2008)](https://doi.org/10.1080/10447310802205776) |
-| E. Outros (opcional) | Interface, tópico faltando, recomendações |
-| F. Um trabalho que você conhece (opcional) | Código do trabalho (copiado da página dele). De 1 a 5: os ODS marcados estão corretos; os tópicos do OpenAlex fazem sentido (a mesma pergunta do bloco B, agora por trabalho). Quais ODS marcados não deveriam estar; quais faltaram; qual é o mais relevante (as três com os 17 ODS e "nenhum"). Detalhe em `notas/ods.md` |
+**Simples de propósito:**
+- formulários longos têm menos participação e respostas de pior qualidade ([Galesic e Bosnjak, 2009](https://doi.org/10.1093/poq/nfp031));
+- quem responde pode ser um discente que acabou de entrar e ainda não tem área definida, um egresso com linha firmada, um docente interno ou externo, ou alguém da coordenação com visão geral;
+- tudo é opcional, e cada pessoa avalia a área que conhece.
 
-**Análise (RF-A16):**
-- mediana e parte de 4 e 5 por item e por tópico;
-- "nenhum representa" como lacuna de cobertura;
-- alfa de Krippendorff;
-- Kruskal-Wallis por vínculo e por área;
-- escore SUS;
-- **Spearman entre a nota humana e as métricas de cada tópico**, que é o elo entre as duas frentes;
-- análise de conteúdo das respostas abertas;
-- bloco F: precisão e revocação dos ODS por trabalho, a partir dos marcados que "não deveriam estar" e dos que "faltaram", agregadas por objetivo e comparadas com o V3 de `notas/ods.md`.
+**Formato:**
+- Google Forms, sem coletar e-mail nem nome;
+- as afirmações são respondidas numa grade de múltipla escolha com seis colunas: Discordo totalmente, Discordo, Nem concordo nem discordo, Concordo, Concordo totalmente e **Não sei avaliar**;
+- na exportação, cada linha da grade vira uma coluna `Pergunta [linha]` ([guia](https://doc2form.dev/blog/multiple-choice-grid-google-forms/)), o que deixa o CSV fácil de ler;
+- o "Não sei avaliar" fica separado do ponto neutro: quem não conhece o assunto não é obrigado a escolher o meio da escala, o que misturaria falta de opinião com opinião neutra ([Krosnick et al., 2002](https://doi.org/10.1086/341394)).
 
-Subgrupos com menos de 3 respostas não são divulgados.
+| Seção | Perguntas | Tipo |
+|---|---|---|
+| 0. Consentimento | Termo aprovado pelo CEP | aceite |
+| 1. Perfil | Função no programa: discente de mestrado, discente de doutorado, egresso, docente do programa, docente externo, coordenação ou gestão | múltipla escolha |
+| | Área de formação (`config/areas_formacao.yaml`, mais "Outra") | lista |
+| 2. Área avaliada | Tópico (T01…Tn) mais próximo da sua área de pesquisa ou de uma área que você conhece; ou "Ainda não tenho área definida / prefiro avaliar o conjunto", que pula para a seção 4 | lista |
+| 3. O tópico escolhido | O tópico representa bem essa área. O nome do tópico descreve bem o tema. Os trabalhos do tópico pertencem a ele. O equivalente na literatura mundial faz sentido | grade |
+| 4. O conjunto | Os tópicos, juntos, representam a produção do programa. Não falta nenhum tema importante. O sistema ajuda a entender as linhas do programa | grade |
+| 5. ODS (adicional) | Os ODS marcados nos trabalhos que vi fazem sentido. Os ODS ajudam a ver a contribuição do programa | grade |
+| 6. Comentário | Comentário livre | texto, opcional |
+
+São 2 perguntas de perfil, 1 de escolha, até 9 afirmações e 1 campo aberto, o que dá cerca de 5 minutos.
+
+**Análise (RF-A16), com os métodos usuais para itens de escala:**
+- **Itens tratados como ordinais:** mediana, intervalo interquartil e parte de "concordo" e "concordo totalmente" por item, sem média ([Jamieson, 2004](https://doi.org/10.1111/j.1365-2929.2004.02012.x); [Sullivan e Artino, 2013](https://doi.org/10.4300/JGME-5-4-18)).
+- **"Não sei avaliar":** contado à parte e fora da mediana.
+- **Gráfico:** barras empilhadas divergentes, centradas no neutro, por item e por tópico ([Heiberger e Robbins, 2014](https://doi.org/10.18637/jss.v057.i05)).
+- **Recortes:** o mesmo gráfico por função no programa e por área de formação, só descritivo.
+- **Escolhas da seção 2:** quantos escolheram cada tópico e quantos não tinham área definida.
+- **Elo com a frente quantitativa:** Spearman entre a mediana de cada tópico e as métricas dele, só nos tópicos com pelo menos 3 avaliações.
+- **Comentários:** análise de conteúdo por categorias (Bardin, 2016, ISBN 978-85-62938-04-7; procedimento em [Braun e Clarke, 2006](https://doi.org/10.1191/1478088706qp063oa)), feita à mão.
+
+**Privacidade:** grupos com menos de 3 respostas não são divulgados. A coordenação é um grupo pequeno, e por isso entra junto com os docentes no relatório.
 
 **Situação:** o projeto aguarda o parecer do CEP. Antes da aprovação só há piloto, feito pela equipe da pesquisa.

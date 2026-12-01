@@ -94,19 +94,9 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E7-04 | Séries anuais mundo e Brasil | 3 contagens conferidas à mão |
 | E7-05 | Tendência e ausência com sensibilidade | nota atualizada |
 | E7-06 | Fontes sobre a cobertura do OpenAlex | referências conferidas |
-
-### Etapa 7b. ODS (adicional, depois dos tópicos)
-
-O modelo vem pronto do OpenAlex; o trabalho é validar (`notas/ods.md`, RF-A17).
-
-| ID | Tarefa | Evidência |
-|---|---|---|
-| E7b-01 | V1: instalar o `openalex-sdgs` e reproduzir o benchmark do comitê | F1 0,702 reproduzido |
-| E7b-02 | V2: rota local contra a API numa amostra da pegada; decisão sobre o `Venue` | concordância por objetivo |
-| E7b-03 | V3: amostra estratificada dos 244 trabalhos julgada pela rubrica do OpenAlex por um LLM local e por duas pessoas, sem ver o score | precisão, revocação e F1 por objetivo; kappa; comparação com os números publicados |
-| E7b-04 | V4: limiar da dashboard pela precisão por faixa de score | limiar com o motivo |
-| E7b-05 | V5: ODS por tópico e período e comparação com o mundo e o Brasil | tabelas e figura |
-| E7b-06 | V6: bloco F do questionário (depois da coleta) contra o V3 | precisão e revocação por objetivo nas duas fontes |
+| E7-07 | ODS (RF-A17): instalar o `openalex-sdgs` e conferir os scores publicados (`--check`) | igual ao publicado |
+| E7-08 | ODS dos 244 trabalhos em 3 execuções, com a média; consistência, disponibilidade e diversidade (`notas/ods.md`) | tabela das métricas |
+| E7-09 | ODS: 30 trabalhos julgados por um LLM local com a rubrica do OpenAlex | precisão, revocação, F1 e kappa ao lado dos números publicados |
 
 ### Etapa 8. Literatura relacionada
 
@@ -135,15 +125,15 @@ O modelo vem pronto do OpenAlex; o trabalho é validar (`notas/ods.md`, RF-A17).
 | E10-04 | Busca (RF-D06) | "fulereno" e "fullerene" dão o mesmo resultado |
 | E10-05 | Trabalho, método e botão do questionário (RF-D07 a D09) | capturas |
 | E10-06 | Selos de IA, paleta validada, animação, 240 px | capturas |
-| E10-08 | ODS no trabalho, no tópico, no Início e no Mundo (RF-D11), com os ícones oficiais conferidos pelas diretrizes da ONU (`notas/ods.md`) | capturas; lista de conferência dos ícones |
+| E10-08 | ODS como etiquetas no trabalho, distribuição no tópico, cartão no Início e filtro na busca (RF-D11) | capturas, com o contraste das etiquetas conferido |
 | E10-07 | Carga | p95 < 1 s com 160 acessos |
 
 ### Etapa 11. Questionário
 
 | ID | Tarefa | Evidência |
 |---|---|---|
-| E11-01 | Elaborar o questionário a partir de `03_metodo.md`, no formato do Google Forms, com o bloco F (ODS e OpenAlex de um trabalho) | questionário revisado |
-| E11-02 | Painel qualitativo (RF-A16), que lê o CSV no formato que o Forms exporta | testes de cálculo com valores conhecidos |
+| E11-01 | Elaborar o questionário a partir de `03_metodo.md`, no formato do Google Forms (seções 0 a 6, grade com "Não sei avaliar") | questionário revisado; cerca de 5 minutos no piloto |
+| E11-02 | Painel qualitativo (RF-A16), que lê o CSV no formato que o Forms exporta: mediana, intervalo interquartil, parte de concordância, "Não sei" à parte e barras divergentes por item, tópico e perfil | testes de cálculo com valores conhecidos |
 | E11-02b | Dados fictícios no formato do Forms, gerados na hora para mostrar o painel no admin e depois apagados; nem os dados nem o gerador entram no git | painel revisado pelo Luiz |
 | E11-02c | CSV real exportado do Forms importado e calculado na hora | resultado igual ao conferido à mão numa amostra |
 | E11-03 | Piloto e ajustes | registro do piloto |

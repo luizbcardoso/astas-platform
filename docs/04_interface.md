@@ -22,7 +22,7 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html) com [Vue Router](https:
 - **Cores por categoria, definidas à mão (D63):** cada categoria tem uma cor fixa, gravada num arquivo de configuração. A cor acompanha a categoria em todas as telas, e nunca a posição dela num ranking.
   - Tópicos: uma cor por código T01…Tn.
   - Áreas do OpenAlex: uma cor por Domain.
-  - ODS: as cores oficiais da ONU (`notas/ods.md`).
+  - ODS: as cores oficiais de cada objetivo, em etiquetas de texto sem os ícones (`notas/ods.md`).
 - **Conferência das cores:**
   - a paleta é validada nos dois temas, quanto a contraste e daltonismo ([WCAG 2.2](https://www.w3.org/TR/WCAG22/));
   - o agente olha as capturas de cada tela e ajusta o que ficar confuso ou ilegível;
@@ -208,14 +208,13 @@ Quatro seções, iguais no celular e no computador:
 - **Resultado em cartões:** título, autor, ano e tópico principal. Sem resultado, [Empty State](https://fuseui.overclk.tech/components/empty-state.md).
 
 ### Trabalho (`/trabalhos/{handle}`)
+- **ODS:** etiquetas pequenas no canto superior direito, acima do título, com o número e o nome curto, na cor de cada objetivo ([Badge](https://fuseui.overclk.tech/components/badge.md)). Sem ícones (RF-D11, `notas/ods.md`).
 - **Cabeçalho:**
   - título e tipo (Badge);
   - autor e orientador, com o coorientador só quando houver, e data de defesa, numa [Description List](https://fuseui.overclk.tech/components/description-list.md).
 - **Palavras-chave** em Badges.
 - **Resumo** recolhido em [Collapsible](https://fuseui.overclk.tech/components/collapsible.md), com "ler mais".
 - **Botões:** abrir no TEDE e PDF.
-- **Código do trabalho:** com botão de copiar ([Button](https://fuseui.overclk.tech/components/button.md) e [Toast](https://fuseui.overclk.tech/components/toast.md)), para colar no bloco F do questionário.
-- **ODS:** selos com o ícone oficial, o número e o nome de cada objetivo marcado (RF-D11), com o aviso de marcação automática; regras de uso dos ícones em `notas/ods.md`.
 - **Tópicos deste trabalho:** Badges com o peso e uma pequena rede com este trabalho no centro e os mais parecidos ao redor, coloridos pelo tópico (D45).
 - **Trabalhos parecidos:** até 5 do programa.
 - **Na literatura mundial:** até 5 artigos do OpenAlex (título, ano, link). São calculados na geração (RF-A09), e a página não chama a API.
@@ -224,7 +223,6 @@ Quatro seções, iguais no celular e no computador:
 - **Distribuição do programa:** por Field e Subfield do OpenAlex (Donut Chart e Bar List).
 - **Por tópico:** tendência local contra a mundial e a brasileira, em cartões com Sparkline.
 - **"Poucos registros no mundo":** períodos de ausência, com o aviso de que é um indício e não uma prova.
-- **ODS:** os do programa contra os do mundo e do Brasil na mesma pegada.
 
 ### Como foi feito
 - **Conteúdo:** o que significa o nome ASTAS, os ODS com que o ASTAS contribui (9.5, 16.10 e 4; `notas/ods.md`), de onde vêm os dados, como os tópicos foram encontrados (em linguagem simples), as 3 ou 4 métricas principais com explicação, os limites e os créditos.
