@@ -1,8 +1,20 @@
 # Questionário (rascunho pronto para o Google Forms)
 
-Data: 2026-12-01. Montado a partir de `03_metodo.md` (D64, D66).
+Data: 2026-12-01. Montado a partir de `03_metodo.md` (D64, D66, D74).
 
-**Base da coleta:** a dashboard desta plataforma, em https://astas.overclk.tech/dashboard/ppgnano, com a versão congelada (T01…Tn) e os ODS (D67).
+## O que o agente precisa saber
+
+1. Vai haver um questionário no **Google Forms**, com um link que o Luiz cola no admin (RF-D09).
+2. As respostas saem num **CSV** (Respostas → Mais → Baixar respostas (.csv)).
+3. O agente constrói **uma página no admin** que lê esse CSV e gera **gráficos e um relatório simples** para a avaliação qualitativa, exportável **como PDF pela impressão do navegador**. Detalhe na seção "Página do questionário no admin", no fim deste arquivo.
+4. **Teste:**
+   - o Luiz e o orientador respondem ao formulário;
+   - o agente junta a esse CSV respostas aleatórias num arquivo temporário fora do repositório e gera os gráficos;
+   - o Luiz revisa;
+   - o arquivo é apagado (D60). Nem os dados aleatórios nem o código que os gera entram no git.
+5. **As perguntas abaixo são o rascunho atual.** O Luiz pode trocá-las com o agente. A troca muda só este arquivo e o `config/questionario.yaml`, e não o código.
+
+**Base da coleta:** a dashboard desta plataforma (`/dashboard/ppgnano`), com a versão congelada (T01…Tn) e os ODS.
 
 **Fluxo:**
 1. O TCLE já foi enviado e está em revisão no CEP.
@@ -119,3 +131,47 @@ As opções de T0 são os tópicos da versão congelada, no formato "T01: rótul
 **Na análise:**
 - a coordenação é contada junto com os docentes, porque é um grupo pequeno;
 - grupos com menos de 3 respostas não são mostrados.
+
+## Página do questionário no admin (RF-A16, D74)
+
+**Entrada:**
+- o admin envia o CSV do Forms;
+- o arquivo é lido na hora, em memória, e não é guardado no banco nem no disco; para ver de novo, envia de novo;
+- a leitura segue o `config/questionario.yaml`:
+  - cada coluna é reconhecida pelo texto exato da pergunta;
+  - cada rótulo da escala vira de 1 a 5;
+  - "Não sei avaliar" e vazio contam à parte;
+  - uma coluna desconhecida gera um erro legível, que lista as colunas esperadas e as recebidas.
+
+**O que mostra (de cima para baixo):**
+1. **Resumo:**
+   - total de respostas;
+   - quantas concordaram com o termo;
+   - quantas por função e por área de formação;
+   - quantas escolheram cada tópico e quantas avaliaram só o conjunto.
+2. **Por afirmação:**
+   - barras empilhadas divergentes, centradas no neutro (Discordo totalmente … Concordo totalmente), agrupadas por bloco (tópico, conjunto, ODS);
+   - ao lado, uma tabela com n, mediana, intervalo interquartil, % de "concordo" mais "concordo totalmente" e quantos "Não sei avaliar".
+3. **Por tópico:** a mesma tabela para T1 a T4, uma linha por tópico escolhido.
+4. **Por perfil:** as barras do bloco "conjunto" separadas por função.
+5. **Elo com as métricas** (só se a versão publicada tiver as métricas por tópico): Spearman entre a mediana de cada tópico e cada métrica, só nos tópicos com pelo menos 3 avaliações.
+6. **Comentários:** a lista dos textos livres, para a análise de conteúdo feita à mão.
+
+**Regras:**
+- grupos com menos de 3 respostas não aparecem;
+- "Coordenação ou gestão" é somada a "Docente do programa";
+- os números aparecem escritos, sem depender de passar o mouse;
+- os gráficos usam os componentes do FUSE, ou a mesma biblioteca que ele usa por dentro.
+
+**Exportar:**
+- o botão "Imprimir / salvar em PDF" chama a impressão do navegador (`window.print()`);
+- uma folha de estilo de impressão (`@media print`):
+  - esconde a navegação;
+  - usa página A4;
+  - evita cortar um gráfico entre páginas (`break-inside: avoid`);
+  - põe no cabeçalho o nome do relatório, a data e o número de respostas.
+
+**Testes (E11-02):** um CSV pequeno com valores conhecidos, montado à mão dentro dos testes, confere:
+- as medianas, os percentuais e a contagem de "Não sei";
+- o erro de coluna desconhecida;
+- a regra dos grupos com menos de 3 respostas.

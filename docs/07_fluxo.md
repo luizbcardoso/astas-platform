@@ -71,60 +71,41 @@ Legenda: [x] feito · [ ] a fazer · (L) depende do Luiz.
 
 - [ ] Candidatos em cache, pontuação com o motivo, precisão@10 contra as linhas de base
 
-## 8. Relatório, dashboard e publicação local (E9, E10)
+## 8. Relatório, dashboard e publicação (E9, E10)
 
 - [ ] Relatório do PPGNano exportável
 - [ ] Dashboard: Início, Tópicos, Trabalhos, Mundo, Trabalho, Como foi feito; ODS em etiquetas; convites ao questionário sem interromper
 - [ ] Carga: p95 abaixo de 1 s com 160 acessos
-- [ ] Publicar, despublicar, voltar, congelar e exportar (E9-02, E9-03)
+- [ ] Publicar, despublicar, voltar e congelar
 
-**Portão:** a dashboard publicada localmente passa nas capturas e na carga.
+**Portão:** a dashboard publicada passa nas capturas e na carga. O servidor público fica fora do escopo: o Luiz configura (D73).
 
-## 9. Teste com o orientador (piloto da equipe)
+## 9. Questionário: página e teste (E11-01 a E11-04)
 
-- [ ] Painel do questionário mostrado com dados fictícios, gerados e apagados fora do git (E11-02b, D60) (L)
-- [ ] Formulário montado no Google Forms a partir de `questionario.md`, ainda bloqueado (E11-01)
-- [ ] Luiz e orientador usam a dashboard e o formulário no celular e no computador (L)
-- [ ] O retorno dos dois vai para o Claude; os ajustes são feitos e registrados (E11-03)
+- [ ] Formulário montado no Google Forms a partir de `questionario.md`, ainda bloqueado
+- [ ] Página do questionário no admin: CSV → gráficos → relatório → PDF pela impressão
+- [ ] O Luiz e o orientador respondem; o agente junta respostas aleatórias num arquivo temporário fora do repositório, gera o PDF e apaga o arquivo (D60, D74) (L)
+- [ ] Ajustes das perguntas (só no `questionario.md` e no `config/questionario.yaml`) e da página
 
-**Portão:** Luiz e orientador aprovam a dashboard e o formulário. (L)
+**Portão:** o Luiz e o orientador aprovam o formulário e o relatório. (L)
 
-## 10. Ir ao ar (antes da coleta)
+## 10. Coleta (depois do parecer do CEP)
 
-- [ ] Implantação na VPS em **astas.overclk.tech**, substituindo o `astas-interface` (D08, E9-04)
-- [ ] Conferir que não há log de acesso: nem no servidor, nem no túnel ou proxy que estiver na frente, com a retenção do Cloudflare verificada se ele for usado (RNF08)
-- [ ] Capturas e carga repetidas no endereço público
-
-## 11. Congelamento (depois do parecer do CEP)
-
-Só acontece com **as duas coisas prontas**: parecer aprovado e portão 10 cumprido. Se o parecer chegar antes, o formulário espera.
-
-- [ ] Parecer do CEP aprovado (L)
-- [ ] Versão congelada no admin (`frozen_at`); cópia de segurança do banco dessa versão (`pg_dump`), guardada com o manifesto
-- [ ] Rótulos T01…Tn copiados da versão congelada para a pergunta T0 do formulário
-- [ ] TCLE na versão aprovada colado na seção 0
-- [ ] Link do formulário colado no admin; os convites aparecem na dashboard
-- [ ] Resposta de teste: CSV baixado e lido pelo painel; a resposta é apagada no Forms
-
-## 12. Coleta
-
+- [ ] Parecer aprovado (L)
+- [ ] Versão congelada; T01…Tn no formulário; TCLE aprovado na seção 0; link colado no admin (E11-05)
 - [ ] Link enviado aos participantes (L)
-- [ ] A versão não muda até o fim; nenhum acompanhamento de quem acessa
-- [ ] Ao fim: desligar "Aceitando respostas" e baixar o CSV oficial para a máquina local (D66)
+- [ ] Ao fim: desligar "Aceitando respostas" e baixar o CSV
 
-## 13. Análise e escrita
+## 11. Análise e escrita
 
-- [ ] CSV real importado no painel local (E11-02c); conferência à mão numa amostra
-- [ ] Mediana, intervalo interquartil, concordância, "Não sei" à parte e barras divergentes, por item, tópico e perfil; grupos com menos de 3 respostas omitidos
-- [ ] Spearman entre a nota humana e as métricas de cada tópico
-- [ ] Análise de conteúdo dos comentários, feita à mão
+- [ ] CSV real lido na página; conferência à mão numa amostra (E11-06)
+- [ ] Relatório em PDF; análise de conteúdo dos comentários, à mão
 - [ ] Resultados nos documentos de etapa e na dissertação (L)
 
-## 14. Repositório público (E12)
+## 12. Repositório público (E12)
 
 - [ ] README com tutorial do zero, seguido numa pasta limpa
 - [ ] CONTRIBUTING e licença MIT
-- [ ] Tutorial de implantação conferido contra a VPS em uso
 
 ## Fora do código, em paralelo
 

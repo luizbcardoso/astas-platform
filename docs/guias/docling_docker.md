@@ -78,7 +78,7 @@ markdown = converter.convert("trabalho.pdf").document.export_to_markdown()
 3. **Modelos:**
    - os modelos (cerca de 9 s para baixar) ficam num volume (`HF_HOME=/cache/hf`), e não dentro da imagem;
    - depois da primeira vez, rodar com `HF_HUB_OFFLINE=1`, que funcionou no teste e evita chamadas à rede.
-4. **Tamanho da imagem:** 10,1 GB, quase tudo do PyTorch com CUDA. Fica só no perfil `gpu` do worker e nunca vai para a VPS.
+4. **Tamanho da imagem:** 10,1 GB, quase tudo do PyTorch com CUDA. Fica só no perfil `gpu` do worker.
 5. **Primeira conversão mais lenta:** carregar os modelos leva alguns segundos. O worker cria o `DocumentConverter` uma vez e o reutiliza no lote inteiro.
 6. **Duas versões do mesmo trabalho:** há PDFs "SemAssinaturas" e "VersaoParcial" (33 parciais em `data/seed/pdf/`). Escolher a versão completa na etapa 3, antes de converter.
 7. **OCR desligado:** os PDFs do TEDE têm texto. Se algum vier só como imagem, ligar o OCR só para ele, com o RapidOCR na GPU (`docling[onnxruntime]`), como descrito na página oficial.

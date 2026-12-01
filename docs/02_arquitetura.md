@@ -90,4 +90,4 @@ O cruzamento tópico local × OpenAlex é calculado por consulta, e não guardad
 ## Implantação
 
 - **Local:** todos os serviços, com o worker na GPU ([NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)) e o Ollama no host (`host.docker.internal:11434`).
-- **VPS:** recebe a exportação do esquema `pub` e os arquivos de `media/` usados por ela, e roda `db`, `api` e `web`. Não calcula nada localmente: não tem GPU nem modelos. Se o admin quiser, um worker no perfil `api` roda só os jobs que dependem de API: coleta incremental, classificação pela [API do OpenAlex](https://help.openalex.org/how-to-use-the-api/rate-limits-and-authentication) e textos pelo Gemini. As chaves ficam no `.env` (`OPENALEX_ROUTE=api`, `OPENALEX_API_KEY`, `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`). Modelagem, embeddings e ODS ficam na máquina local. Fica atrás de um [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/).
+- **Servidor público:** fora do escopo deste projeto; o Luiz configura depois. A única regra para o código é que a dashboard lê só o esquema `pub`.

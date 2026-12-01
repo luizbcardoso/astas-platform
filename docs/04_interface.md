@@ -256,8 +256,8 @@ A mesma base do FUSE, para uso no computador. Cada botão de ação dispara um j
 | Rótulos e facetas | Gera, revisa e edita os rótulos PT/EN e as facetas | RF-A07 |
 | OpenAlex e ODS | Classificação, cruzamento, tendências, literatura relacionada e ODS | RF-A08 a A10, RF-A17 |
 | Relatórios | Relatório por execução e por programa, exportável | RF-A12 |
-| Publicação | Publicar, despublicar, voltar, congelar e exportar para a VPS | RF-A15 |
-| Questionário | Importa o CSV do Forms e mostra a análise (só na instância local) | RF-A16 |
+| Publicação | Publicar, despublicar, voltar e congelar | RF-A15 |
+| Questionário | Lê o CSV do Forms, mostra gráficos e o relatório e imprime em PDF (`questionario.md`) | RF-A16 |
 | Jobs | Fila, histórico e logs | RF-A13 |
 
 ## Componentes FUSE por necessidade

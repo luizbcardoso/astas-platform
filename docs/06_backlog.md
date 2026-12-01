@@ -115,8 +115,6 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 |---|---|---|
 | E9-01 | Relatório exportável (RF-A12) | relatório do PPGNano |
 | E9-02 | Publicar, despublicar, voltar e congelar (RF-A15) | testes |
-| E9-03 | Exportação para uma instância sem GPU | renderização igual |
-| E9-04 | Implantação na VPS em astas.overclk.tech, substituindo o `astas-interface` (D08), **antes da coleta**; conferir que nem o servidor nem o túnel ou proxy guardam log de acesso | URL pública com capturas e carga; configuração de log registrada |
 
 ### Etapa 10. Dashboard
 
@@ -135,12 +133,12 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 
 | ID | Tarefa | Evidência |
 |---|---|---|
-| E11-01 | Montar no Google Forms o rascunho de `questionario.md` (uma pergunta de múltipla escolha por afirmação, com "Não sei avaliar"); teste do Luiz e do orientador e ajustes | questionário revisado; cerca de 5 minutos no teste |
-| E11-02 | Painel qualitativo (RF-A16), que lê o CSV do Forms pelo livro de códigos `config/questionario.yaml` (D66): mediana, intervalo interquartil, parte de concordância, "Não sei" à parte e barras divergentes por item, tópico e perfil | testes de cálculo com valores conhecidos |
-| E11-02b | Dados fictícios no formato do Forms, gerados na hora para mostrar o painel no admin e depois apagados; nem os dados nem o gerador entram no git | painel revisado pelo Luiz |
-| E11-02c | CSV real exportado do Forms importado e calculado na hora | resultado igual ao conferido à mão numa amostra |
-| E11-03 | Piloto e ajustes | registro do piloto |
-| E11-04 | Congelamento e links (depois do parecer e do E9-04): versão congelada, `pg_dump` guardado com o manifesto, T01…Tn no formulário, TCLE aprovado, link no admin, resposta de teste lida e apagada | `frozen_at` preenchido; códigos iguais no formulário e na dashboard |
+| E11-01 | Montar no Google Forms o rascunho de `questionario.md` (uma pergunta de múltipla escolha por afirmação, com "Não sei avaliar") | formulário montado e bloqueado |
+| E11-02 | Página do questionário no admin (RF-A16, `questionario.md`): leitura do CSV pelo livro de códigos, gráficos, relatório e impressão em PDF | testes com CSV de valores conhecidos |
+| E11-03 | Teste: o Luiz e o orientador respondem; o agente junta respostas aleatórias num arquivo temporário fora do repositório, gera o relatório e apaga o arquivo (D60) | PDF do relatório revisado pelo Luiz |
+| E11-04 | Ajustes das perguntas e da página com o retorno do teste | `questionario.md` e `config/questionario.yaml` atualizados |
+| E11-05 | Depois do parecer: versão congelada, T01…Tn no formulário, TCLE aprovado, link no admin | `frozen_at` preenchido; códigos iguais no formulário e na dashboard |
+| E11-06 | CSV real exportado ao fim da coleta e lido na página | resultado igual ao conferido à mão numa amostra |
 
 ### Etapa 12. Publicação do repositório
 
@@ -148,4 +146,3 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 |---|---|---|
 | E12-01 | README com tutorial do zero | seguido numa pasta limpa |
 | E12-02 | CONTRIBUTING e licença | arquivos presentes |
-| E12-03 | Tutorial de implantação conferido contra a VPS em uso | tutorial seguido |

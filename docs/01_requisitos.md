@@ -20,8 +20,8 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-A12 | Relatórios | Relatório por execução e por programa, exportável em HTML, CSV, SVG e PNG. |
 | RF-A13 | Jobs | Cada etapa é um job, um de cada vez, com estado, log, progresso e cancelamento. Os jobs também rodam pela linha de comando. |
 | RF-A14 | Revisão | Fusão de pesquisadores duplicados e conferência de nomes de programa. |
-| RF-A15 | Publicação | Publicar, despublicar, voltar a uma versão anterior e congelar a versão durante a coleta. Exportar a versão para outra instância. |
-| RF-A16 | Análise qualitativa | Importa o CSV no formato que o Google Forms exporta (piloto ou coleta), lido pelo livro de códigos `config/questionario.yaml` (D66), e calcula na hora as estatísticas e gráficos de `03_metodo.md`. Antes do CSV real, o painel é mostrado com dados fictícios gerados e apagados fora do git (D60). O texto de resultados é escrito à mão ou rascunhado pelo LLM local. Só existe na instância local. |
+| RF-A15 | Publicação | Publicar, despublicar, voltar a uma versão anterior e congelar a versão durante a coleta. |
+| RF-A16 | Análise qualitativa | Página do admin que lê o CSV exportado pelo Google Forms, em memória e sem guardar, pelo livro de códigos `config/questionario.yaml`, e mostra gráficos e um relatório simples (resumo, barras divergentes por afirmação, tabelas por tópico e por perfil, comentários), exportável como PDF pela impressão do navegador. Detalhe em `questionario.md`. |
 | RF-A17 | ODS | Cada trabalho recebe os Objetivos de Desenvolvimento Sustentável com o [classificador aberto do OpenAlex](https://github.com/ourresearch/openalex-sdgs), rodado na máquina local junto com a classificação do OpenAlex. Entrada: título e resumo em inglês. Usa o vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) e a camada de 17 objetivos. Guarda a média dos scores de 3 execuções e marca os objetivos com 0,4 ou mais, como o OpenAlex. Agrega por tópico e por programa, sem comparar com trabalhos de fora do programa. Validado com os testes de consistência, disponibilidade, diversidade e concordância (`notas/ods.md`). |
 
 ## Dashboard (`/dashboard/{sigla}`)
@@ -47,8 +47,8 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RNF01 | `docker compose up -d` sobe banco, API, web e worker, com configuração no `.env`. |
 | RNF02 | PostgreSQL com pgvector é o único banco. Arquivos (PDF, Markdown, figuras) ficam em `media/`. O esquema `work` é separado do esquema `pub` (versão publicada). |
 | RNF03 | A dashboard só lê o esquema `pub`: p95 abaixo de 1 s com 160 acessos simultâneos, sem GPU. |
-| RNF04 | Geração na GPU NVIDIA quando há. Sem GPU (por exemplo, na VPS), só os jobs que dependem de API, pelo OpenAlex e pelo Gemini, e só quando o admin quiser. |
-| RNF05 | `media/`, `data/` e `cache/` ficam fora do git. Para a VPS vai só a exportação da versão publicada. |
+| RNF04 | Geração na GPU NVIDIA quando há. Sem GPU, os jobs que têm alternativa por API (OpenAlex e Gemini) usam a API, só quando o admin quiser. |
+| RNF05 | `media/`, `data/` e `cache/` ficam fora do git. |
 | RNF06 | Componentes do [FUSE UI](https://fuseui.overclk.tech/llms.txt) como vêm da biblioteca. A animação usa o módulo [Animation](https://fuseui.overclk.tech/animation.md) e respeita [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). |
 | RNF07 | Telas conferidas em 360, 768 e 1280 px, claro e escuro, PT e EN. Nada depende de passar o mouse. |
 | RNF08 | A parte pública não tem login, cookies de rastreamento nem log de acesso. Senhas com argon2. As respostas do questionário não saem da instância local nem vão para APIs externas. |

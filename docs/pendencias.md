@@ -39,7 +39,7 @@ Atualizado em 2026-12-01 (quarta revisão).
   - FUSE primeiro, sem React; Cytoscape.js para a rede (D54);
   - login com sessão no banco, sem framework (D55);
   - PDFs conferidos pelo MD5 do TEDE (D58);
-  - VPS só com a versão publicada, com worker de API opcional (D59);
+  - servidor público fora do escopo, configurado pelo Luiz (D73);
   - questionário feito aqui e painel testado com dados fictícios fora do git (D60);
   - animação com os presets do FUSE e `v-in-view`, sem contagem animada e respeitando o movimento reduzido;
   - protótipo com os dados do Artigo 2 na etapa 2.
