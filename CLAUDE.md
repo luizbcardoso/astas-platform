@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Contexto do ASTAS Platform. Leia nesta ordem: `README.md`, `docs/01_requisitos.md`, `docs/02_arquitetura.md`, `docs/03_metodo.md`, `docs/04_interface.md`, `docs/06_backlog.md`, `docs/decisoes.md` e `docs/pendencias.md`. Ao conferir um item de `pendencias.md`, registre o resultado e tire o item da lista.
+Contexto do ASTAS Platform. Leia nesta ordem: `README.md`, `docs/01_requisitos.md`, `docs/02_arquitetura.md`, `docs/03_metodo.md`, `docs/04_interface.md`, `docs/06_backlog.md`, `docs/07_fluxo.md`, `docs/decisoes.md` e `docs/pendencias.md`. Ao conferir um item de `pendencias.md`, registre o resultado e tire o item da lista.
 
 ## Fase atual
 

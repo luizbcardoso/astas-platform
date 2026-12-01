@@ -33,6 +33,7 @@ flowchart LR
 | [04_interface.md](docs/04_interface.md) | Tema, idiomas e celular |
 | [05_ambiente.md](docs/05_ambiente.md) | Máquina, GPU e serviços |
 | [06_backlog.md](docs/06_backlog.md) | Fases, etapas, tarefas e critérios de pronto |
+| [07_fluxo.md](docs/07_fluxo.md) | Checklist do fluxo inteiro, com os portões entre as fases |
 | [decisoes.md](docs/decisoes.md) | Decisões e motivos |
 | [pendencias.md](docs/pendencias.md) | O que está decidido, o que falta conferir e o que se mede na execução |
 | [questionario.md](docs/questionario.md) | Formulário pronto para o Google Forms e livro de códigos |

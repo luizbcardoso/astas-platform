@@ -12,6 +12,8 @@
 
 ## Etapas e tarefas
 
+O fluxo inteiro, com os portões entre as fases, está em `07_fluxo.md`.
+
 Cada tarefa só fica pronta com a evidência indicada. Ao fim de cada etapa, um documento `docs/etapaN.md` registra versões, números, o que deu certo e o que falhou.
 
 ### Etapa 0 e 1. Planejamento: concluídas
@@ -114,6 +116,7 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E9-01 | Relatório exportável (RF-A12) | relatório do PPGNano |
 | E9-02 | Publicar, despublicar, voltar e congelar (RF-A15) | testes |
 | E9-03 | Exportação para uma instância sem GPU | renderização igual |
+| E9-04 | Implantação na VPS em astas.overclk.tech, substituindo o `astas-interface` (D08), **antes da coleta**; conferir que nem o servidor nem o túnel ou proxy guardam log de acesso | URL pública com capturas e carga; configuração de log registrada |
 
 ### Etapa 10. Dashboard
 
@@ -137,7 +140,7 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E11-02b | Dados fictícios no formato do Forms, gerados na hora para mostrar o painel no admin e depois apagados; nem os dados nem o gerador entram no git | painel revisado pelo Luiz |
 | E11-02c | CSV real exportado do Forms importado e calculado na hora | resultado igual ao conferido à mão numa amostra |
 | E11-03 | Piloto e ajustes | registro do piloto |
-| E11-04 | Congelamento e links (depois do parecer) | `frozen_at` preenchido; códigos iguais no formulário e na dashboard |
+| E11-04 | Congelamento e links (depois do parecer e do E9-04): versão congelada, `pg_dump` guardado com o manifesto, T01…Tn no formulário, TCLE aprovado, link no admin, resposta de teste lida e apagada | `frozen_at` preenchido; códigos iguais no formulário e na dashboard |
 
 ### Etapa 12. Publicação do repositório
 
@@ -145,4 +148,4 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 |---|---|---|
 | E12-01 | README com tutorial do zero | seguido numa pasta limpa |
 | E12-02 | CONTRIBUTING e licença | arquivos presentes |
-| E12-03 | Implantação na VPS | URL pública |
+| E12-03 | Tutorial de implantação conferido contra a VPS em uso | tutorial seguido |
