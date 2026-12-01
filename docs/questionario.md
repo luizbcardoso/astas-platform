@@ -10,6 +10,8 @@ Data: 2026-12-01. Montado a partir de `03_metodo.md` (D64, D66).
 3. O retorno dos dois volta para o Claude, que fecha a versão final.
 4. O formulário só é enviado depois da aprovação do CEP.
 
+**Dois caminhos de entrada:** quem recebe o link do formulário é levado à dashboard na seção 2. Quem chega primeiro pela dashboard encontra o convite "Avaliar o sistema" no topo, no rodapé, no fim de cada tópico e no fim da busca, sem janela que interrompa (`04_interface.md`). Os dois caminhos levam ao mesmo formulário, que começa pelo consentimento.
+
 **Configuração do formulário:**
 - não coletar e-mail;
 - não limitar a uma resposta, o que exigiria login;
@@ -55,7 +57,7 @@ Texto: Abra **https://astas.overclk.tech/dashboard/ppgnano** no celular ou no co
 
 | Código | Pergunta | Tipo | Opções |
 |---|---|---|---|
-| T0 | Qual tópico mais se aproxima da sua área de pesquisa ou de uma área que você conhece? | Múltipla escolha, com "Ir para a seção com base na resposta" | Opções 1 a 10 → seção 3 · Última opção → seção 4 |
+| T0 | Qual tópico mais se aproxima da sua área de pesquisa ou de uma área que você conhece? | Múltipla escolha, com "Ir para a seção com base na resposta" | Tópicos T01…Tn → seção 3 · Última opção → seção 4 |
 
 As opções de T0 são os tópicos da versão congelada, no formato "T01: rótulo", copiados da página Tópicos no dia do congelamento. A última opção é "Ainda não tenho área definida / prefiro avaliar o conjunto".
 
@@ -100,9 +102,9 @@ As opções de T0 são os tópicos da versão congelada, no formato "T01: rótul
 - [ ] Conferir as ramificações: C0 "Não" encerra; a última opção de T0 pula para a seção 4.
 - [ ] Teste do Luiz e do orientador, num celular real e num computador; conferir que nenhuma pergunta precisa de rolagem para o lado; retorno repassado ao Claude.
 - [ ] Enviar uma resposta de teste, baixar o CSV (Respostas → Mais → Baixar respostas (.csv)), conferir as colunas e apagar a resposta de teste.
-- [ ] Colar o link do formulário no admin (RF-D10), para o botão "Responder questionário" aparecer.
+- [ ] Colar o link do formulário no admin (RF-D09), para o botão "Avaliar o sistema" e os convites aparecerem na dashboard.
 
-## Livro de códigos (para o painel, D66)
+## Livro de códigos (para o painel, D66; em `config/questionario.yaml`)
 
 | Coluna do CSV (texto da pergunta) | Item | Valores |
 |---|---|---|

@@ -1,0 +1,30 @@
+# Codebook of the Google Forms questionnaire (D64, D66; text in docs/questionario.md).
+# Columns of the exported CSV are matched by the exact question text, never by position.
+# Update the texts here whenever the form changes; an unknown column is a readable error.
+scale:
+  "Discordo totalmente": 1
+  "Discordo": 2
+  "Nem concordo nem discordo": 3
+  "Concordo": 4
+  "Concordo totalmente": 5
+dont_know: "Não sei avaliar"   # counted apart, missing in the median
+timestamp: "Carimbo de data/hora"
+items:
+  - {code: consent, text: "Li o termo e concordo em participar", type: choice, values: ["Sim, concordo", "Não concordo"]}
+  - {code: role, text: "Qual é a sua relação com o PPGNano?", type: choice,
+     values: ["Discente de mestrado", "Discente de doutorado", "Egresso(a)", "Docente do programa", "Docente externo(a)", "Coordenação ou gestão"],
+     report_together: {"Coordenação ou gestão": "Docente do programa"}}   # small group, never shown alone
+  - {code: training_area, text: "Qual é a sua área de formação?", type: choice, values_from: config/areas_formacao.yaml}
+  - {code: topic, text: "Qual tópico mais se aproxima da sua área de pesquisa ou de uma área que você conhece?", type: topic,
+     none_value: "Ainda não tenho área definida / prefiro avaliar o conjunto"}   # options "T01: rótulo" filled at freeze
+  - {code: T1, text: "O tópico representa bem essa área de pesquisa.", type: scale, block: topic}
+  - {code: T2, text: "O nome do tópico descreve bem o tema.", type: scale, block: topic}
+  - {code: T3, text: "Os trabalhos listados no tópico pertencem a ele.", type: scale, block: topic}
+  - {code: T4, text: "A ligação do tópico com a literatura mundial (seção Mundo) faz sentido.", type: scale, block: topic}
+  - {code: G1, text: "Os tópicos, juntos, representam a produção do programa.", type: scale, block: overall}
+  - {code: G2, text: "Não falta nenhum tema importante do programa.", type: scale, block: overall}
+  - {code: G3, text: "O sistema ajuda a entender as linhas de pesquisa do programa.", type: scale, block: overall}
+  - {code: S1, text: "Os ODS marcados nos trabalhos que vi fazem sentido.", type: scale, block: sdg}
+  - {code: S2, text: "Os ODS ajudam a ver a contribuição do programa.", type: scale, block: sdg}
+  - {code: comment, text: "Quer comentar algo? Sugestões, temas que faltaram, dificuldades ou o que achou do sistema.", type: text}
+minimum_group_size: 3

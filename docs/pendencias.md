@@ -74,6 +74,7 @@ Conferidos depois, no mesmo dia:
 
 Conferidos em 2026-12-01:
 - extração e versões dos 244 trabalhos (D70, D71, `guias/extracao_pdf/`);
+- revisão geral: telas do admin descritas, convite ao questionário sem interromper, filtro por ODS, `config/sdgs.yaml` e `config/questionario.yaml` criados;
 - Docling na GPU dentro do Docker (D69);
 - endereço final astas.overclk.tech (D67);
 - origem do "acerta 7 em 10" dos ODS: gabarito de dois LLMs em 2.000 trabalhos gerais, mais a avaliação humana do Aurora survey (`notas/ods.md`);

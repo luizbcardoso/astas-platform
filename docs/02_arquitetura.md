@@ -57,7 +57,7 @@ classDiagram
 | `OpenAlexTopic` | `id` (id do OpenAlex), `level` (domain, field, subfield, topic), `name`, `parent_id` | A hierarquia do OpenAlex numa tabela só |
 | `PaperOpenAlexTopic` | `paper_id`, `openalex_topic_id`, `rank` (1 a 3), `score`, `source` (local, api) | Como no OpenAlex: o rank 1 é o tópico principal |
 | `Snapshot` | `program_id`, `run_id`, `version`, `status` (draft, published, archived), `published_at`, `frozen_at` | `frozen_at` preenchido impede mudar a versão durante a coleta |
-| `Sdg` | `id` (1 a 17), `name` (jsonb pt/en) | Os 17 ODS |
+| `Sdg` | `id` (1 a 17), `name` (jsonb pt/en), `color` | Os 17 ODS, carregados de `config/sdgs.yaml` (nomes do Ipea e do OpenAlex, cores oficiais) |
 | `PaperSdg` | `paper_id`, `sdg_id`, `score`, `source` (local, api) | Todos os 17 scores ficam guardados; a marcação usa o corte de 0,4 |
 | `User` | `email`, `password_hash`, `last_login_at` | Criado na tela de configuração da primeira visita. Hash Argon2id ([RFC 9106](https://www.rfc-editor.org/rfc/rfc9106); parâmetros mínimos do [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html): 19 MiB, t=2, p=1), com [argon2-cffi](https://argon2-cffi.readthedocs.io/) |
 

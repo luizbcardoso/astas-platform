@@ -132,8 +132,8 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 
 | ID | Tarefa | Evidência |
 |---|---|---|
-| E11-01 | Elaborar o questionário a partir de `03_metodo.md`, no formato do Google Forms (seções 0 a 6, grade com "Não sei avaliar") | questionário revisado; cerca de 5 minutos no piloto |
-| E11-02 | Painel qualitativo (RF-A16), que lê o CSV no formato que o Forms exporta: mediana, intervalo interquartil, parte de concordância, "Não sei" à parte e barras divergentes por item, tópico e perfil | testes de cálculo com valores conhecidos |
+| E11-01 | Montar no Google Forms o rascunho de `questionario.md` (uma pergunta de múltipla escolha por afirmação, com "Não sei avaliar"); teste do Luiz e do orientador e ajustes | questionário revisado; cerca de 5 minutos no teste |
+| E11-02 | Painel qualitativo (RF-A16), que lê o CSV do Forms pelo livro de códigos `config/questionario.yaml` (D66): mediana, intervalo interquartil, parte de concordância, "Não sei" à parte e barras divergentes por item, tópico e perfil | testes de cálculo com valores conhecidos |
 | E11-02b | Dados fictícios no formato do Forms, gerados na hora para mostrar o painel no admin e depois apagados; nem os dados nem o gerador entram no git | painel revisado pelo Luiz |
 | E11-02c | CSV real exportado do Forms importado e calculado na hora | resultado igual ao conferido à mão numa amostra |
 | E11-03 | Piloto e ajustes | registro do piloto |

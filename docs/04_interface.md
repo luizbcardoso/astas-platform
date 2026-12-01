@@ -171,6 +171,12 @@ Quatro seções, iguais no celular e no computador:
 
 "Como foi feito" (método, limites e créditos) e "Avaliar o sistema" (o questionário, quando houver link) ficam no topo e no rodapé.
 
+**Questionário sem interromper:**
+- a pessoa encontra o convite no caminho natural de uso, sem janela que se abre sozinha, sem aviso que bloqueia a tela e sem contagem de visitas;
+- além do topo e do rodapé, há um cartão discreto no fim de cada página de tópico ("Este tópico representa a sua área? Avalie o sistema") e no fim dos resultados da busca;
+- o botão abre o formulário numa nova aba, e o texto vem dos arquivos de tradução;
+- sem link no admin, nada disso aparece (RF-D09).
+
 ## Páginas
 
 ### Início
@@ -202,13 +208,15 @@ Quatro seções, iguais no celular e no computador:
   - aviso de cobertura.
 - **Trabalhos do tópico:** lista de cartões com [Pagination](https://fuseui.overclk.tech/components/pagination.md).
 - **Na literatura mundial:** até 5 artigos (título, ano, link).
+- **Convite ao questionário:** cartão discreto no fim da página, quando houver link.
 
 ### Trabalhos
 - **Busca no topo** ([Input](https://fuseui.overclk.tech/components/input.md) ou [Command](https://fuseui.overclk.tech/components/command.md)), sem diferenciar acentos.
 - **Filtros** ([Filter Bar](https://fuseui.overclk.tech/blocks/filter-bar.md)):
   - ano ([Slider](https://fuseui.overclk.tech/components/slider.md) de intervalo);
   - tipo;
-  - tópico.
+  - tópico;
+  - ODS.
 
   No celular, os filtros abrem num [Sheet](https://fuseui.overclk.tech/components/sheet.md).
 - **Resultado em cartões:** título, autor, ano e tópico principal. Sem resultado, [Empty State](https://fuseui.overclk.tech/components/empty-state.md).
@@ -233,6 +241,24 @@ Quatro seções, iguais no celular e no computador:
 ### Como foi feito
 - **Conteúdo:** o que significa o nome ASTAS, os ODS com que o ASTAS contribui (9.5, 16.10 e 4; `notas/ods.md`), de onde vêm os dados, como os tópicos foram encontrados (em linguagem simples), as 3 ou 4 métricas principais com explicação, os limites e os créditos.
 - **Forma:** perguntas e respostas em [Accordion](https://fuseui.overclk.tech/components/accordion.md) ou [FAQ Section](https://fuseui.overclk.tech/blocks/faq-section.md), e os logos no rodapé com [Site Footer](https://fuseui.overclk.tech/blocks/site-footer.md).
+
+## Admin (`/admin`)
+
+A mesma base do FUSE, para uso no computador. Cada botão de ação dispara um job (RF-A13), que mostra o andamento, o log e o tempo e pode ser cancelado.
+
+| Tela | O que faz | Requisitos |
+|---|---|---|
+| Programas | Escolhe quais processar e publicar; endereço do OAI-PMH com teste; link do questionário | RF-A02 |
+| Coleta | **Atualizar** (incremental, `from=`) ou **Coletar tudo de novo**; novos, alterados e iguais | RF-A03 |
+| Limpeza e revisão | **Limpar de novo** refaz as regras e confere os PDFs pelo MD5; fila de revisão (programa × coleção, pesquisadores duplicados, versões a conferir) | RF-A04, RF-A05, RF-A14, D58, D71 |
+| Textos | Extração em camadas e tradução do que falta; trabalhos com seção omitida ou fora da faixa | RF-A05, D70 |
+| Modelagem | Configura e roda uma execução (modelo, entrada, K, sementes); compara execuções pelas métricas e define a padrão | RF-A06, RF-A11 |
+| Rótulos e facetas | Gera, revisa e edita os rótulos PT/EN e as facetas | RF-A07 |
+| OpenAlex e ODS | Classificação, cruzamento, tendências, literatura relacionada e ODS | RF-A08 a A10, RF-A17 |
+| Relatórios | Relatório por execução e por programa, exportável | RF-A12 |
+| Publicação | Publicar, despublicar, voltar, congelar e exportar para a VPS | RF-A15 |
+| Questionário | Importa o CSV do Forms e mostra a análise (só na instância local) | RF-A16 |
+| Jobs | Fila, histórico e logs | RF-A13 |
 
 ## Componentes FUSE por necessidade
 
