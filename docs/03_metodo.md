@@ -41,6 +41,10 @@ flowchart LR
 - **Tendência:** a participação anual da pegada no total de publicações (mundo e Brasil), comparada com a evolução local.
 - **Ausência:** períodos com poucos registros mundiais e o programa ativo no tema. É um indício e nunca uma prova (`notas/openalex_ausencia.md`).
 
+## Resumo em inglês para os classificadores
+
+O classificador de tópicos e o de ODS do OpenAlex usam título e resumo em inglês. O trabalho sem resumo em inglês do autor usa a tradução por IA, marcada em `Paper.provenance`, e as análises são repetidas sem esses trabalhos, para mostrar o efeito.
+
 ## ODS (RF-A17)
 
 Os ODS vêm junto com a classificação do OpenAlex. O modelo é o [classificador aberto do OpenAlex](https://github.com/ourresearch/openalex-sdgs), rodado localmente com o limiar padrão de 0,4. Os testes são os mesmos dos outros algoritmos:

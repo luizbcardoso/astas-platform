@@ -32,7 +32,9 @@ Os dois caminhos levam ao mesmo formulário, que começa pelo consentimento.
 - não limitar a uma resposta, porque isso exigiria login;
 - só o consentimento é obrigatório; todas as outras perguntas são opcionais;
 - cada afirmação é uma pergunta de **Múltipla escolha** separada, e não uma grade. No celular, uma grade de 6 colunas pode exigir rolagem para o lado ([guia](https://www.pipiform.com/blog/google-forms-multiple-choice-grid-iphone/));
-- depois que a coleta abrir, **não editar o texto das perguntas**: a leitura do CSV depende dele.
+- depois que a coleta abrir, **não editar o texto das perguntas**: a leitura do CSV depende dele;
+- o texto marcado como *Ajuda* vai no campo de descrição da pergunta, e não no título: o CSV usa só o título;
+- o formulário é só em português, porque os participantes são do PPGNano.
 
 **Escala de todas as afirmações**, sempre nesta ordem:
 1. Discordo totalmente

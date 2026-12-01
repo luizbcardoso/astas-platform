@@ -245,7 +245,7 @@ Quatro seções, iguais no celular e no computador:
   - autor e orientador, com o coorientador só quando houver, e data de defesa, numa [Description List](https://fuseui.overclk.tech/components/description-list.md).
 - **Palavras-chave** em Badges.
 - **Resumo** recolhido em [Collapsible](https://fuseui.overclk.tech/components/collapsible.md), com "ler mais".
-- **Botões:** abrir no TEDE e PDF.
+- **Botões:** abrir no TEDE e PDF, ambos com link para o TEDE (o ASTAS não serve os PDFs). Em trabalho com a versão completa sob embargo, o botão de PDF leva à página do trabalho no TEDE.
 - **Tópicos deste trabalho:** Badges com o código e "principal" ou "secundário" (sem decimais), e uma pequena rede com este trabalho no centro e os mais parecidos ao redor, coloridos pelo tópico (D45).
 - **Trabalhos parecidos:** até 5 do programa.
 - **Na literatura mundial:** até 5 artigos do OpenAlex (título, ano, link). São calculados na geração (RF-A09), e a página não chama a API.
