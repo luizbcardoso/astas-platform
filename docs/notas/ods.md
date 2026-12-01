@@ -1,52 +1,120 @@
 # Nota: ODS (RF-A17 e RF-D11)
 
-Data: 2026-11-30. Os ODS acompanham os tópicos na dissertação: cada tópico local ganha o perfil dos Objetivos de Desenvolvimento Sustentável dos seus trabalhos, e cada trabalho mostra os seus ODS na dashboard.
+Data: 2026-12-01. Os ODS são um requisito adicional, feito **depois dos tópicos** (etapa 7b do backlog). O modelo já vem pronto do OpenAlex. O trabalho do ASTAS é **validar** o classificador no domínio do PPGNano e mostrar o resultado. Na dissertação, cada tópico local ganha o perfil dos Objetivos de Desenvolvimento Sustentável dos seus trabalhos.
 
-Os 17 objetivos são os da [Agenda 2030 da ONU](https://sdgs.un.org/goals) ([em português](https://brasil.un.org/pt-br/sdgs); metas adaptadas ao Brasil pelo [Ipea](https://www.ipea.gov.br/ods/)).
+Os 17 objetivos são os da [Agenda 2030 da ONU](https://sdgs.un.org/goals) ([em português](https://brasil.un.org/pt-br/sdgs); metas adaptadas ao Brasil pelo [Ipea](https://www.ipea.gov.br/ods/)). O Brasil adotou ainda um ODS 18, Igualdade Étnico-Racial ([Movimento Nacional ODS](https://movimentoods.org.br/materiais/)). O classificador não cobre o ODS 18, e por isso a dashboard mostra só os 17 da ONU.
 
 ## Como o OpenAlex classifica
 
-- **Classificador:** desde 4 de outubro de 2026, um classificador próprio do OpenAlex, no lugar do Aurora SDG-BERT ([repositório `openalex-sdgs`](https://github.com/ourresearch/openalex-sdgs); [página de ajuda](https://help.openalex.org/data/sdgs/); [anúncio no blog](https://blog.openalex.org/openalexs-sdg-tags-are-now-right-7-times-in-10-up-from-3/)).
+- **Classificador:** desde 4 de outubro de 2026 é um classificador próprio do OpenAlex, que substituiu o Aurora SDG-BERT ([repositório `openalex-sdgs`](https://github.com/ourresearch/openalex-sdgs); [página de ajuda](https://help.openalex.org/data/sdgs/); [anúncio no blog](https://blog.openalex.org/openalexs-sdg-tags-are-now-right-7-times-in-10-up-from-3/)).
 - **Como foi feito:**
-  1. um LLM julgou, objetivo por objetivo, cerca de 200 mil trabalhos;
+  1. um LLM professor (chamado "Jev" no repositório) julgou cerca de 200 mil trabalhos, objetivo por objetivo;
   2. uma camada de 17 linhas × 1.024 pesos aprendeu esses julgamentos;
-  3. a entrada da camada é o vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) (Apache-2.0) sobre `Title: … Abstract: … Venue: …`, cortado em 2.000 caracteres e sem prefixo de instrução.
-- **Licença:** código MIT; dados e pesos CC0.
-- **Resultado publicado (2.000 trabalhos julgados):** F1 de 0,70 contra 0,29 do Aurora, com precisão de 0,68 e revocação de 0,72.
+  3. a entrada da camada é o vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) (Apache-2.0) sobre o texto `Title: … Abstract: … Venue: …`, cortado em 2.000 caracteres e sem prefixo de instrução.
+- **Licença:** o código é MIT; os dados e os pesos são CC0.
 - **Score:** vai de 0 a 1 e mede confiança, não probabilidade. O objetivo é marcado com 0,4 ou mais.
-- **Mudança que importa para o PPGNano:** "um novo dispositivo, material ou método não é, por si só, ODS 9". O ODS 9 continua entre os mais fracos (F1 abaixo de 0,50).
+- **Mudança que importa para o PPGNano:** "um novo dispositivo, material ou método não é, por si só, ODS 9".
 
-## Roda local
+## De onde vem o "acerta 7 em 10"
 
-**Sim.** As teses do TEDE não estão no OpenAlex, mas o classificador roda na máquina:
-- `classifier/embed.py` gera os vetores com os pesos abertos;
-- `classifier/head` aplica a camada.
+A frase é o título do [anúncio no blog](https://blog.openalex.org/openalexs-sdg-tags-are-now-right-7-times-in-10-up-from-3/). Os números estão no [README do repositório](https://github.com/ourresearch/openalex-sdgs) e no [`benchmarks/README.md`](https://github.com/ourresearch/openalex-sdgs/blob/main/benchmarks/README.md). São duas avaliações, e nenhuma foi feita em nanociências.
 
-O modelo de embedding tem 0,6 B de parâmetros e cabe em cerca de 1 GB de GPU, então roda até na CPU.
+### 1. Comitê de LLMs (de onde vem o 0,70)
 
-O próprio repositório avisa que ainda não mediu quanto os vetores locais diferem dos que o OpenAlex calcula em produção. Por isso o ASTAS mede isso: classifica localmente uma amostra de trabalhos do OpenAlex com a pegada do PPGNano e compara com o campo `sustainable_development_goals` que a API devolve.
+- **Amostra:** 2.000 trabalhos sorteados do OpenAlex inteiro, com 37% só com título e 31% em outra língua que não o inglês; dá 34 mil pares trabalho × objetivo.
+- **Gabarito:** feito por LLMs, não por pessoas.
+  - Claude Opus 5.5 e GPT-6.1 Sol julgaram os 17 objetivos de cada trabalho contra o texto das metas da ONU, e o Claude Fable 5.1 desempatou.
+  - Os dois juízes concordaram em 98,9% das decisões.
+  - A rubrica está em `harness/rubric.py`.
 
-**Entrada no ASTAS:**
-- título e resumo em inglês (os da entrada A);
-- o `Venue` vazio ou com o nome do programa, a decidir pela comparação acima.
+| Métrica (limiar 0,4) | Novo (IC 95%) | Aurora |
+|---|---|---|
+| Precisão | 0,681 (0,65–0,71) | 0,29 |
+| Revocação | 0,723 (0,69–0,75) | 0,31 |
+| F1 | 0,702 (0,67–0,73) | 0,29 |
 
-**Conferência:** uma amostra de 30 trabalhos lida por um LLM local e por uma pessoa, com a concordância medida, como nas facetas.
+- **Por objetivo** ([`data/committee/scores_v2.md`](https://github.com/ourresearch/openalex-sdgs/tree/main/data/committee)):
+  - os ODS 9, 10, 12, 14 e 17 ficam com F1 abaixo de 0,50;
+  - o 12 é o segundo mais frequente na amostra de nanopartículas (abaixo);
+  - os ODS 1, 5, 13, 14 e 17 têm menos de 15 "sim" do comitê e intervalos largos.
+
+### 2. Pesquisadores (Aurora survey)
+
+- **Quem julgou:** 244 pesquisadores, entre 2019 e 2020, disseram se cada artigo contribui para um objetivo ([dados no Zenodo](https://doi.org/10.5281/zenodo.3813230), CC BY 4.0).
+- **Resultado:** em 8.767 perguntas com maioria clara, o F1 foi 75,5 para o novo classificador e 63,6 para o Aurora (AUC de 0,748 e 0,607).
+- **Viés:** os artigos saíram das buscas do próprio Aurora, o que favorece o classificador antigo.
+- **Outro protocolo:** pelo de [Kashnitsky et al. (2024)](https://doi.org/10.1162/qss_a_00304), o Aurora fica à frente (61,4 contra 55,5).
+
+### Calibração: o que o limiar 0,4 significa
+
+Fração dos pares que o comitê marcou como "sim", por faixa de score ([`benchmarks/README.md`](https://github.com/ourresearch/openalex-sdgs/blob/main/benchmarks/README.md)):
+
+| Score | 0,4–0,5 | 0,5–0,6 | 0,6–0,7 | 0,7–0,8 | 0,8–0,9 | 0,9–1,0 |
+|---|---|---|---|---|---|---|
+| Acerto | 34% | 45% | 56% | 57% | 71% | 86% |
+
+O selo com score perto de 0,4 erra mais do que acerta. Por isso o limiar que a dashboard usa sai da validação abaixo, e não do padrão.
+
+## Validação no ASTAS (etapa 7b)
+
+O agente reproduz o benchmark deles, mede a diferença da rota local e só então julga o PPGNano. Os números do ASTAS vão lado a lado com os publicados.
+
+| Passo | O quê | Como | Saída |
+|---|---|---|---|
+| V1. Reproduzir | Instalação correta | `python -m classifier.head --check` (refaz os scores com os vetores e pesos publicados) e `python benchmarks/score_committee.py` | F1 0,702 reproduzido |
+| V2. Rota local × OpenAlex | O vetor local é igual ao de produção? O repositório diz que isso ainda não foi medido | Amostra da pegada do PPGNano com resumo no OpenAlex: texto refeito com `classifier/fetch_works.py`, vetor local, scores comparados com `sustainable_development_goals` da API; com `Venue` vazio, com o periódico e com o nome do programa | Concordância por objetivo; escolha do `Venue` |
+| V3. Domínio PPGNano | O classificador acerta em nanociências? | Amostra estratificada por objetivo e faixa de score dos 244 trabalhos, incluindo trabalhos sem nenhum ODS. Julgada pela **mesma rubrica** (`harness/rubric.py`) por um LLM local e por duas pessoas (o Luiz e mais uma), sem ver o score | Precisão, revocação e F1 por objetivo contra o gabarito humano; kappa entre as pessoas e entre pessoa e LLM; comparação com a tabela do comitê |
+| V4. Limiar e exibição | Qual corte e como mostrar | Curva de precisão por faixa de score do V3, comparada com a calibração publicada | Limiar da dashboard; força do selo, se houver |
+| V5. Análise | ODS por tópico e período | Agregação dos 244 trabalhos e comparação com o mundo e o Brasil na pegada | Tabelas e figura para a dissertação |
+
+**Cuidados:**
+- o gabarito do OpenAlex é de LLMs, então o V3 precisa de julgamento humano para não comparar LLM com LLM;
+- os objetivos com poucos casos no PPGNano entram no relatório com o intervalo, sem conclusão;
+- o ODS 9 e o 12 são lidos com atenção especial (fracos no benchmark e prováveis no programa).
 
 ## O que a dashboard mostra (RF-D11)
 
 | Onde | O quê |
 |---|---|
-| Trabalho | Selos com número e nome de cada ODS marcado ([Badge](https://fuseui.overclk.tech/components/badge.md)) |
+| Trabalho | Um selo por ODS marcado, com número e nome |
 | Tópico | Distribuição dos ODS dos trabalhos do tópico ([Bar List](https://fuseui.overclk.tech/charts/bar-list.md)) |
 | Início | Cartão "ODS do programa" com os principais objetivos |
 | Mundo | ODS do programa contra o perfil mundial e brasileiro da pegada (API do OpenAlex, `group_by=sustainable_development_goals.id`) |
-| Como foi feito | Como a marcação é feita e o aviso de que é automática |
+| Como foi feito | Como a marcação é feita, os números da validação (V3) e o aviso de que é automática |
 
-Os ícones e cores oficiais dos ODS só entram depois de lidas as diretrizes de uso da ONU ([material de comunicação](https://www.un.org/sustainabledevelopment/news/communications-material/)). Até lá, os selos levam só o número e o nome.
+## Ícones e cores: regras da ONU
+
+**Fonte:** as [diretrizes de uso do logo, da roda e dos 17 ícones](https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf), versão de setembro de 2023, lidas em 2026-12-01. Os arquivos estão em [Communications materials](https://www.un.org/sustainabledevelopment/news/communications-material/), nas 6 línguas oficiais da ONU. A versão em português está na página [Uso de logomarcas da ONU](https://brasil.un.org/pt-br/80916-uso-de-logomarcas-da-onu), da ONU Brasil (2018).
+
+**O que se aplica ao ASTAS:**
+- **Permissão:** o uso informativo, ilustrativo, não comercial e sem arrecadação "não requer permissão prévia" (seção II.2, p. 4). A dashboard é desse tipo. O uso comercial ou para arrecadar recursos exige pedido.
+- **Ícones:**
+  - podem ser usados juntos ou um a um;
+  - quadrado 1:1;
+  - ícone branco sobre a cor do objetivo ou sobre preto, o que resolve o tema escuro;
+  - versão invertida só sobre fundo branco;
+  - não alterar as cores (p. 40–42).
+- **Cores oficiais** (p. 43 em diante): 1 `#E5243B`, 2 `#DDA63A`, 3 `#4C9F38`, 4 `#C5192D`, 5 `#FF3A21`, 6 `#26BDE2`, 7 `#FCC30B`, 8 `#A21942`, 9 `#FD6925`, 10 `#DD1367`, 11 `#FD9D24`, 12 `#BF8B2E`, 13 `#3F7E44`, 14 `#0A97D9`, 15 `#56C02B`, 16 `#00689D`, 17 `#19486A`.
+- **Proibido:**
+  - juntar a roda ou um ícone ao logo do ASTAS, mesmo o provisório;
+  - sugerir que a ONU endossa o sistema (seção VI);
+  - usar os ícones para autopromoção.
+- **Português:** não é língua oficial da ONU, que "não assume responsabilidade" pela tradução (seção VI). Os ícones em português vêm da ONU Brasil, e não são refeitos aqui.
+
+**Como conferir no E10-08:**
+1. Abrir a versão mais recente das diretrizes na página de Communications materials. Se houver versão mais nova que a de 2023, ler de novo as seções II, VI e a de ícones.
+2. Baixar os ícones oficiais em SVG (inglês) e em português (ONU Brasil), sem editar.
+3. Na captura de cada tema, conferir que:
+   - o ícone está em quadrado 1:1;
+   - as cores batem com a lista acima;
+   - nenhum ícone encosta no logo do ASTAS;
+   - a página "Como foi feito" diz que a marcação é automática e não endossada pela ONU.
+
+**Cores nos gráficos:** a cor oficial identifica o objetivo nos selos. Nos gráficos, a paleta passa antes pelo validador de daltonismo. Vários pares oficiais são próximos (2 e 12, 3 e 15, 6 e 14), e por isso cada barra leva também o número e o nome do objetivo.
 
 ## Primeira olhada (2026-11-30)
 
-Consulta: trabalhos de instituições brasileiras com "nanoparticles" no título, agrupados por ODS na API do OpenAlex. É um indício do perfil da área, e não do PPGNano.
+**Consulta:** trabalhos de instituições brasileiras com "nanoparticles" no título, agrupados por ODS na API do OpenAlex. É um indício do perfil da área, e não do PPGNano.
 
 | ODS | Trabalhos |
 |---|---|
@@ -60,7 +128,7 @@ Consulta: trabalhos de instituições brasileiras com "nanoparticles" no título
 
 ## O ASTAS e os ODS (para a página "Como foi feito" e para o artigo)
 
-Esta é uma justificativa do autor, e não uma classificação automática.
+Esta é uma justificativa do autor, e não uma classificação automática. Na página, entra como texto, sem a roda dos ODS ao lado do logo do ASTAS.
 
 | ODS e meta | Por quê |
 |---|---|

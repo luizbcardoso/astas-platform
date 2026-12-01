@@ -22,7 +22,7 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-A14 | Revisão | Fusão de pesquisadores duplicados e conferência de nomes de programa. |
 | RF-A15 | Publicação | Publicar, despublicar, voltar a uma versão anterior e congelar a versão durante a coleta. Exportar a versão para outra instância. |
 | RF-A16 | Análise qualitativa | Importa o CSV no formato que o Google Forms exporta (piloto ou coleta) e calcula na hora as estatísticas e gráficos de `03_metodo.md`. O texto de resultados é escrito à mão ou rascunhado pelo LLM local. Só existe na instância local. |
-| RF-A17 | ODS | Cada trabalho recebe os Objetivos de Desenvolvimento Sustentável com o [classificador aberto do OpenAlex](https://github.com/ourresearch/openalex-sdgs), rodado na máquina local: o mesmo texto do OpenAlex (título, resumo e local de publicação), vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) e a camada de 17 objetivos. Guarda o `score` de cada objetivo e marca os que passam de 0,4. Agrega por tópico, por período e por programa, e cruza com os tópicos locais (`notas/ods.md`). |
+| RF-A17 | ODS | Cada trabalho recebe os Objetivos de Desenvolvimento Sustentável com o [classificador aberto do OpenAlex](https://github.com/ourresearch/openalex-sdgs), rodado na máquina local: o mesmo texto do OpenAlex (título, resumo e local de publicação), vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) e a camada de 17 objetivos. Guarda o `score` de cada objetivo; o limiar de marcação parte de 0,4 e é fixado pela validação no domínio (V1 a V4 em `notas/ods.md`), feita depois dos tópicos. Agrega por tópico, por período e por programa, e cruza com os tópicos locais (`notas/ods.md`). |
 
 ## Dashboard (`/dashboard/{sigla}`)
 
@@ -38,7 +38,7 @@ Duas visões: o **admin** gera e publica, e a **dashboard** mostra a versão pub
 | RF-D08 | Método | Página curta: significado do nome ASTAS, ODS com que o próprio ASTAS contribui, origem dos dados, modelo, métricas em linguagem simples e limites. |
 | RF-D09 | Questionário | Botão para o formulário, visível só quando o programa tem link. |
 | RF-D10 | Idioma e tema | PT e EN, tema claro e escuro, desenho primeiro para o celular (`04_interface.md`). |
-| RF-D11 | ODS | ODS como selos no trabalho; distribuição dos ODS em cada tópico e no programa, com a evolução por período; aviso de que a marcação é automática. |
+| RF-D11 | ODS | ODS como selos no trabalho, com os ícones oficiais usados como manda a [diretriz da ONU](https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf); distribuição dos ODS em cada tópico e no programa, com a evolução por período; aviso de que a marcação é automática, com os números da validação, e de que não há endosso da ONU. |
 
 ## Não funcionais
 

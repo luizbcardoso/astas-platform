@@ -80,8 +80,12 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - IPEA. **Objetivos de Desenvolvimento Sustentável**: metas brasileiras. Disponível em: https://www.ipea.gov.br/ods/. [conferido 2026-11-30]
 - OPENALEX. **SDGs**. Disponível em: https://help.openalex.org/data/sdgs/. [conferido 2026-11-30]
 - OURRESEARCH. **openalex-sdgs**: how OpenAlex tags works with the UN Sustainable Development Goals. 2026. Disponível em: https://github.com/ourresearch/openalex-sdgs. Código MIT; dados e pesos CC0. Usada em: RF-A17. [conferido 2026-11-30]
-- OPENALEX. OpenAlex's SDG tags are now right 7 times in 10, up from 3. Blog, 2026. Disponível em: https://blog.openalex.org/openalexs-sdg-tags-are-now-right-7-times-in-10-up-from-3/. [conferido 2026-11-30]
-- UNITED NATIONS. **Communications materials** (uso do logo e dos ícones dos ODS). Disponível em: https://www.un.org/sustainabledevelopment/news/communications-material/. [a ler antes de usar os ícones]
+- OPENALEX. OpenAlex's SDG tags are now right 7 times in 10, up from 3. Blog, 2026. Disponível em: https://blog.openalex.org/openalexs-sdg-tags-are-now-right-7-times-in-10-up-from-3/. Origem do "7 em 10"; números em https://github.com/ourresearch/openalex-sdgs/blob/main/benchmarks/README.md. Usada em: etapa 7b. [conferido 2026-12-01]
+- VANDERFEESTEN, M.; SPIELBERG, E.; GUNES, Y. Survey data of "Mapping Research Output to the Sustainable Development Goals (SDGs)". Zenodo, 2020 (doi:10.5281/zenodo.3813230). CC BY 4.0. Avaliação humana do classificador. [conferido 2026-12-01]
+- OSDG; UNDP IICPSD SDG AI LAB; PPMI. OSDG Community Dataset (OSDG-CD). Zenodo, 2022 (doi:10.5281/zenodo.6831287). CC BY 4.0. [conferido 2026-12-01]
+- KASHNITSKY, Y. *et al.* Evaluating approaches to identifying research supporting the United Nations Sustainable Development Goals. **Quantitative Science Studies**, v. 5, n. 2, p. 408-425, 2024 (doi:10.1162/qss_a_00304). [conferido 2026-12-01]
+- UNITED NATIONS. **Guidelines for the use of the SDG logo including the colour wheel, and 17 icons**. Set. 2023. Disponível em: https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf. Arquivos em: https://www.un.org/sustainabledevelopment/news/communications-material/. Usada em: E10-08. [conferido 2026-12-01]
+- ONU BRASIL. **Uso de logomarcas da ONU**. 2018. Disponível em: https://brasil.un.org/pt-br/80916-uso-de-logomarcas-da-onu. Ícones dos ODS em português. [conferido 2026-12-01]
 
 ## Extração de PDF (etapa 4)
 

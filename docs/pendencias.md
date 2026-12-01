@@ -1,6 +1,6 @@
 # Pendências
 
-Atualizado em 2026-11-30 (terceira revisão).
+Atualizado em 2026-12-01 (quarta revisão).
 - **Decidido:** resumo abaixo; o detalhe e o motivo de cada item estão em `decisoes.md`.
 - **A conferir:** itens que precisam ser checados na fonte antes de usar ou citar.
 - **Medido na execução:** decisões que dependem de dados, com o critério já fixado em `03_metodo.md` e `06_backlog.md`.
@@ -22,7 +22,7 @@ Atualizado em 2026-11-30 (terceira revisão).
   - escolha do modelo só por critérios internos; OpenAlex, tendência e questionário são validação externa;
   - LLM local como principal, com API externa como alternativa decidida por calibração;
   - Docling na GPU como extrator padrão;
-  - ODS de cada trabalho pelo classificador aberto do OpenAlex, local (RF-A17);
+  - ODS de cada trabalho pelo classificador aberto do OpenAlex, local, feito depois dos tópicos e validado em 5 passos (RF-A17, D61);
   - GPU com um job por vez e o Ollama descarregado antes (D57);
   - contexto e configuração do LLM decididos por experimento (D53), com a recuperação de trechos como uma das estratégias;
   - sem LangChain e sem ChromaDB.
@@ -72,6 +72,10 @@ Conferidos depois, no mesmo dia:
 - regras de marca da Overclock;
 - repositório remoto (`origin` no GitHub).
 
+Conferidos em 2026-12-01:
+- origem do "acerta 7 em 10" dos ODS: gabarito de dois LLMs em 2.000 trabalhos gerais, mais a avaliação humana do Aurora survey (`notas/ods.md`);
+- diretrizes da ONU para os ícones e as cores dos ODS, versão de 2023 (`notas/ods.md`).
+
 ### Técnico (conferido na implementação)
 
 | Item | Onde é usado |
@@ -81,8 +85,9 @@ Conferidos depois, no mesmo dia:
 | Fixar as versões de cada ferramenta ao instalar, com as tags das imagens `pgvector/pgvector` e CUDA | E2 |
 | Docling e PyTorch `cu130` no mesmo worker, com o log mostrando `cuda` | E4-01 |
 | Classificador de tópicos v2 em 8 bits dentro do container (no Artigo 2 rodou fora dele) | E7-02 |
-| ODS: vetores locais contra os do OpenAlex; texto do `Venue` | E7-07 |
-| Diretrizes da ONU para ícones e cores dos ODS | E10-08 |
+| ODS: rota local contra a API; texto do `Venue` | E7b-02 |
+| ODS: segunda pessoa para julgar a amostra do V3 (quem?) | E7b-03 |
+| Diretrizes da ONU: conferir se há versão mais nova que a de 2023 ao implementar | E10-08 |
 | Siglas e dados dos programas no site da UFN; áreas do edital contra o PDF | E3-02 |
 
 Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial do GLM (decidido junto com o Luiz na hora).
@@ -111,4 +116,5 @@ Critérios em `03_metodo.md` e evidências em `06_backlog.md`:
 - modelo padrão e K;
 - pesos da literatura relacionada;
 - limiar da análise de ausência;
+- limiar dos ODS na dashboard;
 - texto final do questionário (depois do piloto e do parecer do CEP).

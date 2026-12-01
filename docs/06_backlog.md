@@ -94,8 +94,18 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E7-04 | Séries anuais mundo e Brasil | 3 contagens conferidas à mão |
 | E7-05 | Tendência e ausência com sensibilidade | nota atualizada |
 | E7-06 | Fontes sobre a cobertura do OpenAlex | referências conferidas |
-| E7-07 | ODS local (RF-A17): vetores locais contra os do OpenAlex numa amostra da pegada; decisão sobre o `Venue` | concordância dos ODS marcados |
-| E7-08 | ODS dos 244 trabalhos, por tópico e período; amostra de 30 conferida por LLM e por uma pessoa | tabelas; kappa |
+
+### Etapa 7b. ODS (adicional, depois dos tópicos)
+
+O modelo vem pronto do OpenAlex; o trabalho é validar (`notas/ods.md`, RF-A17).
+
+| ID | Tarefa | Evidência |
+|---|---|---|
+| E7b-01 | V1: instalar o `openalex-sdgs` e reproduzir o benchmark do comitê | F1 0,702 reproduzido |
+| E7b-02 | V2: rota local contra a API numa amostra da pegada; decisão sobre o `Venue` | concordância por objetivo |
+| E7b-03 | V3: amostra estratificada dos 244 trabalhos julgada pela rubrica do OpenAlex por um LLM local e por duas pessoas, sem ver o score | precisão, revocação e F1 por objetivo; kappa; comparação com os números publicados |
+| E7b-04 | V4: limiar da dashboard pela precisão por faixa de score | limiar com o motivo |
+| E7b-05 | V5: ODS por tópico e período e comparação com o mundo e o Brasil | tabelas e figura |
 
 ### Etapa 8. Literatura relacionada
 
@@ -124,7 +134,7 @@ Requisitos, arquitetura, método, interface, ambiente, decisões, referências e
 | E10-04 | Busca (RF-D06) | "fulereno" e "fullerene" dão o mesmo resultado |
 | E10-05 | Trabalho, método e botão do questionário (RF-D07 a D09) | capturas |
 | E10-06 | Selos de IA, paleta validada, animação, 240 px | capturas |
-| E10-08 | ODS no trabalho, no tópico, no Início e no Mundo (RF-D11) | capturas |
+| E10-08 | ODS no trabalho, no tópico, no Início e no Mundo (RF-D11), com os ícones oficiais conferidos pelas diretrizes da ONU (`notas/ods.md`) | capturas; lista de conferência dos ícones |
 | E10-07 | Carga | p95 < 1 s com 160 acessos |
 
 ### Etapa 11. Questionário

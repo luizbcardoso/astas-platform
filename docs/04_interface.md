@@ -206,7 +206,7 @@ Quatro seções, iguais no celular e no computador:
 - **Palavras-chave** em Badges.
 - **Resumo** recolhido em [Collapsible](https://fuseui.overclk.tech/components/collapsible.md), com "ler mais".
 - **Botões:** abrir no TEDE e PDF.
-- **ODS:** selos com número e nome de cada objetivo marcado (RF-D11), com o aviso de marcação automática.
+- **ODS:** selos com o ícone oficial, o número e o nome de cada objetivo marcado (RF-D11), com o aviso de marcação automática; regras de uso dos ícones em `notas/ods.md`.
 - **Tópicos deste trabalho:** Badges com o peso e uma pequena rede com este trabalho no centro e os mais parecidos ao redor, coloridos pelo tópico (D45).
 - **Trabalhos parecidos:** até 5 do programa.
 - **Na literatura mundial:** até 5 artigos do OpenAlex (título, ano, link). São calculados na geração (RF-A09), e a página não chama a API.

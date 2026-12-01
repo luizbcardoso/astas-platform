@@ -52,10 +52,12 @@ Acompanha os tópicos na dissertação: cada tópico local ganha o perfil de ODS
   - roda local, na GPU ou mesmo na CPU, porque o modelo de embedding é pequeno;
   - usa título e resumo em inglês, iguais aos da entrada A;
   - o local de publicação fica vazio ou recebe o nome do programa, o que for mais próximo do benchmark (testado).
-- **Confiabilidade:**
-  - o OpenAlex relata F1 de 0,70 contra 0,29 do classificador antigo;
-  - o ODS 9 é dos mais fracos (F1 abaixo de 0,50), e a regra nova diz que "um novo dispositivo, material ou método não é, por si só, ODS 9", o que pesa num programa de nanociências;
-  - por isso, uma amostra de 30 trabalhos é conferida por um LLM local e por uma pessoa, com a concordância medida.
+- **Confiabilidade publicada** ([benchmarks](https://github.com/ourresearch/openalex-sdgs/blob/main/benchmarks/README.md)):
+  - F1 de 0,70 (IC 0,67–0,73) contra 0,29 do classificador antigo, em 2.000 trabalhos sorteados do OpenAlex com gabarito feito por **dois LLMs** (Claude Opus 5.5 e GPT-6.1 Sol);
+  - F1 de 75,5 contra 63,6 em 8.767 julgamentos de 244 pesquisadores ([Aurora survey](https://doi.org/10.5281/zenodo.3813230)), numa amostra que favorece o antigo;
+  - os ODS 9, 10, 12, 14 e 17 ficam abaixo de 0,50, e a regra nova diz que "um novo dispositivo, material ou método não é, por si só, ODS 9";
+  - selos com score entre 0,4 e 0,5 acertam 34% das vezes.
+- **Validação no ASTAS** (etapa 7b, depois dos tópicos): reproduzir o benchmark, medir a rota local contra a API, julgar uma amostra estratificada do PPGNano com a rubrica do OpenAlex por um LLM local e por duas pessoas, e fixar o limiar pela precisão medida (`notas/ods.md`).
 - **Análises:**
   - ODS por tópico local e por período;
   - comparação com o perfil de ODS mundial e brasileiro da pegada de cada tópico (filtro `sustainable_development_goals.id` e `group_by` na API do OpenAlex).
