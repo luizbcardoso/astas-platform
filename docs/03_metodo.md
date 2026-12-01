@@ -43,7 +43,12 @@ flowchart LR
 
 ## Resumo em inglês para os classificadores
 
-O classificador de tópicos e o de ODS do OpenAlex usam título e resumo em inglês. O trabalho sem resumo em inglês do autor usa a tradução por IA, marcada em `Paper.provenance`, e as análises são repetidas sem esses trabalhos, para mostrar o efeito.
+O classificador de tópicos e o de ODS do OpenAlex usam título e resumo em inglês. A fonte, em ordem:
+1. o abstract dos metadados do TEDE;
+2. o abstract do próprio PDF (seção `abstract` da extração, D70);
+3. se o trabalho não tem abstract em lugar nenhum, uma tradução por IA do resumo original em português, marcada como IA em `Paper.provenance` e com o selo na dashboard.
+
+As análises são repetidas sem os trabalhos do item 3, para mostrar o efeito.
 
 ## ODS (RF-A17)
 
@@ -117,7 +122,7 @@ O texto das perguntas, o fluxo e a página do admin estão em `questionario.md`,
 - **Gráfico:** barras empilhadas divergentes, centradas no neutro ([Heiberger e Robbins, 2014](https://doi.org/10.18637/jss.v057.i05)).
 - **Recortes:** por função e por grande área de formação, só descritivos.
 - **Elo com a frente quantitativa:** a mediana humana de cada tópico ao lado das métricas dele, da versão congelada que os participantes viram. O Spearman é calculado só com pelo menos 5 tópicos que tenham 3 avaliações ou mais, e é tratado como exploratório.
-- **Comentários e temas que faltaram:** análise de conteúdo por categorias, feita à mão (Bardin, 2016, ISBN 978-85-62938-04-7; procedimento em [Braun e Clarke, 2006](https://doi.org/10.1191/1478088706qp063oa)).
+- **Comentário final (único campo de texto):** análise de conteúdo por categorias, feita à mão (Bardin, 2016, ISBN 978-85-62938-04-7; procedimento em [Braun e Clarke, 2006](https://doi.org/10.1191/1478088706qp063oa)).
 
 **Privacidade:** nenhuma célula ou cruzamento com menos de 3 respostas é divulgado. A coordenação é somada aos docentes, as áreas de formação são agrupadas em 5, e os comentários são revisados antes de impressos.
 

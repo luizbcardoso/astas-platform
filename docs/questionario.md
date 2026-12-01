@@ -27,6 +27,8 @@ Data: 2026-12-01, revisado na mesma data após a revisão de usabilidade (D64, D
 
 Os dois caminhos levam ao mesmo formulário, que começa pelo consentimento.
 
+**Rápido de propósito:** cerca de 5 minutos. Todas as perguntas são de marcar (escala ou lista), com ramificação por condição, e só a última é de texto, opcional (D76).
+
 **Configuração do formulário:**
 - não coletar e-mail;
 - não limitar a uma resposta, porque isso exigiria login;
@@ -52,9 +54,9 @@ A última opção fica separada do ponto neutro: quem não conhece o assunto, ou
 
 **Título:** Avaliação do ASTAS: tópicos de pesquisa do PPGNano
 
-**Descrição:** Esta pesquisa avalia se o ASTAS, um sistema que organiza automaticamente as teses e dissertações do PPGNano em tópicos, representa bem as áreas de pesquisa do programa. Leva cerca de 10 minutos: alguns para explorar o sistema e cerca de 5 para responder. Não pedimos nome nem e-mail, e todas as perguntas, exceto o consentimento, são opcionais.
+**Descrição:** Esta pesquisa avalia se o ASTAS, um sistema que organiza automaticamente as teses e dissertações do PPGNano em tópicos, representa bem as áreas de pesquisa do programa. Leva cerca de 5 minutos. Não pedimos nome nem e-mail, e todas as perguntas, exceto o consentimento, são opcionais.
 
-**Antes de responder, abra o ASTAS em outra aba: https://astas.overclk.tech/dashboard/ppgnano.** Explore por alguns minutos (use a busca com palavras da sua área, por exemplo "curcumina" ou "nanotubos") e depois volte a esta aba.
+**Antes de responder, abra o ASTAS em outra aba: https://astas.overclk.tech/dashboard/ppgnano.** Use a busca com palavras da sua área (por exemplo, "curcumina" ou "nanotubos") e depois volte a esta aba.
 
 ## Seção 0. Consentimento
 
@@ -100,9 +102,6 @@ As opções de TOP0 são os tópicos da versão congelada, no formato "T01: rót
 | ALL2 | Os tópicos cobrem os temas importantes do programa. |
 | ALL3 | Os tópicos ajudam a entender do que trata a pesquisa do programa. |
 
-| Código | Pergunta | Tipo |
-|---|---|---|
-| ALL2a | Se faltou algum tema, qual? | Resposta curta, opcional |
 
 ## Seção 5. Objetivos de Desenvolvimento Sustentável (ODS)
 
@@ -117,7 +116,7 @@ Texto: Os ODS aparecem como etiquetas coloridas na página de cada trabalho. Se 
 
 | Código | Pergunta | Tipo |
 |---|---|---|
-| F1 | Quer comentar algo? Sugestões, dificuldades ou o que achou dos tópicos. | Parágrafo |
+| F1 | Quer comentar algo? Sugestões, temas que faltaram ou o que achou dos tópicos. | Parágrafo, opcional |
 
 **Mensagem de confirmação:** Obrigado pela participação! Suas respostas não pedem identificação e serão analisadas apenas em conjunto.
 
@@ -142,7 +141,7 @@ Texto: Os ODS aparecem como etiquetas coloridas na página de cada trabalho. Se 
 | P2 | `training_area` | 23 categorias, agrupadas em 5 no relatório |
 | TOP0 | `TOP0` | T01…Tn, ou `none` |
 | TOP1–TOP4, ALL1–ALL3, ODS1–ODS2 | os mesmos códigos | 1 a 5; "Não sei avaliar / não vi" e vazio contam à parte |
-| ALL2a, F1 | `ALL2a`, `comment` | texto |
+| F1 | `comment` | texto |
 
 ## Página do questionário no admin (RF-A16, D74)
 
@@ -175,7 +174,7 @@ Texto: Os ODS aparecem como etiquetas coloridas na página de cada trabalho. Se 
 3. **Por tópico:** uma tabela compacta para TOP1 a TOP4, uma linha por tópico escolhido.
 4. **Por perfil:** as barras da seção 4 separadas por função e por grande área.
 5. **Elo com as métricas** (da versão congelada que os participantes viram): só aparece se pelo menos 5 tópicos tiverem 3 ou mais avaliações. É uma tabela lado a lado (mediana humana e cada métrica do tópico), mais o Spearman com o n e a nota "exploratório, sem teste de significância".
-6. **Temas que faltaram (ALL2a) e comentários (F1):** texto puro, sem formatação (o conteúdo vem de fora). Ficam agrupados por tópico só quando o grupo tem pelo menos 3 respostas; senão, numa lista única.
+6. **Comentários (F1):** texto puro, sem formatação (o conteúdo vem de fora). Ficam agrupados por tópico só quando o grupo tem pelo menos 3 respostas; senão, numa lista única.
 
 **Regras de anonimato:**
 - nenhuma célula, recorte ou cruzamento com menos de 3 respostas aparece; no lugar, aparece "menos de 3";

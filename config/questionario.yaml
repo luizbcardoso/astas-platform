@@ -29,8 +29,7 @@ items:
   - {code: TOP4, text: "Os temas da literatura mundial ligados a este tópico (bloco \"Este tópico no mundo\", na página do tópico) combinam com ele.", type: scale, block: topic}
   - {code: ALL1, text: "Juntos, os tópicos representam bem o que se pesquisa no programa.", type: scale, block: overall}
   - {code: ALL2, text: "Os tópicos cobrem os temas importantes do programa.", type: scale, block: overall}
-  - {code: ALL2a, text: "Se faltou algum tema, qual?", type: text}
   - {code: ALL3, text: "Os tópicos ajudam a entender do que trata a pesquisa do programa.", type: scale, block: overall}
   - {code: ODS1, text: "Nos trabalhos que abri, os ODS marcados combinam com o assunto do trabalho.", type: scale, block: sdg}
   - {code: ODS2, text: "Ver os ODS ajuda a entender como o programa contribui para o desenvolvimento sustentável.", type: scale, block: sdg}
-  - {code: comment, text: "Quer comentar algo? Sugestões, dificuldades ou o que achou dos tópicos.", type: text}
+  - {code: comment, text: "Quer comentar algo? Sugestões, temas que faltaram ou o que achou dos tópicos.", type: text}
