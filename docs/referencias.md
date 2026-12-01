@@ -96,6 +96,8 @@ Nenhuma referência é inventada: quando há dúvida, fica marcada como a confer
 - HEIBERGER, R. M.; ROBBINS, N. B. Design of diverging stacked bar charts for Likert scales and other applications. **Journal of Statistical Software**, v. 57, n. 5, 2014 (doi:10.18637/jss.v057.i05). [conferido 2026-12-01]
 - BARDIN, L. **Análise de conteúdo**. Tradução de Luís Antero Reto e Augusto Pinheiro. São Paulo: Edições 70, 2016. 279 p. ISBN 978-85-62938-04-7 (reimpressão da edição de 2011). [conferido 2026-12-01]
 - BRAUN, V.; CLARKE, V. Using thematic analysis in psychology. **Qualitative Research in Psychology**, v. 3, n. 2, p. 77-101, 2006 (doi:10.1191/1478088706qp063oa). [conferido 2026-12-01]
+- GOOGLE. **View & manage form responses** (download .csv e ligação com o Planilhas). Disponível em: https://support.google.com/docs/answer/139706. [conferido 2026-12-01]
+- GOOGLE. **Forms API: forms.responses**. Disponível em: https://developers.google.com/workspace/forms/api/reference/rest/v1/forms.responses. [conferido 2026-12-01]
 - Exportação das grades do Google Forms (guia não oficial): https://doc2form.dev/blog/multiple-choice-grid-google-forms/. [conferido 2026-12-01]
 
 ## Testes do classificador de ODS (etapa 7)

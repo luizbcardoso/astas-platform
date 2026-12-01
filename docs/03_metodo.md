@@ -101,8 +101,8 @@ Todas as métricas são calculadas no total da execução e por tópico.
 
 **Formato:**
 - Google Forms, sem coletar e-mail nem nome;
-- as afirmações são respondidas numa grade de múltipla escolha com seis colunas: Discordo totalmente, Discordo, Nem concordo nem discordo, Concordo, Concordo totalmente e **Não sei avaliar**;
-- na exportação, cada linha da grade vira uma coluna `Pergunta [linha]` ([guia](https://doc2form.dev/blog/multiple-choice-grid-google-forms/)), o que deixa o CSV fácil de ler;
+- escala de 5 pontos (Discordo totalmente … Concordo totalmente) mais **Não sei avaliar**;
+- o tipo de pergunta do Forms é escolhido no E11-01. A "Escala linear" exporta o número, mas não tem espaço para o "Não sei avaliar". A "Grade de múltipla escolha" e a "Múltipla escolha" aceitam a opção extra e exportam o texto da opção ([guia](https://doc2form.dev/blog/multiple-choice-grid-google-forms/));
 - o "Não sei avaliar" fica separado do ponto neutro: quem não conhece o assunto não é obrigado a escolher o meio da escala, o que misturaria falta de opinião com opinião neutra ([Krosnick et al., 2002](https://doi.org/10.1086/341394)).
 
 | Seção | Perguntas | Tipo |
@@ -111,12 +111,25 @@ Todas as métricas são calculadas no total da execução e por tópico.
 | 1. Perfil | Função no programa: discente de mestrado, discente de doutorado, egresso, docente do programa, docente externo, coordenação ou gestão | múltipla escolha |
 | | Área de formação (`config/areas_formacao.yaml`, mais "Outra") | lista |
 | 2. Área avaliada | Tópico (T01…Tn) mais próximo da sua área de pesquisa ou de uma área que você conhece; ou "Ainda não tenho área definida / prefiro avaliar o conjunto", que pula para a seção 4 | lista |
-| 3. O tópico escolhido | O tópico representa bem essa área. O nome do tópico descreve bem o tema. Os trabalhos do tópico pertencem a ele. O equivalente na literatura mundial faz sentido | grade |
-| 4. O conjunto | Os tópicos, juntos, representam a produção do programa. Não falta nenhum tema importante. O sistema ajuda a entender as linhas do programa | grade |
-| 5. ODS (adicional) | Os ODS marcados nos trabalhos que vi fazem sentido. Os ODS ajudam a ver a contribuição do programa | grade |
+| 3. O tópico escolhido | O tópico representa bem essa área. O nome do tópico descreve bem o tema. Os trabalhos do tópico pertencem a ele. O equivalente na literatura mundial faz sentido | escala |
+| 4. O conjunto | Os tópicos, juntos, representam a produção do programa. Não falta nenhum tema importante. O sistema ajuda a entender as linhas do programa | escala |
+| 5. ODS (adicional) | Os ODS marcados nos trabalhos que vi fazem sentido. Os ODS ajudam a ver a contribuição do programa | escala |
 | 6. Comentário | Comentário livre | texto, opcional |
 
 São 2 perguntas de perfil, 1 de escolha, até 9 afirmações e 1 campo aberto, o que dá cerca de 5 minutos.
+
+**Exportação (D66):**
+- **Como:** ao fim da coleta, desligar "Aceitando respostas" e baixar pelo caminho oficial, Respostas → Mais → **Baixar respostas (.csv)** ([ajuda do Google](https://support.google.com/docs/answer/139706)). Assim o número de respostas exportadas é o número relatado.
+- **Forma do arquivo:** uma linha por pessoa e uma coluna por pergunta, e as linhas de uma grade viram colunas `Pergunta [linha]`.
+- **Ordem:** o CSV não vem ordenado por data, e a ordem não importa para a análise.
+- **Leitura no painel:**
+  - um livro de códigos (`config/questionario.yaml`) liga cada coluna, pelo texto exato da pergunta, a um código de item (por exemplo, `Q3_1`);
+  - também liga cada rótulo da escala a um número de 1 a 5, com "Não sei avaliar" como ausente e contado à parte;
+  - a leitura não depende da posição das colunas;
+  - o arquivo é lido em UTF-8, por causa dos acentos;
+  - uma coluna sem correspondência no livro de códigos gera erro legível;
+  - o arquivo original fica intacto.
+- **Fora:** a API do Forms ([`forms.responses`](https://developers.google.com/workspace/forms/api/reference/rest/v1/forms.responses)) também entrega as respostas, mas exige um projeto no Google Cloud e OAuth. Para uma coleta única, o CSV basta.
 
 **Análise (RF-A16), com os métodos usuais para itens de escala:**
 - **Itens tratados como ordinais:** mediana, intervalo interquartil e parte de "concordo" e "concordo totalmente" por item, sem média ([Jamieson, 2004](https://doi.org/10.1111/j.1365-2929.2004.02012.x); [Sullivan e Artino, 2013](https://doi.org/10.4300/JGME-5-4-18)).

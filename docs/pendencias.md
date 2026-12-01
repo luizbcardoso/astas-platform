@@ -76,7 +76,7 @@ Conferidos em 2026-12-01:
 - origem do "acerta 7 em 10" dos ODS: gabarito de dois LLMs em 2.000 trabalhos gerais, mais a avaliação humana do Aurora survey (`notas/ods.md`);
 - diretrizes da ONU para os ícones e as cores dos ODS, versão de 2023 (`notas/ods.md`); os ícones não serão usados;
 - nomes dos ODS no Ipea e no OpenAlex;
-- exportação das grades do Google Forms (uma coluna por linha);
+- exportação do Google Forms: CSV oficial, lido por um livro de códigos (D66);
 - métodos de análise de itens de escala e referências.
 
 ### Técnico (conferido na implementação)
@@ -106,7 +106,6 @@ Só se a calibração mostrar que o Qwen3 não é confiável: o contexto oficial
 ### Fora do código
 
 - Parecer do CEP (reunião prevista para 15/12), que libera o piloto com participantes e a coleta.
-- Questionário simplificado (D64): sem o SUS e com perguntas diferentes da versão enviada ao CEP. Conferir com o CEP se precisa de emenda ou se basta o ajuste depois do piloto. A coordenação é um grupo pequeno, então os resultados dela saem junto com os dos docentes.
 - Domínio da versão pública (hoje o `astas-interface` está em astas.overclk.tech, D08).
 
 ## Medido na execução
