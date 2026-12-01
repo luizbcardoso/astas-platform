@@ -1,6 +1,6 @@
 """Reference prototype (E4-02 to E4-04): choose the right PDF of each record and cut the sections used as LLM context.
 
-Tested on the 244 PPGNano records of data/seed (guide: docs/guias/extracao_pdf/README.md).
+Tested on the 244 PPGNano records of data/seed (guide: docs/guides/pdf_extraction/README.md).
 Usage: python prototype.py <seed_dir> <output_dir>
 
 Text layers, cheapest first:

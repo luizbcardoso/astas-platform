@@ -1,4 +1,4 @@
-# Codebook of the Google Forms questionnaire (D64, D66, D75). Text source: docs/questionario.md.
+# Codebook of the Google Forms questionnaire (D64, D66, D75). Text source: docs/questionnaire.md.
 # CSV columns are matched by the exact question text, never by position. An unknown column, or an unknown
 # answer value, is a readable error listing what was expected and what was received.
 # Item codes use prefixes (TOP, ALL, ODS) so they do not clash with topic codes (T01) or context strategies (S1).
@@ -19,8 +19,8 @@ items:
      values: ["Discente de mestrado", "Discente de doutorado", "Egresso(a)", "Docente do programa", "Docente de outro programa ou instituição", "Coordenação ou gestão", "Outra relação"],
      report_together: {"Coordenação ou gestão": "Docente do programa"}}
   - {code: training_area, text: "Qual é a sua área de formação?", type: choice,
-     values_from: {file: config/areas_formacao.yaml, program: ppgnano, union: [masters, doctorate], extra: other_option},
-     report_groups_from: {file: config/areas_formacao.yaml, program: ppgnano, key: report_groups}}
+     values_from: {file: config/training_areas.yaml, program: ppgnano, union: [masters, doctorate], extra: other_option},
+     report_groups_from: {file: config/training_areas.yaml, program: ppgnano, key: report_groups}}
   - {code: TOP0, text: "Qual tópico mais se aproxima da sua área de pesquisa ou de uma área que você conhece?", type: topic,
      none_value: "Ainda não tenho área definida / prefiro avaliar o conjunto"}   # options "T01: rótulo", filled at freeze
   - {code: TOP1, text: "Este tópico representa bem a área de pesquisa que você escolheu.", type: scale, block: topic}

@@ -1,46 +1,42 @@
 # ASTAS Platform
 
-**AI-Driven Scientific Trend Analysis System.** Mapeia os tópicos de pesquisa das teses e dissertações de um programa de pós-graduação e os compara com a literatura mundial do OpenAlex.
+**AI-Driven Scientific Trend Analysis System.** Maps the research topics of a graduate program's theses and dissertations and compares them with world literature in OpenAlex.
 
-Versão final do ASTAS, desenvolvido no Programa de Pós-Graduação em Nanociências (PPGNano) da Universidade Franciscana (UFN). Ela substitui três repositórios anteriores, que ficam como registro dos artigos: `astas-minimal` (coleta), `astas-topicmodel` (tópicos e OpenAlex) e `astas-interface` (primeira dashboard).
+Final version of ASTAS, built at the Graduate Program in Nanosciences (PPGNano) of Universidade Franciscana (UFN). It replaces three earlier repositories, kept as the record of the papers: `astas-minimal` (harvest), `astas-topicmodel` (topics and OpenAlex) and `astas-interface` (first dashboard).
 
 ```mermaid
 flowchart LR
-    TEDE[(TEDE)] --> W[Worker: coleta, PDFs, tópicos, OpenAlex]
+    TEDE[(TEDE)] --> W[Worker: harvest, PDFs, topics, OpenAlex, SDGs]
     W --> DB[(PostgreSQL)]
     A[admin] --> DB
-    DB --> P[Versão publicada] --> D[dashboard]
+    DB --> P[Published version] --> D[dashboard]
 ```
 
-- **`/admin`** (com login): configura, processa, avalia e publica.
-- **`/dashboard/{sigla}`** (público, ex.: `/dashboard/ppgnano`): mostra só a versão publicada. Nenhum modelo roda enquanto a página está no ar.
+- **`/admin`** (login): configures, processes, evaluates and publishes.
+- **`/dashboard/{slug}`** (public, e.g. `/dashboard/ppgnano`): shows only the published version. No model runs while the page is served.
 
-## Requisitos para rodar
+## Requirements
 
-| Para | Precisa de |
+| To | You need |
 |---|---|
-| Ver a dashboard | Docker com Compose |
-| Gerar os dados | GPU NVIDIA (recomendado; sem GPU, o classificador usa a API do OpenAlex) e chave gratuita do OpenAlex (séries mundiais e literatura relacionada); chave de um LLM externo só se a calibração pedir (D43) |
-| LLM local | Ollama |
+| View the dashboard | Docker with Compose |
+| Generate the data | NVIDIA GPU (recommended; without a GPU the OpenAlex classifier runs through its API), a free OpenAlex key (world series and related literature), Ollama; an external LLM key only if calibration asks for it (D43) |
 
-## Documentação
+## Documentation
 
-| Arquivo | Conteúdo |
+| File | Content |
 |---|---|
-| [01_requisitos.md](docs/01_requisitos.md) | O que o sistema faz |
-| [02_arquitetura.md](docs/02_arquitetura.md) | Stack, rotas, domínio, armazenamento e implantação |
-| [03_metodo.md](docs/03_metodo.md) | Tópicos, ponte com o OpenAlex e verificação quantitativa e qualitativa |
-| [04_interface.md](docs/04_interface.md) | Tema, idiomas e celular |
-| [05_ambiente.md](docs/05_ambiente.md) | Máquina, GPU e serviços |
-| [06_backlog.md](docs/06_backlog.md) | Fases, etapas, tarefas e critérios de pronto |
-| [07_fluxo.md](docs/07_fluxo.md) | Checklist do fluxo inteiro, com os portões entre as fases |
-| [decisoes.md](docs/decisoes.md) | Decisões e motivos |
-| [pendencias.md](docs/pendencias.md) | O que está decidido, o que falta conferir e o que se mede na execução |
-| [questionario.md](docs/questionario.md) | Formulário pronto para o Google Forms e livro de códigos |
-| [referencias.md](docs/referencias.md) | Fontes |
-| [guias/](docs/guias/) | Guias testados para o agente: Docling no Docker, extração dos PDFs (com código de referência) |
-| [notas/](docs/notas/) | Notas de método para os artigos |
+| [01_requirements.md](docs/01_requirements.md) | What the system does |
+| [02_architecture.md](docs/02_architecture.md) | Stack, routes, data model, storage, tests, environment |
+| [03_method.md](docs/03_method.md) | Topic modeling, OpenAlex bridge, SDGs, quantitative and qualitative verification |
+| [04_interface.md](docs/04_interface.md) | Dashboard and admin design |
+| [05_backlog.md](docs/05_backlog.md) | Phases, stages, tasks, evidence and gates |
+| [decisions.md](docs/decisions.md) | Decisions and reasons |
+| [questionnaire.md](docs/questionnaire.md) | Google Forms questionnaire and the admin report page |
+| [references.md](docs/references.md) | Sources |
+| [guides/](docs/guides/) | Tested guides with reference code (PDF extraction, Docling on Docker) |
+| [notes/](docs/notes/) | Method notes for the papers |
 
-## Créditos
+## Credits
 
-Desenvolvido por Luiz Batista Cardoso · design com [FUSE UI](https://fuseui.overclk.tech/), da Overclock.
+Developed by Luiz Batista Cardoso · design with [FUSE UI](https://fuseui.overclk.tech/) by Overclock.

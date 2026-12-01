@@ -1,4 +1,4 @@
-# The 17 UN Sustainable Development Goals predicted by the OpenAlex classifier (RF-A17, RF-D11).
+# The 17 UN Sustainable Development Goals predicted by the OpenAlex classifier (FR-A17, FR-D11).
 # name_pt: Brazilian adaptation by Ipea, https://www.ipea.gov.br/ods/ (checked 2026-12-01)
 # name_en: as returned by the OpenAlex API, https://api.openalex.org/sdgs (checked 2026-12-01)
 # short_pt / short_en: short label for the tags ("ODS 13 · Clima"); the full name goes in aria-label.
