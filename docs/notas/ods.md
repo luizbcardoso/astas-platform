@@ -7,7 +7,7 @@ Data: 2026-12-01. Os ODS vêm junto com a classificação do OpenAlex (etapa 7),
 - **Classificador:** próprio do OpenAlex desde 4 de outubro de 2026 ([repositório `openalex-sdgs`](https://github.com/ourresearch/openalex-sdgs); [página de ajuda](https://help.openalex.org/data/sdgs/)). O código é MIT; os dados e os pesos são CC0.
 - **Como funciona:**
   - o vetor do [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) sobre o texto `Title: … Abstract: …` (até 2.000 caracteres) passa por uma camada de 17 objetivos;
-  - cada objetivo recebe um score de 0 a 1, e o objetivo é marcado com 0,4 ou mais, o mesmo padrão do OpenAlex;
+  - cada objetivo recebe um score de 0 a 1; as análises usam o corte de 0,4, o padrão do OpenAlex, e a dashboard mostra só a partir de 0,5 (D75), porque entre 0,4 e 0,5 o acerto publicado é de 34%;
   - no ASTAS, o campo `Venue` vai vazio.
 - **Onde roda:** localmente, cabe em cerca de 1 GB de GPU ou roda na CPU.
 - **Objetivos:** só os 17 que o modelo prevê. O ODS 18 brasileiro (Igualdade Étnico-Racial) não é previsto.
@@ -71,7 +71,7 @@ Duas perguntas no bloco de ODS do questionário (`03_metodo.md`), respondidas na
 
 | Onde | O quê |
 |---|---|
-| Trabalho | Etiquetas pequenas no canto superior direito, acima do título, com o número e o nome curto de cada ODS marcado, cada uma na cor do objetivo |
+| Trabalho | Etiquetas logo depois do título ("ODS 13 · Clima"), com o ponto na cor oficial, o nome completo no `aria-label` e, abaixo, "Marcados automaticamente por IA; pode haver erros". Só objetivos com score a partir de 0,5 (D75) |
 | Tópico | Distribuição dos ODS dos trabalhos do tópico ([Bar List](https://fuseui.overclk.tech/charts/bar-list.md)) |
 | Início | Cartão "ODS do programa" |
 | Trabalhos | Filtro por ODS |

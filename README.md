@@ -20,7 +20,7 @@ flowchart LR
 | Para | Precisa de |
 |---|---|
 | Ver a dashboard | Docker com Compose |
-| Gerar os dados | GPU NVIDIA (recomendado) **ou** chaves do OpenAlex e do Gemini |
+| Gerar os dados | GPU NVIDIA (recomendado; sem GPU, o classificador usa a API do OpenAlex) e chave gratuita do OpenAlex (séries mundiais e literatura relacionada); chave de um LLM externo só se a calibração pedir (D43) |
 | LLM local | Ollama |
 
 ## Documentação

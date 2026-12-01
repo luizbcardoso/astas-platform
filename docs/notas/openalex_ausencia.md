@@ -25,4 +25,4 @@ Esse é um argumento a favor do sistema: ele mostra temas em que o programa pode
 
 ## Para o artigo
 
-Pode ser apresentado como uma **capacidade exploratória**: o sistema aponta candidatos a pesquisa precoce, e um especialista confirma ou descarta, por exemplo no questionário ou numa revisão da literatura. O estudo sobre a cobertura do OpenAlex por idioma e tipo de documento deve ser citado. As fontes serão conferidas na etapa 6, antes de entrar no texto.
+Pode ser apresentado como uma **capacidade exploratória**: o sistema aponta candidatos a pesquisa precoce, e um especialista confirma ou descarta, por exemplo no questionário ou numa revisão da literatura. O estudo sobre a cobertura do OpenAlex por idioma e tipo de documento deve ser citado. As fontes serão conferidas na E7-05, antes de entrar no texto.

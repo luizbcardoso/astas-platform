@@ -4,7 +4,7 @@ Do zero até a dissertação, na ordem. Cada fase só começa quando o **portão
 
 Legenda: [x] feito · [ ] a fazer · (L) depende do Luiz.
 
-## 0. Planejamento
+## Passo 0. Planejamento
 
 - [x] Requisitos, arquitetura, método, interface, ambiente e decisões (`01` a `05`, `decisoes.md`)
 - [x] Referências conferidas (`referencias.md`)
@@ -15,9 +15,9 @@ Legenda: [x] feito · [ ] a fazer · (L) depende do Luiz.
 
 **Portão:** plano aprovado pelo Luiz. (L)
 
-## 1. Infraestrutura (E2)
+## Passo 1. Infraestrutura (E2)
 
-- [ ] Estrutura de pastas, Compose com `db`, `api`, `web` e `worker` (perfis `gpu`, `cpu` e `api`), `.env` validado
+- [ ] Estrutura de pastas, Compose com `db`, `api`, `web` e `worker` (perfis `gpu` e `cpu`), `.env` validado
 - [ ] Migrações dos esquemas `work` e `pub`, log comum e fila de jobs
 - [ ] Admin: conta na primeira visita, login com sessão no banco, troca de senha (D55)
 - [ ] O agente instala o FUSE e escolhe os componentes (D68); tema, i18n PT/EN, layout
@@ -26,7 +26,7 @@ Legenda: [x] feito · [ ] a fazer · (L) depende do Luiz.
 
 **Portão:** tudo sobe com `docker compose up`; o protótipo foi aprovado.
 
-## 2. Dados (E3)
+## Passo 2. Dados (E3)
 
 - [ ] Programas e áreas do edital conferidos na fonte (E3-02)
 - [ ] Coleta completa, depois incremental sem novidades (1116 registros)
@@ -36,7 +36,7 @@ Legenda: [x] feito · [ ] a fazer · (L) depende do Luiz.
 
 **Portão:** 1085 trabalhos, 244 no PPGNano, ou a diferença explicada.
 
-## 3. Corpus (E4)
+## Passo 3. Corpus (E4)
 
 - [ ] Versão final de cada trabalho antes de extrair (D71); `versoes.md` reproduzido
 - [ ] Extração em camadas e seções pelo sumário (D70), com testes por grupo do catálogo
@@ -46,7 +46,7 @@ Legenda: [x] feito · [ ] a fazer · (L) depende do Luiz.
 
 **Portão:** introdução e conclusão em pelo menos 242 de 244.
 
-## 4. Modelo (E5)
+## Passo 4. Modelo (E5)
 
 - [ ] NMF K=10 do Artigo 2 reproduzido (linha de base)
 - [ ] Métricas com testes; grade de candidatos
@@ -56,22 +56,22 @@ Legenda: [x] feito · [ ] a fazer · (L) depende do Luiz.
 
 **Portão:** modelo padrão escolhido só por critérios internos, com os números registrados.
 
-## 5. Rótulos e facetas (E6)
+## Passo 5. Rótulos e facetas (E6)
 
 - [ ] Rótulos PT/EN revisados e editáveis (L)
 - [ ] Reatribuição pelos rótulos e facetas com evidência; amostra conferida
 
-## 6. OpenAlex e ODS (E7)
+## Passo 6. OpenAlex e ODS (E7)
 
 - [ ] Taxonomia carregada; classificador local em 8 bits, com a API como alternativa
 - [ ] Cruzamento nos 4 níveis, séries do mundo e do Brasil, tendência e ausência
 - [ ] ODS: conferência dos scores publicados; 3 execuções com média; consistência, cobertura e diversidade; 30 trabalhos julgados por LLM (E7-07 a E7-09)
 
-## 7. Literatura relacionada (E8)
+## Passo 7. Literatura relacionada (E8)
 
 - [ ] Candidatos em cache, pontuação com o motivo, precisão@10 contra as linhas de base
 
-## 8. Relatório, dashboard e publicação (E9, E10)
+## Passo 8. Relatório, dashboard e publicação (E9, E10)
 
 - [ ] Relatório do PPGNano exportável
 - [ ] Dashboard: Início, Tópicos, Trabalhos, Mundo, Trabalho, Como foi feito; ODS em etiquetas; convites ao questionário sem interromper
@@ -80,29 +80,29 @@ Legenda: [x] feito · [ ] a fazer · (L) depende do Luiz.
 
 **Portão:** a dashboard publicada passa nas capturas e na carga. O servidor público fica fora do escopo: o Luiz configura (D73).
 
-## 9. Questionário: página e teste (E11-01 a E11-04)
+## Passo 9. Questionário: página e teste (E11-01 a E11-04)
 
-- [ ] Formulário montado no Google Forms a partir de `questionario.md`, ainda bloqueado
+- [ ] Formulário montado no Google Forms a partir de `questionario.md`, ainda bloqueado (L)
 - [ ] Página do questionário no admin: CSV → gráficos → relatório → PDF pela impressão
 - [ ] O Luiz e o orientador respondem; o agente junta respostas aleatórias num arquivo temporário fora do repositório, gera o PDF e apaga o arquivo (D60, D74) (L)
 - [ ] Ajustes das perguntas (só no `questionario.md` e no `config/questionario.yaml`) e da página
 
 **Portão:** o Luiz e o orientador aprovam o formulário e o relatório. (L)
 
-## 10. Coleta (depois do parecer do CEP)
+## Passo 10. Coleta (depois do parecer do CEP)
 
 - [ ] Parecer aprovado (L)
 - [ ] Versão congelada; T01…Tn no formulário; TCLE aprovado na seção 0; link colado no admin (E11-05)
 - [ ] Link enviado aos participantes (L)
 - [ ] Ao fim: desligar "Aceitando respostas" e baixar o CSV
 
-## 11. Análise e escrita
+## Passo 11. Análise e escrita
 
 - [ ] CSV real lido na página; conferência à mão numa amostra (E11-06)
 - [ ] Relatório em PDF; análise de conteúdo dos comentários, à mão
 - [ ] Resultados nos documentos de etapa e na dissertação (L)
 
-## 12. Repositório público (E12)
+## Passo 12. Repositório público (E12)
 
 - [ ] README com tutorial do zero, seguido numa pasta limpa
 - [ ] CONTRIBUTING e licença MIT

@@ -148,18 +148,31 @@ Encontrados nos 282 PDFs. Os números são os trabalhos (handles) de exemplo.
 - **Versão:** escolher a versão **antes** de extrair, pela regra acima. Guardar o motivo no banco (`PaperFile`) e mostrar os casos de conferência no admin.
 - **Tempo:** a extração roda na CPU, em paralelo por trabalho. Não precisa de GPU nem do Docling.
 - **Proveniência:** guardar a fonte de cada página e de cada seção, para a dissertação e para depurar.
-- **Faixas de tamanho:** usar como teste automático. A amostra de 30 trabalhos (E4-02) é conferida a olho: começo e fim de cada seção.
+- **Faixas de tamanho:** usar como teste automático. A amostra de 30 trabalhos (E4-03) é conferida a olho: começo e fim de cada seção.
 - **Ao portar:** trocar os limites fixos (30 caracteres, 2%, 1% de tinta, 20 ocorrências de LaTeX) por constantes nomeadas e registrar no log quantas páginas caíram em cada camada.
 - **Outros programas:** são outro acervo. Rodar o catálogo de casos de novo antes de confiar nos números.
 - **Limites conhecidos:**
   - "objetivos" só é achado como seção própria em 178 trabalhos; nos outros, fica dentro da introdução, o que não atrapalha;
   - o tipo `results` às vezes pega o "Resultados e discussão" de um artigo dentro da tese.
 
+## Ao portar o protótipo (revisão de engenharia)
+
+O `prototype.py` foi feito para medir, não para produção. Ao portar para o worker:
+- trocar o `redirect_stderr` (global no processo, ruim com threads) por `logging.getLogger("pypdf").setLevel(...)`, e capturar só os erros do pypdf (`pypdf.errors.PdfReadError` e afins), registrando a página;
+- abrir os PDFs com `with pymupdf.open(path) as document:`;
+- zerar o texto das páginas `ocr_needed` e `blank`, para lixo não entrar nas seções;
+- gravar os estados `partial_only` (no trabalho), `omitted` e `out_of_range` (na seção), e a fonte de cada página, em `paper_section` e `PaperFile.page_sources`;
+- ler também o `.pdf.txt` do pacote `TEXT` do TEDE, como conferência;
+- dar nome às constantes (30 caracteres, 2%, 1% de tinta, 30 dpi, 20 acentos de LaTeX nas 30 primeiras páginas, 15% para conferência, janelas de 25, 30 e 6 páginas);
+- abrir arquivos de texto com `encoding="utf-8"`;
+- restringir `NUMBERING` a maiúsculas no início da linha ("2D materials" não é numeração) e `PAGE_NUMBER` a números (o romano sozinho "I" ou "V" pode ser texto), com testes do catálogo;
+- tirar a duplicação entre `cut_sections` e `join_body`;
+- na regra dos 15%, comparar só com os outros arquivos não parciais.
+
 ## Como repetir
 
 ```bash
-python -m venv .venv && .venv/bin/pip install pymupdf pypdf
-.venv/bin/python prototype.py <astas-platform>/data/seed <pasta de saída>
+uv run --with pymupdf==2.2 --with pypdf==7.2.0 python prototype.py <astas-platform>/data/seed <pasta de saída>
 ```
 
 Versões do teste: Python 3.12, PyMuPDF 2.2, pypdf 7.2.0. Máquina: i7-13700 no WSL2. A saída traz `version_decisions.csv` e `extraction.json`.

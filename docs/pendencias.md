@@ -27,9 +27,9 @@ Atualizado em 2026-12-01 (quarta revisão).
   - contexto e configuração do LLM decididos por experimento (D53), com a recuperação de trechos como uma das estratégias;
   - sem LangChain e sem ChromaDB.
 - **Questionário:**
-  - só para validar os tópicos: função, área de formação, um tópico conhecido (ou "sem área definida"), afirmações em grade com "Não sei avaliar", 2 sobre ODS e um comentário livre (D64);
+  - só para validar os tópicos: função, área de formação, um tópico conhecido (ou "sem área definida"), afirmações em perguntas de múltipla escolha separadas, com "Não sei avaliar / não vi", 2 sobre ODS e um comentário livre (D64);
   - áreas de formação tiradas do edital;
-  - análise só na instância local;
+  - CSV lido em memória no admin, sem guardar (D74);
   - fases: exploração (atual) → piloto → congelamento → coleta → análise.
 - **Interface:**
   - 4 seções (Início, Tópicos, Trabalhos, Mundo) com barra inferior no celular;

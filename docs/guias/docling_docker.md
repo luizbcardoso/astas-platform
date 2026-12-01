@@ -1,4 +1,6 @@
-# Guia: Docling na GPU dentro do Docker (E4-01)
+# Guia: Docling na GPU dentro do Docker (referência)
+
+O Docling não é a base da extração (D70, `extracao_pdf/`). Ele fica disponível para tabelas e figuras, se forem necessárias.
 
 Teste de 2026-12-01, feito antes do código da plataforma para deixar o caminho pronto para o agente. **Resultado: funciona.** O Docling usou a GPU dentro do container, sem nenhum ajuste além do descrito aqui.
 
@@ -70,17 +72,17 @@ markdown = converter.convert("trabalho.pdf").document.export_to_markdown()
    - Num dos 3 trabalhos, "1 INTRODUÇÃO" ficou colado no parágrafo, sem `##`.
    - Em outros, legendas ("Figura 6 - …", "Fonte: …") e até uma frase longa viraram título.
    - Também faltou o título da conclusão em 2 dos 3 trabalhos.
-   - Por isso a extração de introdução e conclusão (E4-04) não pode depender só dos `##` do Markdown. Usar também:
+   - Por isso a extração de introdução e conclusão (E4-02) não pode depender só dos `##` do Markdown. Usar também:
      - o **sumário** do próprio trabalho (o Docling o exporta, com as páginas);
      - a busca por títulos numerados no texto (`1 INTRODUÇÃO`, `5 CONCLUSÃO`, `CONSIDERAÇÕES FINAIS`), em português e em inglês, porque há trabalhos escritos em inglês (`1 INTRODUCTION`).
-   - Medir a taxa de acerto na amostra do E4-02.
+   - Medir a taxa de acerto na amostra do E4-03.
 2. **Tabelas grandes:** algumas passam do limite de decodificação. O Docling avisa (`hit the 1024-step decode limit`) e guarda o texto da tabela numa célula só. Para os tópicos isso não atrapalha, e não precisa de correção.
 3. **Modelos:**
    - os modelos (cerca de 9 s para baixar) ficam num volume (`HF_HOME=/cache/hf`), e não dentro da imagem;
    - depois da primeira vez, rodar com `HF_HUB_OFFLINE=1`, que funcionou no teste e evita chamadas à rede.
 4. **Tamanho da imagem:** 10,1 GB, quase tudo do PyTorch com CUDA. Fica só no perfil `gpu` do worker.
 5. **Primeira conversão mais lenta:** carregar os modelos leva alguns segundos. O worker cria o `DocumentConverter` uma vez e o reutiliza no lote inteiro.
-6. **Duas versões do mesmo trabalho:** há PDFs "SemAssinaturas" e "VersaoParcial" (33 parciais em `data/seed/pdf/`). Escolher a versão completa na etapa 3, antes de converter.
+6. **Duas versões do mesmo trabalho:** há PDFs "SemAssinaturas" e "VersaoParcial" (49 PDFs parciais em `data/seed/pdf/`). A versão é escolhida antes de extrair (D71, `extracao_pdf/versoes.md`).
 7. **OCR desligado:** os PDFs do TEDE têm texto. Se algum vier só como imagem, ligar o OCR só para ele, com o RapidOCR na GPU (`docling[onnxruntime]`), como descrito na página oficial.
 
 ## Como repetir

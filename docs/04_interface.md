@@ -5,7 +5,7 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html) com [Vue Router](https:
 ## Como o FUSE funciona
 
 - **Instalação:** [guia oficial](https://fuseui.overclk.tech/getting-started/installation.md).
-  - A CLI `npx @overclock/fuse-ui@latest init` cria o `components.json`, os tokens (`globals.css`), o helper `cn()` e o alias `@`.
+  - A CLI `npx @overclock/fuse-ui@0.8.0 init` (versão fixada) cria o `components.json`, os tokens (`globals.css`), o helper `cn()` e o alias `@`.
   - `add <componente>` copia o código para o projeto; `diff` mostra o que mudou na biblioteca.
   - O pacote do npm é só a CLI ([`@overclock/fuse-ui`](https://www.npmjs.com/package/@overclock/fuse-ui), 0.8.0, MIT, conferido em 2026-11-30). Não existe biblioteca compartilhada em tempo de execução.
 - **Requisitos:**
@@ -19,10 +19,9 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html) com [Vue Router](https:
 - [Theming](https://fuseui.overclk.tech/getting-started/theming.md) por tokens CSS semânticos e [Dark mode](https://fuseui.overclk.tech/getting-started/dark-mode.md) com a classe `.dark` no `<html>`, controlada por `useColorMode`.
 - O [Theme generator](https://fuseui.overclk.tech/theme-generator) confere o contraste nos dois modos.
 - O padrão segue o aparelho, um botão troca, e a escolha fica no `localStorage`.
-- **Cores por categoria, definidas à mão (D63):** cada categoria tem uma cor fixa, gravada num arquivo de configuração. A cor acompanha a categoria em todas as telas, e nunca a posição dela num ranking.
-  - Tópicos: uma cor por código T01…Tn.
-  - Áreas do OpenAlex: uma cor por Domain.
-  - ODS: as cores oficiais de cada objetivo, em etiquetas de texto sem os ícones (`notas/ods.md`).
+- **Cores por categoria, definidas à mão (D75):** cada categoria tem uma cor fixa, em `config/palette.yaml`, criado pelo agente no E2-09 e conferido pelo validador. A cor acompanha a categoria em todas as telas, e nunca a posição dela num ranking.
+  - **Tópicos:** pela grande área (Domain do OpenAlex mais frequente no tópico, RF-D03), com 3 a 4 cores. O código (T01…) vai sempre escrito. Dez cores, uma por tópico, foram testadas na interface antiga e não se distinguiam.
+  - **ODS:** a cor oficial de cada objetivo, como ponto ou borda da etiqueta, com o texto na cor normal (`notas/ods.md`). A cor é decorativa, porque o número vai sempre escrito.
 - **Conferência das cores:**
   - a paleta é validada nos dois temas, quanto a contraste e daltonismo ([WCAG 2.2](https://www.w3.org/TR/WCAG22/));
   - o agente olha as capturas de cada tela e ajusta o que ficar confuso ou ilegível;
@@ -41,20 +40,33 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html) com [Vue Router](https:
 - Troca por `?lang=en` ou pelo botão. O padrão é o idioma do navegador, e na dúvida PT.
 - Datas e números são formatados pelo idioma com [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl).
 - O FUSE não tem sistema de idiomas próprio. O [Date Picker](https://fuseui.overclk.tech/components/date-picker.md) e o [Number Field](https://fuseui.overclk.tech/components/number-field.md) já formatam conforme o idioma.
-- Os nomes de tópicos do OpenAlex existem só em inglês: aparecem como no original, com a tradução marcada.
+- Os nomes de tópicos do OpenAlex existem só em inglês: aparecem como no original, com a tradução marcada, e com `lang="en"` no elemento ([WCAG 3.1.2](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html)). O mesmo vale para resumos e termos em inglês.
+- O `<html lang>` acompanha o idioma escolhido.
 
 ## Layout
 
 | Largura | Navegação | Conteúdo |
 |---|---|---|
-| < 768 px | Barra inferior fixa com as 4 seções ([Button](https://fuseui.overclk.tech/components/button.md) e ícones do FUSE) e topo enxuto | Uma coluna, tabelas como lista de cartões |
+| < 768 px | Barra inferior fixa com as 4 seções ([Button](https://fuseui.overclk.tech/components/button.md) e ícones do FUSE). Topo: símbolo do ASTAS, nome do programa, botão "Avaliar os tópicos" e um botão "Mais" ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) com idioma, tema e "Como foi feito" | Uma coluna, tabelas como lista de cartões. Os logos do programa e da UFN vão no Início e no rodapé |
 | 768 a 1279 px | [Navbar](https://fuseui.overclk.tech/components/navbar.md) | Duas colunas |
 | ≥ 1280 px | [App Shell](https://fuseui.overclk.tech/blocks/app-shell.md) e [Sidebar](https://fuseui.overclk.tech/components/sidebar.md) | [Grid](https://fuseui.overclk.tech/components/grid.md) |
 
 - Celular primeiro, uma ideia por tela, valores escritos nos gráficos.
 - Teste também a 240 px, que é o efeito da fonte grande do Android.
 - Nenhum gráfico captura a rolagem da página.
-- Alvos de toque de 44 px ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)).
+- Alvos de toque de 44 × 44 px no celular ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)), inclusive em Badges clicáveis, paginação, breadcrumb e etiquetas que filtram; conferir nas capturas de 360 e 240 px. No celular, o intervalo de anos usa dois Selects ("De" e "Até") no lugar do Slider.
+- **Acessibilidade da navegação** ([WCAG 2.2](https://www.w3.org/TR/WCAG22/)):
+  - a cada troca de rota, o `document.title` muda e o foco vai para o `<h1>`;
+  - há um link "Pular para o conteúdo";
+  - todo controle tem foco visível;
+  - a barra inferior não cobre o elemento focado: o conteúdo tem margem igual à altura dela mais `env(safe-area-inset-bottom)`.
+- **Estados vazios e de erro**, cada um com texto nos dois idiomas:
+  - trabalho sem ODS: "Nenhum ODS marcado para este trabalho";
+  - trabalho sem resumo: "Resumo não disponível no TEDE";
+  - tópico sem literatura mundial: "Sem artigos do OpenAlex ligados a este tópico";
+  - falha ao carregar: "Não foi possível carregar. Tentar de novo";
+  - rota inexistente: [Error Page](https://fuseui.overclk.tech/blocks/error-page.md);
+  - busca sem resultado: sugere sinônimo ou o termo em inglês, e lembra que "não encontrei" também é uma resposta.
 - **Rede do trabalho:** [Cytoscape.js](https://js.cytoscape.org/) (3.35.0, MIT, sem dependências), só nesse bloco (D45, D54). Detalhe na seção "Rede do trabalho" abaixo.
 - **Barra inferior do celular:** montada com Button do FUSE num contêiner fixo (D46).
 
@@ -97,9 +109,9 @@ O FUSE tem um módulo de [Animation](https://fuseui.overclk.tech/animation.md) c
 
 | Recurso | Como | Uso no ASTAS |
 |---|---|---|
-| Entrada | `animate-fade`, `animate-slide-up`, `animate-zoom`, `animate-blur-up` e outros (18 no total) | Cartões e gráficos ao aparecer |
-| Revelação ao rolar | Diretiva `v-in-view` com o prefixo `in-view:` (`npx @overclock/fuse-ui@latest add in-view`). Toca uma vez; com `.repeat`, toca toda vez | Seções abaixo da dobra |
-| Escalonamento | Não há utilitário próprio: cada item recebe um `motion-delay-{ms}` maior | Grade de cartões de tópicos e os 4 números do Início |
+| Entrada | `animate-fade`, `animate-slide-up`, `animate-zoom`, `animate-blur-up` e outros (18 no total) | Cartões e gráficos ao aparecer. O conteúdo nunca começa com `display: none`: só a opacidade e a posição animam, para leitor de tela, busca na página, impressão e capturas verem tudo |
+| Revelação ao rolar | Diretiva `v-in-view` com o prefixo `in-view:` (`npx @overclock/fuse-ui@0.8.0 add in-view`). Toca uma vez; com `.repeat`, toca toda vez | Seções abaixo da dobra |
+| Escalonamento | Não há utilitário próprio: cada item recebe um `motion-delay-{ms}` maior | Grade de cartões de tópicos, com atraso total abaixo de 300 ms. Sem animação no admin e na impressão |
 | Tempo | `motion-duration-{ms}`, `motion-delay-{ms}`, `motion-ease-out`, `motion-ease-spring` | Padrão curto, entre 150 e 300 ms |
 | Repetir ao filtrar | Trocar a `key` do elemento ou alternar a classe | Gráfico redesenhado ao mudar o filtro |
 | Movimento reduzido | Com [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion), todo preset termina na hora e os loops param; o conteúdo continua aparecendo | Automático |
@@ -140,6 +152,8 @@ O `CurveType.MonotoneX` é a API do [Unovis](https://unovis.dev/), o que indica 
 | Logo da Overclock | Rodapé, junto ao crédito do FUSE UI | `web/public/brand/overclock-{horizontal,vertical}-on-{light,dark}.svg` |
 | ASTAS | Topo: símbolo e nome; no celular e no favicon, só o símbolo | `web/public/brand/astas/astas-{icon,horizontal}-{solid,outline}-on-{light,dark}.svg`, um **marcador provisório** (D51) até o logo feito por um designer |
 
+**Acessibilidade dos logos:** `alt="Programa de Pós-Graduação em Nanociências"`, `alt="Universidade Franciscana"` e `alt="Overclock"`; `alt=""` quando o nome já está escrito ao lado. O logo completo só aparece onde cabe com 200 px; no topo do celular vai só o símbolo do ASTAS.
+
 **Arquivos:**
 - **Originais** (recebidos em 2026-11-30):
   - `ppgnano-*-on-dark.svg`: o logo do PPGNano é todo branco, para fundo escuro;
@@ -168,29 +182,32 @@ Quatro seções, iguais no celular e no computador:
 | **Tópicos** | `/dashboard/{sigla}/topicos` | Quais são os temas e como se relacionam? |
 | **Trabalhos** | `/dashboard/{sigla}/trabalhos` | Onde está o trabalho X ou o tema Y? |
 | **Mundo** | `/dashboard/{sigla}/mundo` | Onde o programa está na literatura mundial? |
+| (Como foi feito) | `/dashboard/{sigla}/metodo` | Como os tópicos foram encontrados e quais os limites? |
 
-"Como foi feito" (método, limites e créditos) e "Avaliar o sistema" (o questionário, quando houver link) ficam no topo e no rodapé.
+"Como foi feito" (`/dashboard/{sigla}/metodo`: método, limites e créditos) e "Avaliar os tópicos (5 min)" (o questionário, quando houver link) ficam no topo e no rodapé.
 
 **Questionário sem interromper:**
 - a pessoa encontra o convite no caminho natural de uso, sem janela que se abre sozinha, sem aviso que bloqueia a tela e sem contagem de visitas;
-- além do topo e do rodapé, há um cartão discreto no fim de cada página de tópico ("Este tópico representa a sua área? Avalie o sistema") e no fim dos resultados da busca;
+- além do topo e do rodapé, há um cartão discreto no fim de cada página de tópico ("Este tópico (T03) é da sua área? Diga o que achou no questionário: escolha T03.") e no fim dos resultados da busca ("Encontrou sua área? Avalie os tópicos no questionário.");
 - o botão abre o formulário numa nova aba, e o texto vem dos arquivos de tradução;
 - sem link no admin, nada disso aparece (RF-D09).
 
 ## Páginas
 
 ### Início
-- **Topo:** logos do programa e da UFN e nome do programa. Quando for o caso, aviso de "não validado" ([Alert](https://fuseui.overclk.tech/components/alert.md)).
+- **Topo:** logos do programa e da UFN e nome do programa. Nos programas ainda não validados com a comunidade (nunca no PPGNano), um aviso neutro ([Alert](https://fuseui.overclk.tech/components/alert.md)).
+- **Busca** com a dica "Digite uma palavra da sua área de pesquisa e veja em quais tópicos ela aparece" (RF-D06).
 - **4 cartões ([Stat Card](https://fuseui.overclk.tech/blocks/stat-card.md)) com entrada escalonada:** trabalhos, dissertações/teses, primeiro e último ano, orientadores.
 - **Gráfico principal:** trabalhos por ano, com filtro por tipo ([Tabs](https://fuseui.overclk.tech/components/tabs.md): todos, mestrado, doutorado), redesenhado com animação.
-- **Tópicos em destaque:** 3 a 4 cartões ([Card](https://fuseui.overclk.tech/components/card.md): código, rótulo, tamanho, Sparkline). Tocar abre o tópico.
-- **"O que mudou":** um cartão com os tópicos que mais cresceram e os que mais caíram entre o primeiro e o último período.
+- **Tópicos em destaque:** 3 a 4 cartões ([Card](https://fuseui.overclk.tech/components/card.md): código em destaque, rótulo, tamanho, Sparkline com o valor inicial e o final escritos). Tocar abre o tópico.
+- **"O que mudou":** os tópicos que mais cresceram e os que mais caíram, pela **parte** dos trabalhos do período (%) no primeiro e no último período, com os dois valores escritos. Contagens brutas enganam, porque os períodos têm tamanhos diferentes.
 - **ODS do programa:** um cartão com os principais objetivos (Bar List).
 
 ### Tópicos
-- **Grade de cartões T01…Tn:** rótulo, tamanho, área e Sparkline, com filtro por área ([Toggle](https://fuseui.overclk.tech/components/toggle.md) ou [Select](https://fuseui.overclk.tech/components/select.md)).
-- **Mapa dos trabalhos:** dispersão 2D colorida por tópico. Tocar num ponto abre o trabalho, e escolher um tópico destaca os pontos dele (ver o limite do Scatter Chart acima).
-- **Matriz tópico × período:** Table com a intensidade mostrando o número de trabalhos.
+- **Busca** no topo, como no Início.
+- **Grade de cartões T01…Tn:** código em destaque, rótulo, tamanho, área e Sparkline com os valores escritos (ou "▲ cresce", "▼ cai"), com filtro por área ([Toggle](https://fuseui.overclk.tech/components/toggle.md) ou [Select](https://fuseui.overclk.tech/components/select.md)).
+- **Mapa dos trabalhos:** dispersão 2D colorida por grande área. Escolher um tópico destaca os pontos dele e mostra a lista dos trabalhos logo abaixo. No celular, o mapa é só ilustração (244 pontos não dão alvos de toque) e a lista é o caminho; o mapa tem `aria-label` que aponta para a lista. Se o Scatter Chart tiver evento de toque, no computador o ponto abre o trabalho.
+- **Matriz tópico × período:** Table com a intensidade e o número escrito. No celular, um cartão por tópico com os períodos numa linha de números.
 
 ### Tópico (`/topicos/T03`)
 - **Cabeçalho:**
@@ -199,11 +216,11 @@ Quatro seções, iguais no celular e no computador:
   - selo "gerado por IA" ([Badge](https://fuseui.overclk.tech/components/badge.md)).
 - **Corpo:**
   - termos principais (Bar List);
-  - evolução no tempo (Line Chart);
-  - facetas mais comuns (nanossistema, aplicação);
+  - evolução no tempo (Line Chart, com os valores inicial e final escritos);
+  - "Do que tratam os trabalhos" (as facetas: material e aplicação);
   - ODS dos trabalhos do tópico (Bar List).
-- **Local × Mundo:**
-  - caminho na taxonomia do OpenAlex (Domain › Field › Subfield › Topic), escrito como Breadcrumb;
+- **Este tópico no mundo:**
+  - caminho na classificação do OpenAlex, escrito como "Grande área › Campo › Subcampo › Tópico", com o nome original em inglês em letra menor;
   - tendência no mundo e no Brasil contra a local;
   - aviso de cobertura.
 - **Trabalhos do tópico:** lista de cartões com [Pagination](https://fuseui.overclk.tech/components/pagination.md).
@@ -221,22 +238,22 @@ Quatro seções, iguais no celular e no computador:
   No celular, os filtros abrem num [Sheet](https://fuseui.overclk.tech/components/sheet.md).
 - **Resultado em cartões:** título, autor, ano e tópico principal. Sem resultado, [Empty State](https://fuseui.overclk.tech/components/empty-state.md).
 
-### Trabalho (`/trabalhos/{handle}`)
-- **ODS:** etiquetas pequenas no canto superior direito, acima do título, com o número e o nome curto, na cor de cada objetivo ([Badge](https://fuseui.overclk.tech/components/badge.md)). Sem ícones (RF-D11, `notas/ods.md`).
+### Trabalho (`/trabalhos/{id}`)
 - **Cabeçalho:**
   - título e tipo (Badge);
+  - **ODS** logo depois do título, numa linha que quebra: etiquetas "ODS 13 · Clima" ([Badge](https://fuseui.overclk.tech/components/badge.md)), com o ponto na cor oficial, o nome curto de `config/sdgs.yaml` e o nome completo no `aria-label`. Abaixo, em letra pequena: "Marcados automaticamente por IA; pode haver erros. Como é feito →". Sem ícones (RF-D11, `notas/ods.md`);
   - autor e orientador, com o coorientador só quando houver, e data de defesa, numa [Description List](https://fuseui.overclk.tech/components/description-list.md).
 - **Palavras-chave** em Badges.
 - **Resumo** recolhido em [Collapsible](https://fuseui.overclk.tech/components/collapsible.md), com "ler mais".
 - **Botões:** abrir no TEDE e PDF.
-- **Tópicos deste trabalho:** Badges com o peso e uma pequena rede com este trabalho no centro e os mais parecidos ao redor, coloridos pelo tópico (D45).
+- **Tópicos deste trabalho:** Badges com o código e "principal" ou "secundário" (sem decimais), e uma pequena rede com este trabalho no centro e os mais parecidos ao redor, coloridos pelo tópico (D45).
 - **Trabalhos parecidos:** até 5 do programa.
 - **Na literatura mundial:** até 5 artigos do OpenAlex (título, ano, link). São calculados na geração (RF-A09), e a página não chama a API.
 
-### Mundo
-- **Distribuição do programa:** por Field e Subfield do OpenAlex (Donut Chart e Bar List).
+### Mundo (título da página: "O programa na literatura mundial")
+- **Distribuição do programa:** por campo e subcampo do OpenAlex (Bar List com os números escritos).
 - **Por tópico:** tendência local contra a mundial e a brasileira, em cartões com Sparkline.
-- **"Poucos registros no mundo":** períodos de ausência, com o aviso de que é um indício e não uma prova.
+- **"Períodos com poucas publicações no mundo":** com o aviso de que é um indício e não uma prova.
 
 ### Como foi feito
 - **Conteúdo:** o que significa o nome ASTAS, os ODS com que o ASTAS contribui (9.5, 16.10 e 4; `notas/ods.md`), de onde vêm os dados, como os tópicos foram encontrados (em linguagem simples), as 3 ou 4 métricas principais com explicação, os limites e os créditos.
