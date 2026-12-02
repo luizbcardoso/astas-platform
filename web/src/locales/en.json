@@ -20,11 +20,11 @@
   },
   "settings": {
     "language": "Language",
-    "switchLanguage": "Português",
-    "switchLanguageLang": "pt-BR",
     "theme": "Theme",
-    "toDark": "Use dark theme",
-    "toLight": "Use light theme"
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "pt": "Português",
+    "en": "English"
   },
   "invite": {
     "full": "Rate the topics (5 min)",

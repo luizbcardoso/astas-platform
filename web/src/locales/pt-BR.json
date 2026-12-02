@@ -20,11 +20,11 @@
   },
   "settings": {
     "language": "Idioma",
-    "switchLanguage": "English",
-    "switchLanguageLang": "en",
     "theme": "Tema",
-    "toDark": "Usar tema escuro",
-    "toLight": "Usar tema claro"
+    "light": "Tema claro",
+    "dark": "Tema escuro",
+    "pt": "Português",
+    "en": "English"
   },
   "invite": {
     "full": "Avaliar os tópicos (5 min)",

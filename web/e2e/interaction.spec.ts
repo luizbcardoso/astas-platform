@@ -54,9 +54,9 @@ test("language and theme switches are remembered", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await prepare(page, "light");
   await page.goto("/dashboard/ppgnano");
-  await page.getByRole("button", { name: "English" }).click();
+  await page.getByLabel("EN, English").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.getByRole("button", { name: "Use dark theme" }).click();
+  await page.getByLabel("Dark theme").click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.goto("/dashboard/ppgnano/mundo");
   await expect(page.locator("main h1")).toHaveText("The program in world literature");
@@ -74,7 +74,7 @@ test("phone: bottom bar navigates and the More sheet holds language, theme and m
   await page.getByRole("button", { name: "Mais" }).click();
   const sheet = page.getByRole("dialog");
   await expect(sheet.getByRole("link", { name: "Como foi feito" })).toBeVisible();
-  await expect(sheet.getByRole("button", { name: "English" })).toBeVisible();
+  await expect(sheet.getByLabel("EN, English")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
   const space = await page.evaluate(() => ({

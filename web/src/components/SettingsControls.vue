@@ -1,49 +1,48 @@
 <script setup lang="ts">
-import { Languages, Moon, Sun } from "@lucide/vue";
+import { Moon, Sun } from "@lucide/vue";
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 import { useColorMode } from "@/composables/useColorMode";
 import { isLanguage, setLanguage } from "@/i18n";
-import { Button } from "@/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/ui/toggle";
 
-defineProps<{ stacked?: boolean }>();
+/** Language and theme as two segmented switches (D91); `stacked` gives them 44 px targets for the phone sheet. */
+const props = defineProps<{ stacked?: boolean }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
-const { isDark, toggle } = useColorMode();
+const { isDark, setTheme } = useColorMode();
 
-const other = computed(() => t("settings.switchLanguageLang"));
+const item = computed(() => (props.stacked ? "min-h-11 min-w-11" : ""));
 
-function switchLanguage() {
-  const language = other.value;
-  if (!isLanguage(language)) return;
-  setLanguage(language);
-  router.replace({ query: { ...route.query, lang: language } });
-}
+const language = computed({
+  get: () => locale.value,
+  set: (value: unknown) => {
+    if (typeof value !== "string" || !isLanguage(value) || value === locale.value) return;
+    setLanguage(value);
+    router.replace({ query: { ...route.query, lang: value } });
+  },
+});
+
+const theme = computed({
+  get: () => (isDark.value ? "dark" : "light"),
+  set: (value: unknown) => {
+    if (value === "light" || value === "dark") setTheme(value);
+  },
+});
 </script>
 
 <template>
-  <div :class="stacked ? 'flex flex-col gap-2' : 'flex items-center gap-1'" role="group" :aria-label="t('a11y.settings')">
-    <Button
-      variant="ghost"
-      size="md"
-      :class="stacked ? 'min-h-11 justify-start' : 'min-h-11 min-w-11'"
-      :lang="other"
-      :icon-leading="Languages"
-      @click="switchLanguage"
-    >
-      {{ t("settings.switchLanguage") }}
-    </Button>
-    <Button
-      variant="ghost"
-      size="md"
-      :class="stacked ? 'min-h-11 justify-start' : 'min-h-11 min-w-11'"
-      :icon-leading="isDark ? Sun : Moon"
-      @click="toggle"
-    >
-      {{ isDark ? t("settings.toLight") : t("settings.toDark") }}
-    </Button>
+  <div :class="stacked ? 'flex flex-wrap items-center gap-3' : 'flex items-center gap-2'" role="group" :aria-label="t('a11y.settings')">
+    <ToggleGroup v-model="language" type="single" variant="segmented" size="sm" :aria-label="t('settings.language')">
+      <ToggleGroupItem value="pt-BR" lang="pt-BR" :aria-label="`PT, ${t('settings.pt')}`" :class="item">PT</ToggleGroupItem>
+      <ToggleGroupItem value="en" lang="en" :aria-label="`EN, ${t('settings.en')}`" :class="item">EN</ToggleGroupItem>
+    </ToggleGroup>
+    <ToggleGroup v-model="theme" type="single" variant="segmented" size="sm" :aria-label="t('settings.theme')">
+      <ToggleGroupItem value="light" :aria-label="t('settings.light')" :class="item"><Sun aria-hidden="true" /></ToggleGroupItem>
+      <ToggleGroupItem value="dark" :aria-label="t('settings.dark')" :class="item"><Moon aria-hidden="true" /></ToggleGroupItem>
+    </ToggleGroup>
   </div>
 </template>

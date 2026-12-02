@@ -7,6 +7,7 @@ import { api, NotFound, type Program } from "@/api";
 import AppFooter from "@/components/AppFooter.vue";
 import BrandLogo from "@/components/BrandLogo.vue";
 import InviteLink from "@/components/InviteLink.vue";
+import ProgramTitle from "@/components/ProgramTitle.vue";
 import SettingsControls from "@/components/SettingsControls.vue";
 import { useMediaQuery } from "@/composables/useMediaQuery";
 import { usePageTitle } from "@/composables/usePageTitle";
@@ -127,6 +128,7 @@ const active = (name: string) => route.name === name;
             />
           </RouterLink>
         </NavbarBrand>
+        <ProgramTitle :program="program" class="px-4" />
         <NavbarNav>
           <NavbarLink v-for="link in allLinks" :key="link.name" as-child :active="active(link.name)">
             <RouterLink :to="to(link.name)">{{ link.label }}</RouterLink>
@@ -149,16 +151,15 @@ const active = (name: string) => route.name === name;
       </Navbar>
 
       <header v-if="isPhone" class="sticky top-0 z-40 flex flex-wrap items-center gap-2 border-b border-border bg-background/95 px-3 py-2 backdrop-blur">
-        <RouterLink :to="to('home')" class="flex min-h-11 min-w-11 items-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+        <RouterLink :to="to('home')" class="flex min-h-11 min-w-11 shrink-0 items-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
           <BrandLogo
-            light="/brand/astas/astas-icon-solid-on-light.svg"
-            dark="/brand/astas/astas-icon-solid-on-dark.svg"
+            light="/brand/astas/astas-horizontal-solid-on-light.svg"
+            dark="/brand/astas/astas-horizontal-solid-on-dark.svg"
             :alt="t('app.name')"
-            :height="28"
-            :width="28"
+            :height="24"
           />
         </RouterLink>
-        <span class="min-w-0 flex-1 truncate text-action-md font-semibold">{{ program?.acronym }}</span>
+        <ProgramTitle :program="program" class="px-1" />
         <InviteLink v-if="program?.survey_url" :href="program.survey_url" short />
         <Sheet v-model:open="moreOpen">
           <SheetTrigger as-child>
@@ -175,7 +176,8 @@ const active = (name: string) => route.name === name;
         </Sheet>
       </header>
 
-      <header v-if="isDesktop && program?.survey_url" class="flex items-center justify-end border-b border-border px-8 py-3">
+      <header v-if="isDesktop" class="flex min-h-[4.25rem] items-center gap-4 border-b border-border px-8 py-3">
+        <ProgramTitle :program="program" />
         <InviteLink v-if="program?.survey_url" :href="program.survey_url" />
       </header>
 

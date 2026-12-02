@@ -30,7 +30,7 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html), [Vue Router](https://r
 
 | Width | Navigation | Content |
 |---|---|---|
-| < 768 px | Fixed bottom bar with the 4 sections ([Button](https://fuseui.overclk.tech/components/button.md), D46). Top: ASTAS mark, program acronym, the invite (short form "Avaliar", same i18n key family; it must fit at 360 and 240 px) and a "Mais" button ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) with language, theme and "Como foi feito" | One column, tables as card lists; UFN logo in the footer, one row (D88) |
+| < 768 px | Fixed bottom bar with the 4 sections ([Button](https://fuseui.overclk.tech/components/button.md), D46). Top: ASTAS logo with its name, the program name centred when it fits (D91), the invite (short form "Avaliar", same i18n key family; it must fit at 360 and 240 px) and a "Mais" button ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) with language and theme as segmented switches (D91) and "Como foi feito" | One column, tables as card lists; UFN logo in the footer, one row (D88) |
 | 768–1279 px | [Navbar](https://fuseui.overclk.tech/components/navbar.md) | Two columns |
 | ≥ 1280 px | [App Shell](https://fuseui.overclk.tech/blocks/app-shell.md) and [Sidebar](https://fuseui.overclk.tech/components/sidebar.md) | [Grid](https://fuseui.overclk.tech/components/grid.md) |
 
