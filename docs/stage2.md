@@ -111,3 +111,30 @@ worker-gpu-1 | {"action": "job.finished", "metric": {"items": 4}, "seconds": 2.0
 ```
 
 **Open:** whether "one job at a time" should cover CPU jobs too (D57 speaks of GPU jobs; FR-A13 says overall). The code follows FR-A13; relaxing it means replacing one index.
+
+## E2-07. Admin access
+
+`api/auth.py`, `api/deps.py`, `api/routes/admin_auth.py`. Routes under `/api/admin`: `GET/POST setup`, `POST login`, and with a session `GET me`, `POST logout`, `POST password`, `POST email`. Errors are codes (`setup_code_invalid`, `invalid_credentials`, `account_locked` with `retry_after`, …) that the web app will translate (NFR10).
+
+- **Setup code:** `ADMIN_SETUP_TOKEN`, or, if empty, a code generated at startup, stored as SHA-256 in `setting` with `INSERT … ON CONFLICT DO NOTHING` (one code per installation, D81) and printed once in the API log; deleted when the account is created. If that log is lost, setting `ADMIN_SETUP_TOKEN` replaces it.
+- **Password:** 12 to 128 characters ([NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) asks to accept at least 64); Argon2id with argon2-cffi's default RFC 9106 low-memory profile (64 MiB, t=3, p=4), above the OWASP minimum ([argon2-cffi API](https://argon2-cffi.readthedocs.io/en/stable/api.html)); rehash on login if parameters change. An unknown e-mail runs the same hash check, so it answers like a wrong password.
+- **Session:** `secrets.token_urlsafe(32)` in `__Host-astas_session` (`Secure`, `HttpOnly`, `SameSite=Strict`, `Path=/`, no `Domain`, 7 days); only the SHA-256 is stored. A new token at every login (the previous one is deleted) and, on password change, every session of the user ends and a new one is issued ([OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#renew-the-session-id-after-any-privilege-level-change)).
+- **CSRF:** state-changing routes require `Origin` equal to `PUBLIC_ORIGIN` ([OWASP CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)); `SameSite=Strict` is the second layer.
+- **Audit:** `audit_event` rows and JSON lines for setup, refused setup, login, lock, password and e-mail change.
+
+**Evidence:** 15 tests in `tests/test_auth.py`: setup only with the right code and only without users (then 410); short password refused; generated code stored as hash and deleted after setup; cookie attributes and Argon2id hash; wrong password and unknown e-mail give the same answer; lock at the 10th error (423, then still locked with the right password, open again after 15 min); new token at every login; expired session refused; 401 without session on every protected route; logout; foreign or missing `Origin` refused; password change (wrong current, short new, old session gone, new password works); e-mail change (normalized, then used to log in); 7-day expiry. 42 tests in total. Through nginx:
+
+```text
+GET  /api/admin/setup                       200 {"required": true}
+GET  /api/admin/me                          401
+POST /api/admin/login (Origin evil.example) 403 {"detail": "origin_not_allowed"}
+POST /api/admin/login (wrong credentials)   401 {"detail": "invalid_credentials"}
+```
+
+nginx logged these four admin requests and none of the public ones (`/api/health`, `/dashboard/ppgnano`).
+
+**To watch:**
+- `__Host-` cookies need a secure context ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)); browsers treat `http://localhost` as one, but opening the admin through a LAN IP over plain HTTP will not keep the session. To confirm with Playwright in E2-10.
+- Starlette warns that its test client with `httpx` is deprecated in favour of `httpx2`; tests still pass, to revisit when FastAPI's docs switch.
+- A `ResourceWarning` about an unclosed psycopg connection appears once during tests; harmless, to trace.
+- With a single admin, an attacker can lock Luiz out for 15 min (accepted, `02_architecture.md`).

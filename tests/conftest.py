@@ -2,6 +2,8 @@
 import os
 
 os.environ["POSTGRES_DB"] = "astas_test"
+os.environ["ADMIN_SETUP_TOKEN"] = "test-setup-code"
+os.environ["PUBLIC_ORIGIN"] = "http://localhost:8080"
 
 from collections.abc import Iterator  # noqa: E402
 
