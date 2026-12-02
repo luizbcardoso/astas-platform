@@ -29,3 +29,21 @@ Source read: `astas-minimal/01_extract.ipynb`, `02_transform.ipynb`, `03_load.ip
 - **Program × collection.** Paper 1 trusted the collection. The platform compares `dc.publisher.program` with the collection's names in `config/programs.yaml` (current and former) and sends disagreements to review (FR-A04).
 - **PDFs.** Paper 1 did not download the files. The platform syncs the ORIGINAL PDFs by MD5 into `media/` (D58), only for programs marked for processing (Luiz, 2026-12-02).
 - **Not ported:** the BDTD comparison (`checks/bdtd_comparison.py`), the EDA and the comparison with the earlier `astas` rules; they belong to Paper 1.
+
+## E3-02. Programs and training areas, with sources
+
+`config/programs.yaml` now carries, per program, the official e-mail (which confirms the acronym), a short description in Portuguese and English, the founding date with what it means, and the sources ([D09](decisions.md)). The UFN program pages render their text by script and return an empty shell to a plain request, so the facts come from UFN documents and news pages that the search engine indexes; each is linked in the file.
+
+| Program | Acronym (e-mail) | Founded | Source |
+|---|---|---|---|
+| PPGNano | ppgnano@ufn.edu.br | 2006 (master's); doctorate 2012 | [20-year workshop news](https://site.ufn.edu.br/pagina/workshop-em-nanociencias-celebra-20-anos-do-ppg-da-ufn-e-reune-pesquisadores-de-cinco-paises), [Institutional Pedagogical Project](https://editora.ufn.edu.br/index.php/1/catalog/download/31/34/158?inline=1) |
+| PPGECIMAT | ppgecimat@ufn.edu.br | March 2004 (professional master's) | [PPI](https://editora.ufn.edu.br/index.php/1/catalog/download/31/34/158?inline=1), [RBPG 2004](https://rbpg.capes.gov.br/rbpg/article/download/26/23/56), [VIDYA v. 34](https://periodicos.ufn.edu.br/index.php/VIDYA/issue/view/9) |
+| PPGCSV | ppgcsv@ufn.edu.br | 2016-03-01 (CAPES 2015-12-11) | [UFN timeline](https://www.ufn.edu.br/site/institucional/linha-do-tempo) |
+| PPGSMI | ppgsmi@ufn.edu.br | 2015-03-26 (CAPES recommendation) | [UFN English page](https://www.ufn.edu.br/site/franciscan-university/education-overview/professional-master-degree-in-mother-and-child-health) |
+| PPGEHL | ppgehl@ufn.edu.br | 2016-03-01 (CAPES 2015-12-11) | [UFN timeline](https://www.ufn.edu.br/site/institucional/linha-do-tempo) |
+
+**Conflicts found:** the PPI's Portuguese text says the Nanosciences master's started in 2013, its English text and the 20-year news say 2006 (2006 kept: the program turns 20 in 2026); a UFN blog post says PPGCSV has CAPES recommendation "since 2017", the timeline gives 2015-12-11 (the timeline kept). English names: PPGNano and PPGSMI use UFN's own English names; the other three are our translations, since no official English name was found.
+
+**Training areas:** `config/training_areas.yaml` was checked against the text of [Edital nº 26/2026](https://www.ufn.edu.br//Arquivos/vue/Edital/34bc79cd-3a3f-40a8-a0e6-51a3ee90054a.pdf), item 1.2 (extracted with pypdf 6.1.3): the master's list (17 areas) and the doctorate list (13 areas) match. The edital writes "Ciências da Computação" in the master's list and "Ciência da Computação" in the doctorate list; the file keeps one spelling.
+
+**What failed:** reading the UFN CMS API behind the program pages was refused by the agent's permission guard, so it was not used.

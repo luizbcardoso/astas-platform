@@ -1,7 +1,8 @@
 # Areas of base training accepted by PPGNano (questionnaire P2, section 1).
 # Source: UFN admission notice, item 1.2 Programa de Pós-graduação em Nanociências,
 # https://www.ufn.edu.br//Arquivos/vue/Edital/34bc79cd-3a3f-40a8-a0e6-51a3ee90054a.pdf
-# Copied on 2026-11-30. The crawler of stage 3 confirms it against the PDF.
+# Copied on 2026-11-30; checked against the text of Edital nº 26/2026 (inscriptions from 2026-11-04), item 1.2, on
+# 2026-12-02 (E3-02): both lists match, with "Ciências da Computação" in the master's list unified below.
 ppgnano:
   source: https://www.ufn.edu.br//Arquivos/vue/Edital/34bc79cd-3a3f-40a8-a0e6-51a3ee90054a.pdf
   masters:
@@ -37,8 +38,8 @@ ppgnano:
     - Química
     - Sistemas de Informação
   other_option: "Outra (áreas afins)"
-  # Spelling unified to "Ciência da Computação" (the master's list said "Ciências"); the stage 3 crawler checks it
-  # against the edital. The form shows the union of both lists, sorted, plus other_option (23 options).
+  # Spelling unified to "Ciência da Computação" (the edital's master's list says "Ciências da Computação", its doctorate
+  # list "Ciência da Computação"). The form shows the union of both lists, sorted, plus other_option (23 options).
   # The report groups them into 5 large areas so that no small group identifies anyone (D75).
   report_groups:
     Saúde: [Biomedicina, Enfermagem, Farmácia, Farmacologia, Ciências Farmacêuticas, Fisioterapia, Medicina, Nutrição, Odontologia, Psicologia, Radiologia, Física Médica, Ciências da Saúde e da Vida]
