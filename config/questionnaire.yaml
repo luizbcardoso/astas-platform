@@ -1,6 +1,7 @@
 # Codebook of the Google Forms questionnaire (D64, D66, D75). Text source: docs/questionnaire.md.
 # CSV columns are matched by the exact question text, never by position. An unknown column, or an unknown
 # answer value, is a readable error listing what was expected and what was received.
+# text_en, scale_en and values_en are display-only, for the English report; matching always uses the Portuguese text.
 # Item codes use prefixes (TOP, ALL, ODS) so they do not clash with topic codes (T01) or context strategies (S1).
 scale:
   "Discordo totalmente": 1
@@ -8,28 +9,32 @@ scale:
   "Nem concordo nem discordo": 3
   "Concordo": 4
   "Concordo totalmente": 5
+scale_en: {1: "Strongly disagree", 2: "Disagree", 3: "Neither agree nor disagree", 4: "Agree", 5: "Strongly agree"}
 dont_know: "Não sei avaliar / não vi"   # counted apart, missing in the median
+dont_know_en: "Can't evaluate / didn't see"
 empty_is_missing: true
 timestamp: "Carimbo de data/hora"
 required: [consent]   # rows without "Sim, concordo" are counted in the summary and excluded from everything else
 minimum_group_size: 3   # applies to every cell, cut and crossing
 items:
-  - {code: consent, text: "Li o termo e concordo em participar", type: choice, values: ["Sim, concordo", "Não concordo"], accept: "Sim, concordo"}
-  - {code: role, text: "Qual é a sua relação com o PPGNano?", type: choice,
+  - {code: consent, text: "Li o termo e concordo em participar", text_en: "I have read the consent form and agree to take part", type: choice, values: ["Sim, concordo", "Não concordo"], accept: "Sim, concordo"}
+  - {code: role, text: "Qual é a sua relação com o PPGNano?", text_en: "What is your relationship with PPGNano?", type: choice,
      values: ["Discente de mestrado", "Discente de doutorado", "Egresso(a)", "Docente do programa", "Docente de outro programa ou instituição", "Coordenação ou gestão", "Outra relação"],
+     values_en: ["Master's student", "Doctoral student", "Alumnus/alumna", "Program faculty", "Faculty from another program or institution", "Coordination or management", "Other relationship"],
      report_together: {"Coordenação ou gestão": "Docente do programa"}}
-  - {code: training_area, text: "Qual é a sua área de formação?", type: choice,
+  - {code: training_area, text: "Qual é a sua área de formação?", text_en: "What is your field of training?", type: choice,
      values_from: {file: config/training_areas.yaml, program: ppgnano, union: [masters, doctorate], extra: other_option},
      report_groups_from: {file: config/training_areas.yaml, program: ppgnano, key: report_groups}}
-  - {code: TOP0, text: "Qual tópico mais se aproxima da sua área de pesquisa ou de uma área que você conhece?", type: topic,
-     none_value: "Ainda não tenho área definida / prefiro avaliar o conjunto"}   # options "T01: rótulo", filled at freeze
-  - {code: TOP1, text: "Este tópico representa bem a área de pesquisa que você escolheu.", type: scale, block: topic}
-  - {code: TOP2, text: "O nome do tópico descreve bem o tema.", type: scale, block: topic}
-  - {code: TOP3, text: "A maioria dos trabalhos que vi neste tópico combina com ele.", type: scale, block: topic}
-  - {code: TOP4, text: "Os temas da literatura mundial ligados a este tópico (bloco \"Este tópico no mundo\", na página do tópico) combinam com ele.", type: scale, block: topic}
-  - {code: ALL1, text: "Juntos, os tópicos representam bem o que se pesquisa no programa.", type: scale, block: overall}
-  - {code: ALL2, text: "Os tópicos cobrem os temas importantes do programa.", type: scale, block: overall}
-  - {code: ALL3, text: "Os tópicos ajudam a entender do que trata a pesquisa do programa.", type: scale, block: overall}
-  - {code: ODS1, text: "Nos trabalhos que abri, os ODS marcados combinam com o assunto do trabalho.", type: scale, block: sdg}
-  - {code: ODS2, text: "Ver os ODS ajuda a entender como o programa contribui para o desenvolvimento sustentável.", type: scale, block: sdg}
-  - {code: comment, text: "Quer comentar algo? Sugestões, temas que faltaram ou o que achou dos tópicos.", type: text}
+  - {code: TOP0, text: "Qual tópico mais se aproxima da sua área de pesquisa ou de uma área que você conhece?", text_en: "Which topic is closest to your research area or to an area you know?", type: topic,
+     none_value: "Ainda não tenho área definida / prefiro avaliar o conjunto", none_value_en: "No defined area yet / prefer to rate the whole set",
+     skip_rule: "when TOP0 is empty or none_value, TOP1-TOP4 are missing even if answered"}   # options "T01: rótulo", filled at freeze
+  - {code: TOP1, text: "Este tópico representa bem a área de pesquisa que você escolheu.", text_en: "This topic represents well the research area you chose.", type: scale, block: topic}
+  - {code: TOP2, text: "O nome do tópico descreve bem o tema.", text_en: "The topic's name describes the theme well.", type: scale, block: topic}
+  - {code: TOP3, text: "A maioria dos trabalhos que vi neste tópico combina com ele.", text_en: "Most of the works I saw in this topic fit it.", type: scale, block: topic}
+  - {code: TOP4, text: "Os temas da literatura mundial ligados a este tópico (bloco \"Este tópico no mundo\", na página do tópico) combinam com ele.", text_en: "The world literature themes linked to this topic (\"Este tópico no mundo\" block on the topic page) fit it.", type: scale, block: topic}
+  - {code: ALL1, text: "Juntos, os tópicos representam bem o que se pesquisa no programa.", text_en: "Together, the topics represent well what is researched in the program.", type: scale, block: overall}
+  - {code: ALL2, text: "Os tópicos cobrem os temas importantes do programa.", text_en: "The topics cover the program's important themes.", type: scale, block: overall}
+  - {code: ALL3, text: "Os tópicos ajudam a entender do que trata a pesquisa do programa.", text_en: "The topics help to understand what the program's research is about.", type: scale, block: overall}
+  - {code: ODS1, text: "Nos trabalhos que abri, os ODS marcados combinam com o assunto do trabalho.", text_en: "In the works I opened, the SDGs tagged fit the subject of the work.", type: scale, block: sdg}
+  - {code: ODS2, text: "Ver os ODS ajuda a entender como o programa contribui para o desenvolvimento sustentável.", text_en: "Seeing the SDGs helps to understand how the program contributes to sustainable development.", type: scale, block: sdg}
+  - {code: comment, text: "Quer comentar algo? Sugestões, temas que faltaram ou o que achou dos tópicos.", text_en: "Anything to add? Suggestions, missing themes or what you thought of the topics.", type: text}

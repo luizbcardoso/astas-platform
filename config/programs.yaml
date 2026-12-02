@@ -12,7 +12,7 @@ programs:
     acronym: PPGNano
     name_pt: Programa de Pós-Graduação em Nanociências
     name_en: Graduate Program in Nanosciences
-    historic_names:
+    former_names:
       - Mestrado Acadêmico em Nanociências
       - Programa de Pós-Graduação em Nanociências
   - collection: "355"
@@ -20,7 +20,7 @@ programs:
     acronym: PPGECIMAT
     name_pt: Programa de Pós-Graduação em Ensino de Ciências e Matemática
     name_en: null
-    historic_names:
+    former_names:
       - Mestrado Profissionalizante em Ensino de Física e Matemática
       - Mestrado Profissional em Ensino de Ciências e Matemática
       - Programa de Pós-Graduação em Ensino de Ciências e Matemática
@@ -29,19 +29,19 @@ programs:
     acronym: PPGCSV
     name_pt: Mestrado em Ciências da Saúde e da Vida
     name_en: null
-    historic_names:
+    former_names:
       - Mestrado em Ciências da Saúde e da Vida
   - collection: "450"
     slug: ppgsmi
     acronym: PPGSMI
     name_pt: Mestrado Profissional em Saúde Materno Infantil
     name_en: null
-    historic_names:
+    former_names:
       - Mestrado Profissional em Saúde Materno Infantil
   - collection: "451"
     slug: ppgehl
     acronym: PPGEHL
     name_pt: Mestrado Acadêmico em Ensino de Humanidades e Linguagens
     name_en: null
-    historic_names:
+    former_names:
       - Mestrado Acadêmico em Ensino de Humanidades e Linguagens

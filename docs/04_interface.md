@@ -24,19 +24,19 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html), [Vue Router](https://r
 | Generated (labels, facets, method text) | Generated in both languages, editable in the admin | "gerado por IA" badge |
 
 - **Portuguese is the default**, on the dashboard, the admin and the reports; English through the switch or `?lang=en`. Nothing is translated at visit time.
-- Dates and numbers through [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl). `<html lang>` follows the chosen language; English content inside PT pages (OpenAlex names, abstracts) gets `lang="en"` ([WCAG 3.1.2](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html)).
+- Dates and numbers through [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl). `<html lang>` follows the chosen language; English content inside PT pages (OpenAlex names, abstracts) gets `lang="en"`, and Portuguese content inside EN pages (original titles, abstracts, names) gets `lang="pt-BR"` ([WCAG 3.1.2](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html)). The chosen language is kept in `localStorage`, like the theme, and `?lang` is carried across internal links.
 
 ## Layout and accessibility
 
 | Width | Navigation | Content |
 |---|---|---|
-| < 768 px | Fixed bottom bar with the 4 sections ([Button](https://fuseui.overclk.tech/components/button.md), D46). Top: ASTAS mark, program name, "Avaliar os tópicos" and a "Mais" button ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) with language, theme and "Como foi feito" | One column, tables as card lists; program and UFN logos on Início and in the footer |
+| < 768 px | Fixed bottom bar with the 4 sections ([Button](https://fuseui.overclk.tech/components/button.md), D46). Top: ASTAS mark, program name, the invite (short form "Avaliar", same i18n key family; it must fit at 360 and 240 px) and a "Mais" button ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) with language, theme and "Como foi feito" | One column, tables as card lists; program and UFN logos on Início and in the footer |
 | 768–1279 px | [Navbar](https://fuseui.overclk.tech/components/navbar.md) | Two columns |
 | ≥ 1280 px | [App Shell](https://fuseui.overclk.tech/blocks/app-shell.md) and [Sidebar](https://fuseui.overclk.tech/components/sidebar.md) | [Grid](https://fuseui.overclk.tech/components/grid.md) |
 
 - Mobile first, one idea per screen, values written on the charts; also test at 240 px (Android large font); no chart captures page scroll.
 - Touch targets 44 × 44 px on phones ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)), including clickable badges, pagination, breadcrumb and filter tags; on phones the year range uses two Selects ("De", "Até") instead of a Slider.
-- On every route change, `document.title` updates and focus moves to the `<h1>`; a "Pular para o conteúdo" link; visible focus everywhere; the bottom bar never covers the focused element (content padding = bar height + `env(safe-area-inset-bottom)`).
+- On every route change, `document.title` updates and focus moves to the `<h1>` (which gets `tabindex="-1"`); a "Pular para o conteúdo" link; visible focus everywhere; the bottom bar never covers the focused element (content padding = bar height + `env(safe-area-inset-bottom)`).
 - **Empty and error states** (PT and EN): work without SDGs ("Nenhum ODS marcado para este trabalho"), without abstract ("Resumo não disponível no TEDE"), topic without world literature ("Sem artigos do OpenAlex ligados a este tópico"), load failure ("Não foi possível carregar. Tentar de novo"), unknown route ([Error Page](https://fuseui.overclk.tech/blocks/error-page.md)), empty search (suggests a synonym or the English term and says that "not found" is also an answer).
 
 ## Libraries outside FUSE (D54)
@@ -99,7 +99,7 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 | **Mundo** | `/dashboard/{slug}/mundo` | Where is the program in world literature? |
 | (Como foi feito) | `/dashboard/{slug}/metodo` | How were the topics found and what are the limits? |
 
-**Questionnaire invite, never interrupting:** "Avaliar os tópicos (5 min)" in the header and footer; a discreet card at the end of each topic page ("Este tópico (T03) é da sua área? Diga o que achou no questionário: escolha T03.") and at the end of search results ("Encontrou sua área? Avalie os tópicos no questionário."). No pop-ups, no blocking notices, no visit counting; opens the form in a new tab; hidden when the admin has no link (FR-D09).
+**Questionnaire invite, never interrupting:** "Avaliar os tópicos (5 min)" (i18n key `invite.full`; `invite.short` = "Avaliar" in the phone header) in the header and footer; a discreet card at the end of each topic page ("Este tópico (T03) é da sua área? Diga o que achou no questionário: escolha T03.") and at the end of search results ("Encontrou sua área? Avalie os tópicos no questionário."). No pop-ups, no blocking notices, no visit counting; opens the form in a new tab, announced with an icon and the hidden text "(abre em nova aba)"; hidden when the admin has no link (FR-D09).
 
 ## Pages
 
@@ -130,7 +130,7 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 - Result cards: title, author, year, main topic; [Empty State](https://fuseui.overclk.tech/components/empty-state.md) when none.
 
 **Trabalho (`trabalhos/{id}`)**
-- Title and type; **SDG tags right after the title** in a wrapping row: "ODS 13 · Clima" (Badge with the official colour as a dot, short name from `config/sdgs.yaml`, full name in `aria-label`), and below them, small: "Marcados automaticamente por IA; pode haver erros. Como é feito →". No icons (FR-D11).
+- Title and type; **SDG tags right after the title** in a wrapping row: "ODS 13 · Clima" (Badge with the official colour as a dot, short name from `config/sdgs.yaml`, full name as visually hidden text, since `aria-label` on a plain span is not reliably read), and below them, small: "Marcados automaticamente por IA; pode haver erros. Como é feito →". No icons (FR-D11).
 - Author, supervisor, co-supervisor when present, defence date ([Description List](https://fuseui.overclk.tech/components/description-list.md)); keywords as Badges; abstract in a [Collapsible](https://fuseui.overclk.tech/components/collapsible.md).
 - Buttons "Abrir no TEDE" and "PDF" (the PDF link on TEDE; ASTAS does not serve files; under embargo, the TEDE page).
 - Topics of this work: Badges with the code and "principal" or "secundário" (no decimals), and the small network (optional, see above).

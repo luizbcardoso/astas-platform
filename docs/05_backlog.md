@@ -34,7 +34,7 @@ Requirements, architecture, method, interface, decisions and references; Docling
 | E2-10 | Automatic screenshot test (Playwright), including 240 px | fails on console errors and horizontal overflow |
 | E2-11 | Mermaid diagram validation | no errors |
 | E2-12 | Local CI (`make ci`: lint, tests, build, diagrams) and an equivalent GitHub workflow | `make ci` passes |
-| E2-13 | Navigable prototype: the 4 sections, topic and work pages, with Paper 2 data exported once to JSON in `data/fixtures/`; decide whether the work network stays | navigation reviewed on phone and desktop; adjustments recorded |
+| E2-13 | Navigable prototype: the 4 sections, topic and work pages, with Paper 2 data exported once to JSON in `data/fixtures/` by a one-off script in `scripts/` (outside the application code), loaded into `pub` and read through the E2-08 API; decide whether the work network stays | navigation reviewed on phone and desktop; adjustments recorded |
 
 **Gate:** everything starts with `docker compose --profile gpu up -d`; prototype approved. (L)
 
@@ -64,17 +64,17 @@ Requirements, architecture, method, interface, decisions and references; Docling
 | E4-03 | 30 works checked by eye (start and end of each section), stratified by catalogue group | sample approved (L) |
 | E4-04 | Tokens per section with the Qwen3 tokenizer; confirm the context fits strategy S1 | token distribution |
 | E4-05 | Whole corpus; OCR (PaddleOCR-VL-1.6, licence checked) only if a context page needs it; Docling only for tables if needed | introduction and conclusion in ≥ 242 of 244 |
-| E4-06 | English abstract: metadata, else PDF, else AI translation flagged as AI, **after** LLM calibration (E5-04a) | count per source; 20 translations read by Luiz |
-| E4-07 | Embeddings in pgvector | nearest-neighbour test on a known work |
+| E4-06 | English abstract: metadata, else PDF, else AI translation flagged as AI. Metadata and PDF sources here; AI translations only **after** LLM calibration (E5-04a), in stage 5 | count per source; all AI translations, up to 20, read by Luiz |
+| E4-07 | Embeddings in pgvector for the texts available now; input A is completed after the AI translations (stage 5) | nearest-neighbour test on a known work |
 | E4-08 | Admin screen Textos | end-to-end test |
 
-**Gate:** sections and abstracts for all works, with sources recorded.
+**Gate:** sections for all works; English abstracts from metadata or PDF, with sources recorded (AI translations come in stage 5).
 
 ## Stage 5. Model
 
 | ID | Task | Evidence |
 |---|---|---|
-| E5-01 | Reproduce Paper 2's NMF K=10 | AMI ≥ 0.95 against Paper 2's assignments, or difference explained |
+| E5-01 | Reproduce Paper 2's NMF K=10 on Paper 2's own input texts | AMI ≥ 0.95 against Paper 2's assignments, or difference explained |
 | E5-02 | Metrics with tests (FR-A11) | Paper 2 values reproduced |
 | E5-03 | Candidate grid | runs stored |
 | E5-04a | LLM settings C1, C2, C3 on the calibration sample | table: valid JSON, evidence, agreement, stability, time |
@@ -82,7 +82,9 @@ Requirements, architecture, method, interface, decisions and references; Docling
 | E5-04c | LLM profile (input C) on the corpus, compared with A and B | metrics and AMI table |
 | E5-05 | Selection rule and independent checks | documented ranking |
 | E5-06 | Default model and its admin configuration | reproducible default run |
-| E5-07 | Admin screens Modelagem and Rótulos; similar works and 2D projection per run (FR-A18) | end-to-end test |
+| E5-07 | Admin screens Modelagem and Rótulos (the latter filled in stage 6); similar works and 2D projection per run (FR-A18) | end-to-end test |
+
+**Order:** E5-01 → E5-02 → E5-04a → E4-06 AI translations and input-A embeddings → E5-03 → E5-04b → E5-04c → E5-05 → E5-06 → E5-07. The grid needs English abstracts for all works.
 
 **Gate:** default model chosen by internal criteria only, numbers recorded.
 
@@ -93,6 +95,8 @@ Requirements, architecture, method, interface, decisions and references; Docling
 | E6-01 | PT and EN labels, editable, codes ordered by size | labels approved by Luiz, recorded in `stage6.md` (L) |
 | E6-02 | Reassignment from labels with 2 models | accuracy and kappa against Paper 2 |
 | E6-03 | Facets with evidence and agreement | kappa; 30-work sample checked |
+
+**Gate:** labels approved by Luiz; reassignment and facet kappa recorded in `stage6.md`.
 
 ## Stage 7. OpenAlex and SDGs
 
@@ -109,6 +113,8 @@ Requirements, architecture, method, interface, decisions and references; Docling
 | E7-09 | SDGs: 30 works judged by a local LLM with OpenAlex's rubric | precision, recall, F1, kappa next to the published numbers |
 | E7-10 | Admin screen OpenAlex e ODS | end-to-end test |
 
+**Gate:** classifier agreement, cross-tabs, series and SDG metrics recorded in `stage7.md`.
+
 ## Stage 8. Related literature
 
 | ID | Task | Evidence |
@@ -118,6 +124,8 @@ Requirements, architecture, method, interface, decisions and references; Docling
 | E8-03 | Scoring and reason | test with a known case |
 | E8-04 | Evaluation against the baselines | precision@10 |
 
+**Gate:** precision@10 against the baselines recorded, including what failed.
+
 ## Stage 9. Reports and publication
 
 | ID | Task | Evidence |
@@ -125,6 +133,8 @@ Requirements, architecture, method, interface, decisions and references; Docling
 | E9-01 | Report per run and program (FR-A12), PT default, EN | PPGNano report printed to PDF |
 | E9-02 | Publish, unpublish, roll back, freeze (FR-A15) with `pub.active_snapshot` | tests, including the edit lock on a frozen version |
 | E9-03 | Admin screens Relatórios, Publicação and Jobs | end-to-end test |
+
+**Gate:** PPGNano report approved by Luiz; a version published, unpublished and rolled back in tests.
 
 ## Stage 10. Dashboard
 
@@ -161,6 +171,8 @@ Requirements, architecture, method, interface, decisions and references; Docling
 |---|---|---|
 | E12-01 | README with a from-scratch tutorial | followed in a clean folder |
 | E12-02 | CONTRIBUTING and licence (MIT) | files present |
+
+**Gate:** the tutorial followed from scratch in a clean folder.
 
 ## Outside the code
 

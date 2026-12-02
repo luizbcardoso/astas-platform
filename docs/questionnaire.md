@@ -34,7 +34,7 @@ Single source of the question texts (D64, D66, D74–D76). The form is in Portug
 
 **Título:** Avaliação do ASTAS: tópicos de pesquisa do PPGNano
 
-**Descrição:** Esta pesquisa avalia se o ASTAS, um sistema que organiza automaticamente as teses e dissertações do PPGNano em tópicos, representa bem as áreas de pesquisa do programa. Leva cerca de 5 minutos. Não pedimos nome nem e-mail, e todas as perguntas, exceto o consentimento, são opcionais.
+**Descrição:** Esta pesquisa avalia se o ASTAS, um sistema que organiza automaticamente as teses e dissertações do PPGNano em tópicos, representa bem as áreas de pesquisa do programa. Responder leva cerca de 5 minutos, depois de olhar o sistema. Não pedimos nome nem e-mail, e todas as perguntas, exceto o consentimento, são opcionais.
 
 **Antes de responder, abra o ASTAS em outra aba: https://astas.overclk.tech/dashboard/ppgnano.** Use a busca com palavras da sua área (por exemplo, "curcumina" ou "nanotubos") e depois volte a esta aba.
 
@@ -65,6 +65,8 @@ Text: Se ainda não explorou o sistema, abra o link da descrição em outra aba 
 
 Options: the frozen topics as "T01: rótulo", copied from the Tópicos page on freeze day, plus "Ainda não tenho área definida / prefiro avaliar o conjunto".
 
+**Skipped TOP0:** an unanswered optional question follows the section's "Após a seção 2" setting, which by default is the next section. Set "Após a seção 2" to **section 4** and send each topic option to section 3 explicitly, so whoever skips TOP0 never rates a topic.
+
 ### Section 3. O tópico que você escolheu
 
 | Code | Statement |
@@ -84,7 +86,7 @@ Options: the frozen topics as "T01: rótulo", copied from the Tópicos page on f
 
 ### Section 5. Objetivos de Desenvolvimento Sustentável (ODS)
 
-Text: Os ODS aparecem como etiquetas coloridas na página de cada trabalho. Se você não abriu nenhum trabalho, marque "Não sei avaliar / não vi" ou pule esta seção.
+Text: Os ODS aparecem como etiquetas coloridas na página de cada trabalho. Abra 2 ou 3 trabalhos para ver as etiquetas. Se você não abriu nenhum trabalho, marque "Não sei avaliar / não vi" ou pule esta seção.
 
 | Code | Statement |
 |---|---|
@@ -103,7 +105,7 @@ Text: Os ODS aparecem como etiquetas coloridas na página de cada trabalho. Se v
 
 - [ ] Paste the CEP-approved TCLE.
 - [ ] Copy the frozen T01…Tn labels into TOP0.
-- [ ] Check branching: C0 "Não" submits; TOP0's last option jumps to section 4.
+- [ ] Check branching: C0 "Não" submits; TOP0's topics go to section 3, its last option to section 4; "Após a seção 2" set to section 4 (skipping TOP0 jumps to section 4).
 - [ ] Luiz and the supervisor test on a real phone (including opening from WhatsApp) and a computer; no question scrolls sideways; feedback to Claude.
 - [ ] Send a test answer, download the CSV, check the columns against `config/questionnaire.yaml`, delete the test answer.
 - [ ] Paste the form link in the admin (FR-D09) so the invites appear.
@@ -116,13 +118,13 @@ Text: Os ODS aparecem como etiquetas coloridas na página de cada trabalho. Se v
 | C0 | `consent` | rows without "Sim, concordo" are counted in the summary and excluded from **all** analysis |
 | P1 | `role` | 7 categories |
 | P2 | `training_area` | 23 categories, grouped into 5 in the report |
-| TOP0 | `TOP0` | T01…Tn or `none` |
+| TOP0 | `TOP0` | T01…Tn or `none`; when empty or `none`, TOP1–TOP4 are treated as missing |
 | TOP1–TOP4, ALL1–ALL3, ODS1–ODS2 | same codes | 1–5; "Não sei avaliar / não vi" and empty counted apart |
 | F1 | `comment` | text |
 
 ## Admin questionnaire page (FR-A16, D74)
 
-**Input:** the admin uploads the Forms CSV; it is read in memory, never stored in the database or on disk (upload again to see it again). Reading follows `config/questionnaire.yaml`: columns matched by exact question text; scale labels mapped to 1–5; "não sei / não vi" and empty counted apart; an unknown column or value gives a readable error with expected and received side by side.
+**Input:** the admin uploads the Forms CSV; it is read in memory, never stored in the database or on disk (upload again to see it again). Reading follows `config/questionnaire.yaml`: columns matched by exact question text; scale labels mapped to 1–5; "não sei / não vi" and empty counted apart; an unknown column or value gives a readable error with expected and received side by side. The English report uses the codebook's display-only `text_en`, `scale_en` and `values_en`, never translations made at run time.
 
 **Report header:** collection period (first and last answer), evaluated published version, codebook date, total answers, and "Respostas sem consentimento foram excluídas de toda a análise".
 

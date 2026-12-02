@@ -46,3 +46,4 @@ ppgnano:
     Exatas e Engenharias: [Física, Química, Matemática, Engenharias, Nanociências]
     Computação: [Ciência da Computação, Sistemas de Informação]
     Outra: ["Outra (áreas afins)"]
+  report_groups_en: {Saúde: Health, Biológicas: Biological sciences, Exatas e Engenharias: Exact sciences and engineering, Computação: Computing, Outra: Other}

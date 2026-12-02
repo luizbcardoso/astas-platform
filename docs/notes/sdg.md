@@ -58,7 +58,7 @@ Score variations across GPU runs are expected ([PyTorch reproducibility](https:/
 
 | Where | What |
 |---|---|
-| Work | Tags right after the title ("ODS 13 · Clima"), official colour as a dot, full name in `aria-label`, and "Marcados automaticamente por IA; pode haver erros" below; only scores ≥ 0.5 |
+| Work | Tags right after the title ("ODS 13 · Clima"), official colour as a dot, full name as visually hidden text, and "Marcados automaticamente por IA; pode haver erros" below; only scores ≥ 0.5 |
 | Topic | SDG distribution of its works ([Bar List](https://fuseui.overclk.tech/charts/bar-list.md)) |
 | Início | "ODS do programa" card |
 | Trabalhos | SDG filter |

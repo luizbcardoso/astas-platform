@@ -4,12 +4,13 @@ __pycache__/
 *.pyc
 node_modules/
 dist/
-data/
-logs/
-models/
+# Root-only: a leading slash keeps code folders such as api/app/models/ or web/src/data/ tracked
+/data/
+/logs/
+/models/
+/media/
+/cache/
 .DS_Store
 *:Zone.Identifier
 *dummy*
 *fictici*
-media/
-cache/

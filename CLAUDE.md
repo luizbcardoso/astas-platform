@@ -17,7 +17,7 @@ Context for the ASTAS Platform. Read in this order: `README.md`, `docs/01_requir
 - Code, identifiers, comments, tests, commit messages and documentation: **English**.
 - Dashboard, admin and reports: **Portuguese by default**, with a switch to English. Every UI string lives in the translation files (`pt-BR.json`, `en.json`).
 - The questionnaire (Google Forms) is in Portuguese; its exact texts are in `docs/questionnaire.md` and `config/questionnaire.yaml`.
-- Luiz writes in Portuguese; answer him in Portuguese.
+- Always answer Luiz in Portuguese (plans, questions, summaries), even when his prompt is in English. Keep IDs, paths, commands and quoted Portuguese UI strings exactly as in the docs.
 
 ## Rules
 
