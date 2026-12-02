@@ -57,4 +57,4 @@ Two views: the **admin** generates and publishes; the **dashboard** shows the pu
 | NFR10 | UI texts only in the translation files. |
 | NFR11 | Each run and published version records seeds, versions, models, input hashes and machine. |
 | NFR12 | Every relevant admin and job action is logged (action, metric, time) as JSON lines. |
-| NFR13 | Footer: "Desenvolvido por Luiz Batista Cardoso · design com FUSE UI, da Overclock" (EN: "Developed by … · design with FUSE UI by Overclock"). |
+| NFR13 | Footer, one row: "Desenvolvido por" with the Overclock logo on one side (EN: "Developed by"), the program and UFN logos on the other; logos small and grey (D86). |

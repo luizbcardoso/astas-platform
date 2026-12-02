@@ -79,9 +79,9 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 
 | Element | Where | File |
 |---|---|---|
-| PPGNano | Início and footer | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg` (path in `config/programs.yaml`) |
+| PPGNano | Início and footer (footer: small, grey, D86) | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg` (path in `config/programs.yaml`) |
 | UFN | Next to the program logo | `web/public/brand/ufn-on-{light,dark}.svg` |
-| Overclock | Footer, with the FUSE credit | `web/public/brand/overclock-{horizontal,vertical}-on-{light,dark}.svg` |
+| Overclock | Footer, after "Desenvolvido por" (D86) | `web/public/brand/overclock-{horizontal,vertical}-on-{light,dark}.svg` |
 | ASTAS | Top: mark and name; on phones and favicon, the mark only | `web/public/brand/astas/astas-{icon,horizontal}-{solid,outline}-on-{light,dark}.svg`, a **placeholder** (D51) until a designer delivers the logo; replace files keeping the names |
 
 - Originals: PPGNano all white (on dark), UFN blue `#1C4D87` (on light), Overclock mono black `#111111`. Derived files only swap colours (D48), as the [Overclock brand manual](https://marca.overclk.tech/) does with its black and white versions.
@@ -143,7 +143,7 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 
 **Como foi feito**
 - Meaning of the name; the SDGs ASTAS serves (9.5, 16.10, 4; `notes/sdg.md`); data sources; how topics were found, in plain language; 3–4 main metrics explained; limits; credits.
-- Q&A in an [Accordion](https://fuseui.overclk.tech/components/accordion.md) or [FAQ Section](https://fuseui.overclk.tech/blocks/faq-section.md); logos in the [Site Footer](https://fuseui.overclk.tech/blocks/site-footer.md).
+- Q&A in an [Accordion](https://fuseui.overclk.tech/components/accordion.md) or [FAQ Section](https://fuseui.overclk.tech/blocks/faq-section.md); logos in the page footer (D86).
 
 ## Admin (`/admin`)
 
