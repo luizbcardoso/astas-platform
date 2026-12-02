@@ -23,12 +23,12 @@ Requirements, architecture, method, interface, decisions and references; Docling
 | ID | Task | Evidence |
 |---|---|---|
 | E2-01 | Layout `api/`, `worker/`, `web/`, `tests/`, `.gitignore` | clean `git status` |
-| E2-02 | Compose: `db` (pgvector), `api`, `web`, `worker` (profiles `gpu`, `cpu`), healthchecks, `extra_hosts`; exact versions pinned, including the `pgvector/pgvector` and CUDA image tags | all services healthy; `nvidia-smi` in the worker; worker reaches Ollama; versions in `stage2.md` |
+| E2-02 | Compose: `db` (pgvector), `api`, `web`, `worker` (profiles `gpu`, `cpu`), healthchecks, `extra_hosts`; exact versions pinned, including the `pgvector/pgvector`, `nginx` and `python:3.12-slim` tags and the PyTorch `+cu130` wheel (D79, D81) | all services healthy; `nvidia-smi` in the worker; worker reaches Ollama; versions in `stage2.md` |
 | E2-03 | Configuration validated from `.env` | a missing variable gives a readable error |
 | E2-04 | Migrations for `work` and `pub` (`02_architecture.md`), `vector` and `unaccent` in the first one | `upgrade` and `downgrade` clean; tables checked by tests |
 | E2-05 | Shared JSON-lines logger | test |
 | E2-06 | PostgreSQL job queue (`SKIP LOCKED`, heartbeat, cancellation), also from the CLI (FR-A13) | two workers never take the same job; a stalled job returns to the queue; a sample job goes queued → done |
-| E2-07 | First-visit setup with the one-time code, login, DB session, password change (FR-A01, D55) | tests: setup only without users and with the right code, short password refused, wrong password, lock after 10 errors, expiry, password change, 401 without session |
+| E2-07 | First-visit setup with the one-time code, login, DB session, password change (FR-A01, D55) | tests: setup only without users and with the right code, short password refused, wrong password, lock after 10 errors, expiry, password and e-mail change, 401 without session |
 | E2-08 | Public routes (FR-D01) | tests: list, program, 404 |
 | E2-09 | The agent installs FUSE and chooses components (D68); theme, `config/palette.yaml` validated, i18n (PT default, EN), base layout with navigation accessibility (`04_interface.md`) | E2-10 screenshots without errors, approved by Luiz |
 | E2-10 | Automatic screenshot test (Playwright), including 240 px | fails on console errors and horizontal overflow |

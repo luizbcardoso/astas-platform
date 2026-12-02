@@ -10,7 +10,8 @@
 | Dependencies | [`uv`](https://docs.astral.sh/uv/) with `uv.lock`; `npm` with [`package-lock.json`](https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json); exact versions, pinned in stage 2 after checking the official docs |
 | Database | [PostgreSQL](https://www.postgresql.org/docs/current/) with [pgvector](https://github.com/pgvector/pgvector) (image `pgvector/pgvector`) |
 | LLM | [Ollama](https://docs.ollama.com/) local ([Qwen3 14B](https://huggingface.co/Qwen/Qwen3-14B)) as primary; an OpenAI-compatible API (e.g. [GLM](https://docs.z.ai/guides/overview/quick-start)) or [Gemini](https://ai.google.dev/gemini-api/docs/openai) only if the local model fails calibration (D43) |
-| Orchestration | [Docker Compose](https://docs.docker.com/compose/), worker in the `gpu` or `cpu` [profile](https://docs.docker.com/compose/how-tos/profiles/) ([GPU reservation](https://docs.docker.com/compose/how-tos/gpu-support/)) |
+| Orchestration | [Docker Compose](https://docs.docker.com/compose/), worker in the `gpu` or `cpu` [profile](https://docs.docker.com/compose/how-tos/profiles/) ([GPU reservation](https://docs.docker.com/compose/how-tos/gpu-support/)) on `python:3.12-slim`, PyTorch `+cu130` only in `gpu` (D79) |
+| Web server | [nginx](https://hub.docker.com/_/nginx) serving the Vite build, SPA fallback, `/api` proxied to `api`, [`access_log off`](https://nginx.org/en/docs/http/ngx_http_log_module.html#access_log) on public routes (D81) |
 
 **Optional tools** (kept only if they prove useful in the stated test):
 
@@ -90,16 +91,16 @@ The local × OpenAlex cross-tabulation is computed by query, not stored.
 ## Storage
 
 - **Schema `work`:** everything the worker and the admin write.
-- **Schema `pub`:** the only thing the dashboard reads. `pub` tables carry `snapshot_id`, and `pub.active_snapshot(program_id, snapshot_id)` says which version is live per program. Publishing copies a run from `work` into `pub` under a new `snapshot_id`; rolling back only changes `active_snapshot`.
-- **Models and migrations:** the same SQLAlchemy models serve both schemas through [`schema_translate_map`](https://docs.sqlalchemy.org/en/20/core/connections.html#translation-of-schema-names). The first migration creates the `vector` and `unaccent` extensions.
+- **Schema `pub`:** the only thing the dashboard reads. `pub` tables carry `snapshot_id`, and `pub.active_snapshot(program_id, snapshot_id)` says which version is live per program. Publishing copies a run from `work` into `pub` under a new `snapshot_id`; rolling back only changes `active_snapshot`, the only source of what is live (`Snapshot.status` records the history: draft, published once, archived).
+- **Models and migrations:** columns are written once in [mixins](https://docs.sqlalchemy.org/en/20/orm/declarative_mixins.html); `work` and `pub` get their own classes from them, and `pub` classes add `snapshot_id` with a composite key `(snapshot_id, id)` (D78). Only the tables the dashboard reads exist in `pub`; users, sessions, jobs, cache, audit and review stay in `work`. The first migration creates the `vector` and `unaccent` extensions.
 - **`media/`:** PDFs and figures. **`cache/`:** disposable files. **CSV:** report export only; the questionnaire CSV is never stored (D74).
 
 ## Tests
 
-- **API and worker:** [pytest](https://docs.pytest.org/) against a real PostgreSQL with pgvector (test Compose `db`), with small hand-made fixtures. GPU jobs have a fake implementation returning fixed results, so tests run on CPU.
+- **API and worker:** [pytest](https://docs.pytest.org/) against a real PostgreSQL with pgvector (test Compose `db`), with small hand-written fixtures in `tests/`, kept in git (D80). GPU jobs have a fake implementation returning fixed results, so tests run on CPU.
 - **Web:** [Vitest](https://vitest.dev/) for components and functions; [Playwright](https://playwright.dev/) for screenshots, console errors and horizontal overflow (E2-10).
 - **Extraction:** one test per group of the case catalogue in `guides/pdf_extraction/`.
-- **CI:** `make ci` runs everything locally; the GitHub workflow mirrors it.
+- **CI:** `make ci` runs everything locally; the GitHub workflow mirrors it on the `tests/` fixtures (Paper 2 data stays local).
 
 ## Environment (checked 2026-11-30)
 

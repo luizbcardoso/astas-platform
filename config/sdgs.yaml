@@ -1,7 +1,7 @@
 # The 17 UN Sustainable Development Goals predicted by the OpenAlex classifier (FR-A17, FR-D11).
 # name_pt: Brazilian adaptation by Ipea, https://www.ipea.gov.br/ods/ (checked 2026-12-01)
 # name_en: as returned by the OpenAlex API, https://api.openalex.org/sdgs (checked 2026-12-01)
-# short_pt / short_en: short label for the tags ("ODS 13 · Clima"); the full name goes in aria-label.
+# short_pt / short_en: short label for the tags ("ODS 13 · Clima"); the full name goes in visually hidden text (aria-label on a plain span is not reliably read).
 # color: official colour from the UN guidelines (Sep 2023), p. 43 onwards,
 #   https://www.un.org/sustainabledevelopment/wp-content/uploads/2023/09/E_SDG_Guidelines_Sep20238.pdf
 # Brazil's SDG 18 is not predicted by the model and is not listed.

@@ -24,7 +24,7 @@ At ~3.5–4 characters per token in Portuguese (to measure with the Qwen3 tokeni
 
 ## Version choice (before extraction, D71)
 
-TEDE may hold more than one PDF per work in xoai's `ORIGINAL` bundle (38 records in PPGNano). Rule:
+TEDE may hold more than one PDF per work in xoai's `ORIGINAL` bundle (47 records in PPGNano; in 9 the full one is embargoed). Rule:
 1. **Blocked:** a file that does not come back as PDF (TEDE returns its login page) is the embargoed version (`dc.rights = "Acesso Embargado"`); recorded, not used.
 2. **Partial by name:** `parcial`, `incomplet` or `_vp`; `_vi`/`_via` is the full version.
 3. **One non-partial file:** chosen.

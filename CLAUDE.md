@@ -29,7 +29,7 @@ Context for the ASTAS Platform. Read in this order: `README.md`, `docs/01_requir
 - Check versions and APIs in the official documentation before use. Do not invent functions, components or references.
 - Every technical claim in `docs/` links its source. Checked versions go in `docs/references.md`.
 - Secrets only in `.env`.
-- Mock data (e.g. test questionnaire answers) and the code that generates it never enter git: create it outside the repository, use it, delete it.
+- Mock data (e.g. test questionnaire answers) and the code that generates it never enter git: create it outside the repository, use it, delete it. Small hand-written test fixtures in `tests/` are part of the tests and do enter git (D80).
 - Server deployment is out of scope (D73).
 
 ## Code
