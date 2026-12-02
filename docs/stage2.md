@@ -84,3 +84,13 @@ One Alembic revision (`79b32042084d`) creates the `vector` and `unaccent` extens
 **Evidence:** 6 tests in `tests/test_migrations.py`, in a throwaway database: upgrade creates both schemas and extensions; autogenerate finds **no difference** between models and migration; downgrade to base leaves no table, schema or extension, and upgrade runs again; `pub` keys include the snapshot (same program in two snapshots is accepted, a duplicate inside one snapshot is refused); a `CHECK` refuses `degree = 'phd'`; one `embedding.vector` column stores 1,024 and 768 dimensions side by side.
 
 **What failed:** inserting a program and its paper in one flush broke the foreign key, since the models have no `relationship()` to order inserts; tests flush in between (the loaders in stage 3 will do the same or add relationships). The admin table is `app_user`, because `user` is reserved in PostgreSQL.
+
+## E2-05. Logger
+
+`core/log.py`: `log_event(action, metric, seconds, **fields)` writes one JSON line on stdout with `time` (UTC), `action`, `metric` and `seconds`; `timed(action)` measures a block, logs `status` ok or error and re-raises. Field names containing password, token, secret, api_key or cookie are written as `***`. A `sink` callback lets a job copy the same line into its own log (E2-06).
+
+**Evidence:** 5 tests in `tests/test_log.py` (fields, timing, error, redaction, Portuguese text and sink); 17 tests in total pass.
+
+```json
+{"time": "2026-12-02T04:22:35.957+00:00", "action": "harvest.page", "metric": {"records": 100}, "seconds": 1.235, "program": "ppgnano"}
+```
