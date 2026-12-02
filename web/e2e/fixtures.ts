@@ -9,6 +9,8 @@ const PROGRAM = {
   logo: {
     on_light: "brand/programs/ppgnano-horizontal-on-light.svg",
     on_dark: "brand/programs/ppgnano-horizontal-on-dark.svg",
+    vertical_on_light: "brand/programs/ppgnano-vertical-on-light.svg",
+    vertical_on_dark: "brand/programs/ppgnano-vertical-on-dark.svg",
   },
   version: 1,
   description: null,

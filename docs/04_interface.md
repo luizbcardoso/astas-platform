@@ -30,7 +30,7 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html), [Vue Router](https://r
 
 | Width | Navigation | Content |
 |---|---|---|
-| < 768 px | Fixed bottom bar with the 4 sections ([Button](https://fuseui.overclk.tech/components/button.md), D46). Top, one row: program logo (acronym below 360 px), the invite (short form "Avaliar", same i18n key family; it must fit at 360 and 240 px) and a "Mais" button (icon only below 360 px, D89) ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) with language, theme and "Como foi feito" | One column, tables as card lists; program logo at the top left; UFN logo in the footer, one row (D88, D89) |
+| < 768 px | Fixed bottom bar with the 4 sections ([Button](https://fuseui.overclk.tech/components/button.md), D46). Top: ASTAS mark, program acronym, the invite (short form "Avaliar", same i18n key family; it must fit at 360 and 240 px) and a "Mais" button ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) with language, theme and "Como foi feito" | One column, tables as card lists; UFN logo in the footer, one row (D88) |
 | 768–1279 px | [Navbar](https://fuseui.overclk.tech/components/navbar.md) | Two columns |
 | ≥ 1280 px | [App Shell](https://fuseui.overclk.tech/blocks/app-shell.md) and [Sidebar](https://fuseui.overclk.tech/components/sidebar.md) | [Grid](https://fuseui.overclk.tech/components/grid.md) |
 
@@ -79,13 +79,13 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 
 | Element | Where | File |
 |---|---|---|
-| PPGNano | Top left of every screen: sidebar, Navbar or phone header (D89) | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg` (path in `config/programs.yaml`) |
+| PPGNano | Início, at the right of the name when the row has room (D90) | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg` (path in `config/programs.yaml`) |
 | UFN | Footer, opposite the credit (D86, D88) | `web/public/brand/ufn-on-{light,dark}.svg` |
 | Overclock | Footer, after "Desenvolvido por" (D86) | `web/public/brand/overclock-{horizontal,vertical}-on-{light,dark}.svg` |
-| ASTAS | Small signature at the foot of the sidebar and of the "Mais" sheet (D89); favicon and document title | `web/public/brand/astas/astas-{icon,horizontal}-{solid,outline}-on-{light,dark}.svg`, a **placeholder** (D51) until a designer delivers the logo; replace files keeping the names |
+| ASTAS | Top: mark and name; on phones and favicon, the mark only | `web/public/brand/astas/astas-{icon,horizontal}-{solid,outline}-on-{light,dark}.svg`, a **placeholder** (D51) until a designer delivers the logo; replace files keeping the names |
 
 - Originals: PPGNano all white (on dark), UFN blue `#1C4D87` (on light), Overclock mono black `#111111`. Derived files only swap colours (D48), as the [Overclock brand manual](https://marca.overclk.tech/) does with its black and white versions.
-- The program's full logo never below 36 px tall; where it does not fit (phones under 360 px), the acronym (D89).
+- The full logo never below 200 px wide; below that, the mark only (minimum 16 px).
 - `alt="Programa de Pós-Graduação em Nanociências"`, `alt="Universidade Franciscana"`, `alt="Overclock"`; `alt=""` when the name is written next to it.
 - Name: AI-Driven Scientific Trend Analysis System, explained on "Como foi feito".
 
@@ -104,7 +104,7 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 ## Pages
 
 **Início**
-- Program name as the `h1`, with no logo: the program's logo is already at the top left (D89); the UFN logo only in the footer (D86). A neutral notice only for programs not validated with their community (never PPGNano).
+- Program name as the `h1` on the left; the program's vertical mark on the right of the same row, in its own colours at 70% opacity, shown only when the row is at least 42 rem wide (D90); the UFN logo only in the footer (D86). A neutral notice only for programs not validated with their community (never PPGNano).
 - Search with the hint "Digite uma palavra da sua área de pesquisa e veja em quais tópicos ela aparece" (FR-D06).
 - 4 [Stat Cards](https://fuseui.overclk.tech/blocks/stat-card.md): works, dissertations/theses, first and last year, supervisors.
 - Works per year with a type filter ([Tabs](https://fuseui.overclk.tech/components/tabs.md): all, master's, doctorate).

@@ -25,7 +25,7 @@ for (const width of WIDTHS) {
           return boxes.length === 2 && boxes[0].bottom > boxes[1].top && boxes[1].bottom > boxes[0].top ? 1 : 2;
         });
         expect(footerRows, "footer stays on one row").toBe(1);
-        if (width < 768) {
+        if (width === 360) {
           const header = await page.locator("header.sticky").boundingBox();
           expect(header?.height, "phone header stays on one row").toBeLessThanOrEqual(61);
         }

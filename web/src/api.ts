@@ -1,6 +1,8 @@
 export interface ProgramLogo {
   on_light?: string;
   on_dark?: string;
+  vertical_on_light?: string;
+  vertical_on_dark?: string;
 }
 
 export interface ProgramSummary {
