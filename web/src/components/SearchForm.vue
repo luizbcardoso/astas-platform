@@ -21,20 +21,18 @@ function submit() {
 </script>
 
 <template>
-  <form role="search" class="flex w-full max-w-2xl flex-col gap-1.5" @submit.prevent="submit">
-    <Label for="busca">{{ t("search.label") }}</Label>
-    <div class="flex flex-col gap-2 tablet:flex-row tablet:items-start">
-      <Input
-        id="busca"
-        v-model="term"
-        type="search"
-        class="min-w-0 flex-1"
-        :hint="t('search.hint')"
-        :icon-leading="Search"
-        clearable
-        :clear-label="t('search.clear')"
-      />
-      <Button type="submit" class="min-h-11 shrink-0 tablet:min-h-9">{{ t("search.submit") }}</Button>
-    </div>
+  <form role="search" class="flex w-full max-w-2xl items-center gap-2" @submit.prevent="submit">
+    <Label for="busca" class="sr-only">{{ t("search.label") }}</Label>
+    <Input
+      id="busca"
+      v-model="term"
+      type="search"
+      class="min-w-0 flex-1 max-tablet:[&>div:first-child]:min-h-11"
+      :placeholder="t('search.placeholder')"
+      :icon-leading="Search"
+      clearable
+      :clear-label="t('search.clear')"
+    />
+    <Button type="submit" class="min-h-11 shrink-0 tablet:min-h-9">{{ t("search.submit") }}</Button>
   </form>
 </template>

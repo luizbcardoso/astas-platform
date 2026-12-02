@@ -149,7 +149,7 @@ for (const width of [360, 1280]) {
       expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     };
     await page.goto("/dashboard/ppgnano");
-    await check("Programa de Pós-Graduação em Nanociências");
+    await check(/^Nanociências/);
     await page.getByRole("link", { name: /Ver os 3 tópicos/ }).click();
     await check("Tópicos");
     await page.getByRole("link", { name: "Nanocápsulas para a pele" }).first().click();

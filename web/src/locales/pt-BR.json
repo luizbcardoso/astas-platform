@@ -70,10 +70,11 @@
     "label": "Buscar nos trabalhos",
     "hint": "Digite uma palavra da sua área de pesquisa e veja em quais tópicos ela aparece",
     "submit": "Buscar",
-    "clear": "Limpar busca"
+    "clear": "Limpar busca",
+    "placeholder": "Busque um tema: nanotubos, nanoemulsões…"
   },
   "home": {
-    "lead": "Teses e dissertações do programa, os temas que elas formam e como mudaram ao longo do tempo.",
+    "lead": "{works} teses e dissertações em {topics} tópicos, de {first} a {last}.",
     "numbers": "Números do programa",
     "works": "Trabalhos",
     "byDegree": "Dissertações / teses",
@@ -81,15 +82,14 @@
     "advisors": "Orientadores",
     "perYear": "Trabalhos por ano",
     "degreeFilter": "Tipo de trabalho",
-    "withoutYear": "{n} trabalhos sem ano ficaram fora do gráfico.",
     "featured": "Tópicos com mais trabalhos",
     "allTopics": "Ver os {n} tópicos",
     "changed": "O que mudou",
     "changedNote": "Participação de cada tópico nos trabalhos de {first} e de {last}. A participação, e não a contagem, porque os períodos têm tamanhos diferentes.",
     "grew": "Mais cresceram",
     "shrank": "Mais diminuíram",
-    "advisorsInsight": "{n} orientadores",
-    "perYearNote": "Dissertações e teses defendidas em cada ano."
+    "allYears": "Todos os anos",
+    "periodFilter": "Período"
   },
   "topics": {
     "lead": "Temas encontrados automaticamente nos textos dos trabalhos. Cada trabalho está no tópico que mais combina com ele.",

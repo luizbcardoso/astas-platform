@@ -98,10 +98,10 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 ## Pages
 
 **Início**
-- Program name as the `h1` on the left; the program's vertical mark on the right of the same row, in its own colours at 70% opacity, shown only when the row is at least 42 rem wide (D90); the UFN logo only in the footer (D86). A neutral notice only for programs not validated with their community (never PPGNano).
-- Search with the hint "Digite uma palavra da sua área de pesquisa e veja em quais tópicos ela aparece" (FR-D06).
-- 4 [Stat Cards](https://fuseui.overclk.tech/blocks/stat-card.md): works, dissertations/theses, first and last year, supervisors.
-- Works per year with a type filter ([Tabs](https://fuseui.overclk.tech/components/tabs.md): all, master's, doctorate).
+- `h1` with the program's area ("Nanociências", full name as hidden text) and a one-line lead from the data; the horizontal program logo on the right from 768 px (D97). A neutral notice only for programs not validated with their community (never PPGNano).
+- Search in one row with the placeholder "Busque um tema: nanotubos, nanoemulsões…" (FR-D06, D97).
+- [Chart Card](https://fuseui.overclk.tech/blocks/chart-card.md) "Trabalhos": total, a small [Donut](https://fuseui.overclk.tech/charts/donut-chart.md) with dissertations and theses, defences and supervisors (D97).
+- Works per year in a Chart Card with a type filter ([Tabs](https://fuseui.overclk.tech/components/tabs.md): all, master's, doctorate) and a period [Select](https://fuseui.overclk.tech/components/select.md), opening on the latest period on phones (D97).
 - Featured topics: 3–4 [Cards](https://fuseui.overclk.tech/components/card.md) with the code in large type, label, size and a Sparkline with values written.
 - "O que mudou": topics that grew or shrank most by **share** of works in the first and last period (%), both values written; raw counts mislead because periods differ in size.
 - SDGs of the program (Bar List).

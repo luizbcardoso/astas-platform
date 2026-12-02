@@ -70,10 +70,11 @@
     "label": "Search the works",
     "hint": "Type a word from your research area and see which topics it appears in",
     "submit": "Search",
-    "clear": "Clear search"
+    "clear": "Clear search",
+    "placeholder": "Search a theme: nanotubes, nanoemulsions…"
   },
   "home": {
-    "lead": "The program's theses and dissertations, the themes they form and how these changed over time.",
+    "lead": "{works} theses and dissertations in {topics} topics, {first} to {last}.",
     "numbers": "Program figures",
     "works": "Works",
     "byDegree": "Dissertations / theses",
@@ -81,15 +82,14 @@
     "advisors": "Supervisors",
     "perYear": "Works per year",
     "degreeFilter": "Type of work",
-    "withoutYear": "{n} works without a year are left out of the chart.",
     "featured": "Topics with the most works",
     "allTopics": "See the {n} topics",
     "changed": "What changed",
     "changedNote": "Share of each topic in the works of {first} and of {last}. Shares, not counts, because the periods differ in size.",
     "grew": "Grew most",
     "shrank": "Shrank most",
-    "advisorsInsight": "{n} supervisors",
-    "perYearNote": "Dissertations and theses defended each year."
+    "allYears": "All years",
+    "periodFilter": "Period"
   },
   "topics": {
     "lead": "Themes found automatically in the texts of the works. Each work is in the topic it matches best.",
