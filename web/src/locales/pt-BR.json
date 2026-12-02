@@ -49,7 +49,9 @@
     "works": "Trabalhos",
     "world": "O programa na literatura mundial",
     "method": "Como foi feito",
-    "soon": "Esta seção está em construção."
+    "soon": "Esta seção está em construção.",
+    "topic": "Tópico",
+    "work": "Trabalho"
   },
   "errors": {
     "notFoundCode": "404",
@@ -63,5 +65,149 @@
   "admin": {
     "title": "Administração",
     "soon": "O painel de administração está em construção."
+  },
+  "search": {
+    "label": "Buscar nos trabalhos",
+    "hint": "Digite uma palavra da sua área de pesquisa e veja em quais tópicos ela aparece",
+    "submit": "Buscar",
+    "clear": "Limpar busca"
+  },
+  "home": {
+    "lead": "Teses e dissertações do programa, os temas que elas formam e como mudaram ao longo do tempo.",
+    "numbers": "Números do programa",
+    "works": "Trabalhos",
+    "byDegree": "Dissertações / teses",
+    "years": "Defesas",
+    "advisors": "Orientadores",
+    "perYear": "Trabalhos por ano",
+    "degreeFilter": "Tipo de trabalho",
+    "withoutYear": "{n} trabalhos sem ano ficaram fora do gráfico.",
+    "featured": "Tópicos com mais trabalhos",
+    "allTopics": "Ver os {n} tópicos",
+    "changed": "O que mudou",
+    "changedNote": "Participação de cada tópico nos trabalhos de {first} e de {last}. A participação, e não a contagem, porque os períodos têm tamanhos diferentes.",
+    "grew": "Mais cresceram",
+    "shrank": "Mais diminuíram"
+  },
+  "topics": {
+    "lead": "Temas encontrados automaticamente nos textos dos trabalhos. Cada trabalho está no tópico que mais combina com ele.",
+    "count": "{n} tópicos",
+    "areaFilter": "Filtrar por grande área",
+    "allAreas": "Todas",
+    "size": "{n} trabalho | {n} trabalhos",
+    "shareLabel": "Participação de {code} por período: {values}",
+    "matrix": "Tópicos por período",
+    "matrixNote": "Número de trabalhos e, entre parênteses, a participação no período.",
+    "topic": "Tópico",
+    "ai": "gerado por IA",
+    "terms": "Termos principais",
+    "termsNote": "Palavras que o modelo associou ao tópico, em inglês, na ordem de peso.",
+    "evolution": "Evolução",
+    "period": "Período",
+    "worksCol": "Trabalhos",
+    "shareCol": "Participação",
+    "world": "Este tópico no mundo",
+    "worldNote": "Classificação OpenAlex mais frequente dos trabalhos do tópico: grande área › campo › subcampo e, abaixo, o tópico OpenAlex.",
+    "worksOf": "Trabalhos do tópico ({n})",
+    "invite": "Este tópico ({code}) é da sua área? Diga o que achou no questionário: escolha {code}."
+  },
+  "works": {
+    "lead": "Busque por palavra, filtre por tópico ou tipo e abra cada trabalho.",
+    "one": "Trabalho",
+    "degree": {
+      "all": "Todos",
+      "master": "Dissertação",
+      "doctorate": "Tese"
+    },
+    "anyTopic": "Todos os tópicos",
+    "topicFilter": "Tópico",
+    "degreeFilter": "Tipo",
+    "whereTerm": "Tópicos em que “{q}” aparece",
+    "results": "{n} trabalho | {n} trabalhos",
+    "emptyTitle": "Nenhum trabalho encontrado",
+    "emptyText": "Tente outra palavra ou tire um filtro.",
+    "inviteSearch": "Encontrou sua área? Avalie os tópicos no questionário, a partir da página",
+    "aiTranslation": "tradução por IA",
+    "openTede": "Abrir no TEDE",
+    "embargoed": "PDF sob embargo",
+    "author": "Autoria",
+    "advisor": "Orientação",
+    "coAdvisor": "Coorientação",
+    "committee": "Banca",
+    "keywords": "Palavras-chave",
+    "abstract": "Resumo",
+    "more": "Ler o resumo inteiro",
+    "less": "Mostrar menos",
+    "topics": "Tópicos deste trabalho",
+    "primary": "principal",
+    "secondary": "secundário",
+    "openalex": "Classificação OpenAlex:",
+    "similar": "Trabalhos parecidos",
+    "similarNote": "Os cinco trabalhos do programa com o texto mais parecido com este."
+  },
+  "areas": {
+    "physical_sciences": "Ciências Físicas",
+    "life_sciences": "Ciências da Vida",
+    "health_sciences": "Ciências da Saúde",
+    "social_sciences": "Ciências Sociais",
+    "multidisciplinary": "Multidisciplinar"
+  },
+  "world": {
+    "lead": "Onde os trabalhos do programa se encaixam na classificação da literatura mundial do OpenAlex.",
+    "prototype": "Protótipo: por enquanto só a classificação dos trabalhos. As tendências do mundo e do Brasil e os períodos com poucas publicações entram na etapa 7.",
+    "domains": "Grandes áreas",
+    "classified": "{n} trabalhos classificados pelo OpenAlex.",
+    "fields": "Campos",
+    "byTopic": "Subcampos mais frequentes em cada tópico"
+  },
+  "method": {
+    "lead": "Como os tópicos foram encontrados, de onde vêm os dados e quais são os limites.",
+    "name": {
+      "q": "O que é o ASTAS?",
+      "a": [
+        "ASTAS quer dizer AI-Driven Scientific Trend Analysis System: um sistema que usa inteligência artificial para analisar tendências científicas.",
+        "Ele mostra os temas das teses e dissertações de um programa de pós-graduação e compara esses temas com a literatura mundial."
+      ]
+    },
+    "data": {
+      "q": "De onde vêm os dados?",
+      "a": [
+        "Os trabalhos vêm do repositório TEDE da UFN, pelo protocolo OAI-PMH: título, resumo, palavras-chave, autoria, orientação e ano.",
+        "A classificação mundial vem do OpenAlex, um catálogo aberto da literatura científica."
+      ]
+    },
+    "topics": {
+      "q": "Como os tópicos foram encontrados?",
+      "a": [
+        "Um modelo de tópicos (NMF com 10 tópicos, o mesmo do Artigo 2) leu os textos dos trabalhos e agrupou os que usam palavras parecidas.",
+        "Cada trabalho entra no tópico que mais combina com ele. Os nomes dos tópicos foram escritos por IA a partir das palavras e dos trabalhos de cada grupo."
+      ]
+    },
+    "labels": {
+      "q": "Por que alguns títulos dizem “tradução por IA”?",
+      "a": [
+        "Quando o trabalho não tinha título em inglês, ele foi traduzido por IA. A marca mostra isso em cada caso."
+      ]
+    },
+    "world": {
+      "q": "O que é a comparação com o mundo?",
+      "a": [
+        "Cada trabalho recebeu uma classificação do OpenAlex: grande área, campo, subcampo e tópico. Isso mostra onde o programa se encaixa na literatura mundial.",
+        "Neste protótipo ainda não há tendências mundiais; elas entram numa etapa seguinte."
+      ]
+    },
+    "limits": {
+      "q": "Quais são os limites?",
+      "a": [
+        "Os tópicos são uma leitura automática: ajudam a ver o conjunto, mas não substituem a avaliação de quem conhece a área.",
+        "Os números dependem do que está no repositório; trabalhos sem ano ficam fora das séries."
+      ]
+    },
+    "privacy": {
+      "q": "O site guarda dados de quem visita?",
+      "a": [
+        "Não. A parte pública não tem login, cookies de rastreamento nem registro de acessos."
+      ]
+    }
   }
 }

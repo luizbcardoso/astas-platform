@@ -1,5 +1,6 @@
 /** Hand-written public API answers for the layout tests (D80). Not real data. */
 import { test as base, expect, type Page } from "@playwright/test";
+import { dashboardAnswer } from "./api-fixtures";
 
 const PROGRAM = {
   slug: "ppgnano",
@@ -28,6 +29,11 @@ export async function mockApi(page: Page) {
       ? route.fulfill({ json: PROGRAM })
       : route.fulfill({ status: 404, json: { detail: "program_not_found" } }),
   );
+  await page.route("**/api/public/programs/ppgnano/**", (route) => {
+    const url = new URL(route.request().url());
+    const answer = dashboardAnswer(url.pathname.replace("/api/public/programs/ppgnano/", ""), url.searchParams);
+    return answer ? route.fulfill({ json: answer }) : route.fulfill({ status: 404, json: { detail: "not_found" } });
+  });
 }
 
 export type Theme = "light" | "dark";

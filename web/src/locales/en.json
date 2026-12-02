@@ -49,7 +49,9 @@
     "works": "Works",
     "world": "The program in world literature",
     "method": "How it was made",
-    "soon": "This section is under construction."
+    "soon": "This section is under construction.",
+    "topic": "Topic",
+    "work": "Work"
   },
   "errors": {
     "notFoundCode": "404",
@@ -63,5 +65,149 @@
   "admin": {
     "title": "Administration",
     "soon": "The administration panel is under construction."
+  },
+  "search": {
+    "label": "Search the works",
+    "hint": "Type a word from your research area and see which topics it appears in",
+    "submit": "Search",
+    "clear": "Clear search"
+  },
+  "home": {
+    "lead": "The program's theses and dissertations, the themes they form and how these changed over time.",
+    "numbers": "Program figures",
+    "works": "Works",
+    "byDegree": "Dissertations / theses",
+    "years": "Defences",
+    "advisors": "Supervisors",
+    "perYear": "Works per year",
+    "degreeFilter": "Type of work",
+    "withoutYear": "{n} works without a year are left out of the chart.",
+    "featured": "Topics with the most works",
+    "allTopics": "See the {n} topics",
+    "changed": "What changed",
+    "changedNote": "Share of each topic in the works of {first} and of {last}. Shares, not counts, because the periods differ in size.",
+    "grew": "Grew most",
+    "shrank": "Shrank most"
+  },
+  "topics": {
+    "lead": "Themes found automatically in the texts of the works. Each work is in the topic it matches best.",
+    "count": "{n} topics",
+    "areaFilter": "Filter by broad area",
+    "allAreas": "All",
+    "size": "{n} work | {n} works",
+    "shareLabel": "Share of {code} by period: {values}",
+    "matrix": "Topics by period",
+    "matrixNote": "Number of works and, in brackets, the share of the period.",
+    "topic": "Topic",
+    "ai": "AI-generated",
+    "terms": "Main terms",
+    "termsNote": "Words the model linked to the topic, in English, by weight.",
+    "evolution": "Evolution",
+    "period": "Period",
+    "worksCol": "Works",
+    "shareCol": "Share",
+    "world": "This topic in the world",
+    "worldNote": "Most frequent OpenAlex classification of the topic's works: domain › field › subfield and, below, the OpenAlex topic.",
+    "worksOf": "Works of the topic ({n})",
+    "invite": "Is this topic ({code}) in your area? Tell us in the questionnaire: choose {code}."
+  },
+  "works": {
+    "lead": "Search by word, filter by topic or type and open each work.",
+    "one": "Work",
+    "degree": {
+      "all": "All",
+      "master": "Dissertation",
+      "doctorate": "Thesis"
+    },
+    "anyTopic": "All topics",
+    "topicFilter": "Topic",
+    "degreeFilter": "Type",
+    "whereTerm": "Topics where “{q}” appears",
+    "results": "{n} work | {n} works",
+    "emptyTitle": "No works found",
+    "emptyText": "Try another word or remove a filter.",
+    "inviteSearch": "Found your area? Rate the topics in the questionnaire, from the page",
+    "aiTranslation": "AI translation",
+    "openTede": "Open in TEDE",
+    "embargoed": "PDF under embargo",
+    "author": "Author",
+    "advisor": "Supervisor",
+    "coAdvisor": "Co-supervisor",
+    "committee": "Committee",
+    "keywords": "Keywords",
+    "abstract": "Abstract",
+    "more": "Read the whole abstract",
+    "less": "Show less",
+    "topics": "Topics of this work",
+    "primary": "main",
+    "secondary": "secondary",
+    "openalex": "OpenAlex classification:",
+    "similar": "Similar works",
+    "similarNote": "The five works of the program whose text is closest to this one."
+  },
+  "areas": {
+    "physical_sciences": "Physical Sciences",
+    "life_sciences": "Life Sciences",
+    "health_sciences": "Health Sciences",
+    "social_sciences": "Social Sciences",
+    "multidisciplinary": "Multidisciplinary"
+  },
+  "world": {
+    "lead": "Where the program's works fit in OpenAlex's classification of world literature.",
+    "prototype": "Prototype: for now only the classification of the works. World and Brazil trends and periods with few publications come in stage 7.",
+    "domains": "Domains",
+    "classified": "{n} works classified by OpenAlex.",
+    "fields": "Fields",
+    "byTopic": "Most frequent subfields in each topic"
+  },
+  "method": {
+    "lead": "How the topics were found, where the data comes from and what the limits are.",
+    "name": {
+      "q": "What is ASTAS?",
+      "a": [
+        "ASTAS stands for AI-Driven Scientific Trend Analysis System: a system that uses artificial intelligence to analyse scientific trends.",
+        "It shows the themes of a graduate program's theses and dissertations and compares them with world literature."
+      ]
+    },
+    "data": {
+      "q": "Where does the data come from?",
+      "a": [
+        "The works come from UFN's TEDE repository through the OAI-PMH protocol: title, abstract, keywords, author, supervisor and year.",
+        "The world classification comes from OpenAlex, an open catalogue of scientific literature."
+      ]
+    },
+    "topics": {
+      "q": "How were the topics found?",
+      "a": [
+        "A topic model (NMF with 10 topics, the one from Paper 2) read the texts of the works and grouped those that use similar words.",
+        "Each work goes to the topic it matches best. Topic names were written by AI from the words and works of each group."
+      ]
+    },
+    "labels": {
+      "q": "Why do some titles say “AI translation”?",
+      "a": [
+        "When a work had no English title, it was translated by AI. The mark shows this case by case."
+      ]
+    },
+    "world": {
+      "q": "What is the comparison with the world?",
+      "a": [
+        "Each work received an OpenAlex classification: domain, field, subfield and topic. This shows where the program fits in world literature.",
+        "This prototype has no world trends yet; they come in a later stage."
+      ]
+    },
+    "limits": {
+      "q": "What are the limits?",
+      "a": [
+        "Topics are an automatic reading: they help to see the whole, but do not replace the judgement of people who know the area.",
+        "The numbers depend on what is in the repository; works without a year are left out of the series."
+      ]
+    },
+    "privacy": {
+      "q": "Does the site keep data about visitors?",
+      "a": [
+        "No. The public part has no login, no tracking cookies and no access log."
+      ]
+    }
   }
 }

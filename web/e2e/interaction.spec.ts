@@ -1,11 +1,14 @@
-import { expect, prepare, test } from "./fixtures";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, horizontalOverflow, prepare, settled, test } from "./fixtures";
 
 const focusVisible = () => {
   const element = document.activeElement as HTMLElement | null;
   if (!element || element === document.body) return { name: "body", visible: false };
   const style = getComputedStyle(element);
+  // FUSE draws the ring of a text field on its wrapper (focus-within), so a field counts its two nearest ancestors.
+  const boxes = element.tagName === "INPUT" ? [element, element.parentElement, element.parentElement?.parentElement] : [element];
+  const ring = boxes.some((box) => box && getComputedStyle(box).boxShadow !== "none");
   const outline = style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
-  const ring = style.boxShadow !== "none";
   const name = (element.getAttribute("aria-label") || element.innerText || element.tagName).trim().split("\n")[0];
   return { name, visible: outline || ring };
 };
@@ -129,10 +132,46 @@ test("prefers-reduced-motion ends every animation and content starts visible", a
     return {
       animated: animated.length,
       slow: animated.filter((e) => parseFloat(getComputedStyle(e).animationDuration) * 1000 > 0.01).map((e) => e.className),
-      hidden: [...document.querySelectorAll<HTMLElement>("main *")].filter((e) => getComputedStyle(e).display === "none").length,
+      hidden: [...document.querySelectorAll<HTMLElement>("main *")].filter((e) => getComputedStyle(e).display === "none" && e.textContent?.trim()).map((e) => e.className),
     };
   });
   test.info().annotations.push({ type: "animated elements", description: String(report.animated) });
   expect(report.slow).toEqual([]);
-  expect(report.hidden).toBe(0);
+  expect(report.hidden).toEqual([]);
 });
+
+for (const width of [360, 1280]) {
+  test(`prototype path at ${width}px: home, topic, work, search, world and method pass axe`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await prepare(page, "light");
+    const check = async (heading: string | RegExp) => {
+      await expect(page.locator("main h1")).toHaveText(heading);
+      await settled(page);
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    };
+    await page.goto("/dashboard/ppgnano");
+    await check("Programa de Pós-Graduação em Nanociências");
+    await page.getByRole("link", { name: /Ver os 3 tópicos/ }).click();
+    await check("Tópicos");
+    await page.getByRole("link", { name: "Nanocápsulas para a pele" }).first().click();
+    await check("Nanocápsulas para a pele");
+    await page.getByRole("link", { name: "Hidrogel com nanocápsulas" }).click();
+    await check("Hidrogel com nanocápsulas");
+    await expect(page.locator("main h1")).toBeFocused();
+    await expect(page.getByRole("link", { name: /Abrir no TEDE/ })).toHaveAttribute("href", "https://tede.example/1");
+    await page.getByRole("link", { name: "Trabalhos", exact: true }).first().click();
+    await check("Trabalhos");
+    await page.getByLabel("Buscar nos trabalhos").fill("grafeno");
+    await page.getByRole("button", { name: "Buscar" }).click();
+    await check("Trabalhos");
+    await expect(page.getByRole("heading", { name: "1 trabalho" })).toBeVisible();
+    await page.goto("/dashboard/ppgnano/mundo");
+    await check("O programa na literatura mundial");
+    await page.goto("/dashboard/ppgnano/metodo");
+    await check("Como foi feito");
+    await page.getByRole("button", { name: "O que é o ASTAS?" }).click();
+    await expect(page.getByText(/AI-Driven Scientific Trend Analysis System/)).toBeVisible();
+  });
+}

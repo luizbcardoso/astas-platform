@@ -19,10 +19,12 @@ export const router = createRouter({
       component: () => import("@/layouts/DashboardLayout.vue"),
       children: [
         { path: "", name: "home", component: () => import("@/pages/HomePage.vue"), meta: { title: "pages.home" } },
-        { path: "topicos", name: "topics", component: () => import("@/pages/SectionPage.vue"), meta: { title: "pages.topics" } },
-        { path: "trabalhos", name: "works", component: () => import("@/pages/SectionPage.vue"), meta: { title: "pages.works" } },
-        { path: "mundo", name: "world", component: () => import("@/pages/SectionPage.vue"), meta: { title: "pages.world" } },
-        { path: "metodo", name: "method", component: () => import("@/pages/SectionPage.vue"), meta: { title: "pages.method" } },
+        { path: "topicos", name: "topics", component: () => import("@/pages/TopicsPage.vue"), meta: { title: "pages.topics" } },
+        { path: "topicos/:code", name: "topic", component: () => import("@/pages/TopicPage.vue"), meta: { title: "pages.topic" } },
+        { path: "trabalhos", name: "works", component: () => import("@/pages/WorksPage.vue"), meta: { title: "pages.works" } },
+        { path: "trabalhos/:id", name: "work", component: () => import("@/pages/WorkPage.vue"), meta: { title: "pages.work" } },
+        { path: "mundo", name: "world", component: () => import("@/pages/WorldPage.vue"), meta: { title: "pages.world" } },
+        { path: "metodo", name: "method", component: () => import("@/pages/MethodPage.vue"), meta: { title: "pages.method" } },
       ],
     },
     { path: "/admin/:rest(.*)*", name: "admin", component: () => import("@/pages/AdminPage.vue"), meta: { title: "admin.title" } },
@@ -52,10 +54,16 @@ export function documentTitle(route: RouteLocationNormalized, program?: string):
 router.afterEach(async (to, from) => {
   if (!from.matched.length || to.path === from.path) return;
   await nextTick();
-  window.setTimeout(() => {
+  // Pages that load data render their h1 only when it arrives: look again for up to 2 s.
+  let tries = 0;
+  const focusHeading = () => {
     const heading = document.querySelector<HTMLElement>("main h1");
-    if (!heading) return;
+    if (!heading) {
+      if (++tries < 40) window.setTimeout(focusHeading, 50);
+      return;
+    }
     if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
     heading.focus();
-  }, 0);
+  };
+  window.setTimeout(focusHeading, 0);
 });

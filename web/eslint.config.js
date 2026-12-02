@@ -10,6 +10,7 @@ export default withVueTs(
       "test-results/**",
       "playwright-report/**",
       "src/ui/**",
+      "src/charts/**",
       "src/lib/**",
       "src/composables/useColorMode.ts",
       "src/composables/useMediaQuery.ts",
