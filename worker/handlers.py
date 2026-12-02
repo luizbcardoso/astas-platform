@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from core.config import get_settings
 from core.data import clean, oai, pipeline, webcheck
 from core.data.programs import load_config, sync_programs
+from core.data.tede import Tede
 from core.jobs import Handler, JobContext
 
 USER_AGENT = "ASTAS research harvester (UFN)"
@@ -61,9 +62,18 @@ def web_check(context: JobContext) -> None:
 def clean_records(context: JobContext) -> None:
     """FR-A04, "Limpar de novo": rebuilds the clean data from the harvested records."""
     audit = clean.Audit()
-    with Session(context.engine) as session:
+    settings = get_settings()
+    with Session(context.engine) as session, http_client() as client:
         records = pipeline.build_records(session, audit)
         context.metric["cleaning"] = pipeline.cleaning_report(records, audit)
+        context.progress(0.1)
+        tede = Tede(session, client, webcheck.web_base(settings.tede_oai_url).removesuffix("/handle/UFN-BDTD"))
+        found = pipeline.unify_people(records, tede, audit)
+        session.commit()
+        context.metric["people"] = pipeline.people_report(found)
+        context.metric["typo_merges"] = [(r["given"], r["other"]) for r in found.typo_review
+                                         if r["decision"] == "merge"]
+        context.metric["tede_fetched"] = tede.fetched
     context.metric["abstract_language_handles"] = [
         (event["handle"], event["field"], event["detected"]) for event in audit.events
         if event["rule"] == "abstract_language"]

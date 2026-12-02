@@ -111,3 +111,22 @@ Coverage before deduplication, all collections (n = 1116) and collection 280 (n 
 | research_line | 1116 | 267 | program | 1116 | 267 |
 
 **Evidence:** Paper 1 counts reproduced, no difference to explain. Tests: `tests/test_clean.py` (16 cases: the 8 name examples of Paper 1, keyword splitting with `L. monocytogenes`, language routing and its audit entry, mixed text, dates, funders, the `+` URL fix, one full record).
+
+## E3-06. Researchers
+
+`core/data/people.py` ports §9 and §9b: the three unification levels (spelling; particles and middle-name order; omitted middle names only when exactly one longer form fits), near misses (same last name and similarity ≥ 0.9, or a first-name prefix), and the typo check against the thesis text (the distinguishing word within 3 words of another word of the name) and the item page. The evidence comes from `core/data/tede.py`, which keeps every TEXT bitstream and item page it reads in `work.cache`, keyed by URL and MD5.
+
+| Metric | Platform | Paper 1 |
+|---|---|---|
+| Distinct spellings | 2070 | 2070 |
+| Groups by level: spelling / particles and order / omitted middle | 78 / 15 / 24 | 78 / 15 / 24 |
+| People after unification | 1933 | 1933 |
+| Short forms that fit several people (left as they are) | 1 (`Helmoz Appelt`) | 1 |
+| Near-miss pairs reviewed / merged | 50 / 18 | 50 / 18 |
+| Records checked; TEDE page shows the metadata spelling | 62; 62/62 | 62; 62/62 |
+| PDF evidence: typo / as given / both / not found / no text | 21 / 11 / 6 / 22 / 2 | 21 / 11 / 6 / 22 / 2 |
+| **People** | **1915** | **1915** |
+
+The first run read 107 pages and bitstreams from the TEDE (24.9 s for the whole job); the rerun read none and took 1.9 s with the same result. The ambiguous short form and the 32 kept pairs become review items in the load (E3-09). Tests: `tests/test_people.py` (levels and the uniqueness guard, `Diego da Silva Alves` ≠ `Diego Alves Silva`, a merged typo and a kept `Alexandra`/`Alexandre`, the evidence window, author written as supervisor).
+
+**Evidence:** 1915 people, as in Paper 1.

@@ -10,7 +10,8 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from core.data import clean, oai
+from core.data import clean, oai, people
+from core.data.tede import Tede
 from core.db.models import OaiRecord
 
 CASE_STUDY = "280"
@@ -38,4 +39,54 @@ def cleaning_report(records: list[dict[str, Any]], audit: clean.Audit) -> dict[s
         "keywords_pt": sum(len(record["keywords_pt"]) for record in records),
         "short_keywords": dict(short_keywords),
         "missing_date_280": sorted(r["handle"].rsplit("/", 1)[-1] for r in case if r["issue_date"] is None),
+    }
+
+
+def text_url(record: dict[str, Any]) -> tuple[str | None, str | None]:
+    for item in record["files"]:
+        if item["bundle"] == "TEXT":
+            return item["url"], item["md5"]
+    return None, None
+
+
+def unify_people(records: list[dict[str, Any]], tede: Tede, audit: clean.Audit) -> people.People:
+    """E3-06 over all records; the PDF text and the item page are read only for the near misses."""
+    tokens_cache: dict[str, list[str] | None] = {}
+
+    def tokens(record: dict[str, Any]) -> list[str] | None:
+        if record["handle"] not in tokens_cache:
+            url, md5 = text_url(record)
+            answer = tede.text(url, md5) if url else {"text": None}
+            text = answer.get("text")
+            tokens_cache[record["handle"]] = clean.fold(text).split() if text else None
+        return tokens_cache[record["handle"]]
+
+    def evidence(record: dict[str, Any], given: str, other: str) -> str:
+        return people.pdf_evidence(tokens(record), given, other)
+
+    def tede_shows(record: dict[str, Any], given: str, other: str) -> bool:
+        page = clean.fold(tede.item_page(record["handle"]).get("text") or "")
+        distinct = set(people.name_words(given)) - set(people.name_words(other))
+        return bool(page) and all(f" {word} " in f" {page} " for word in distinct)
+
+    result = people.People()
+    people.unify(records, result)
+    people.review_typos(records, result, evidence, tede_shows, audit)
+    return result
+
+
+def people_report(result: people.People) -> dict[str, Any]:
+    review = result.typo_review
+    return {
+        "spellings": result.spellings,
+        "after_unification": result.unified_people,
+        "groups_by_level": result.groups_by_level,
+        "ambiguous_short_forms": len(result.ambiguous),
+        "pairs_reviewed": len(review),
+        "merged": sum(row["decision"] == "merge" for row in review),
+        "records_checked": sum(row["records"] for row in review),
+        "tede_shows_given": sum(row["tede_shows_given"] for row in review),
+        "pdf_evidence": {kind: sum(row[f"pdf_{kind}"] for row in review)
+                         for kind in ("typo", "as_given", "both", "not_found", "no_text")},
+        "people": result.people,
     }
