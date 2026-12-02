@@ -1,0 +1,67 @@
+{
+  "app": {
+    "name": "ASTAS",
+    "fullName": "AI-Driven Scientific Trend Analysis System",
+    "documentTitle": "{page} · {program} · ASTAS"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "newTab": "(opens in a new tab)",
+    "sections": "Dashboard sections",
+    "settings": "Language and theme"
+  },
+  "nav": {
+    "home": "Home",
+    "topics": "Topics",
+    "works": "Works",
+    "world": "World",
+    "method": "How it was made",
+    "more": "More"
+  },
+  "settings": {
+    "language": "Language",
+    "switchLanguage": "Português",
+    "switchLanguageLang": "pt-BR",
+    "theme": "Theme",
+    "toDark": "Use dark theme",
+    "toLight": "Use light theme"
+  },
+  "invite": {
+    "full": "Rate the topics (5 min)",
+    "short": "Rate"
+  },
+  "footer": {
+    "credit": "Developed by Luiz Batista Cardoso · design with FUSE UI by Overclock"
+  },
+  "brand": {
+    "ufn": "Universidade Franciscana",
+    "overclock": "Overclock"
+  },
+  "programs": {
+    "title": "Published dashboards",
+    "lead": "Choose a UFN graduate program.",
+    "empty": "No program published yet.",
+    "notValidated": "This dashboard has not yet been reviewed with the program's community."
+  },
+  "pages": {
+    "home": "Home",
+    "topics": "Topics",
+    "works": "Works",
+    "world": "The program in world literature",
+    "method": "How it was made",
+    "soon": "This section is under construction."
+  },
+  "errors": {
+    "notFoundCode": "404",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The address does not exist or the program has not been published yet.",
+    "back": "Go back",
+    "home": "Go to dashboards",
+    "load": "Could not load.",
+    "retry": "Try again"
+  },
+  "admin": {
+    "title": "Administration",
+    "soon": "The administration panel is under construction."
+  }
+}

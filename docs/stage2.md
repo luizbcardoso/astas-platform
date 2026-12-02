@@ -152,3 +152,84 @@ GET /api/public/programs/ppgnano 404 {"detail": "program_not_found"}
 ```
 
 nginx wrote no access-log line for these public requests.
+
+## E2-09. FUSE, theme, palette, i18n and base layout
+
+**FUSE:** `npx @overclock/fuse-ui@0.8.0 init` (tokens, `cn()`, `@` alias), then `add` for the components of D82; `npx @overclock/fuse-ui@0.8.0 diff` reports "Everything is up to date", so no copied file was edited. ASTAS tokens live in `web/src/assets/css/theme.css`, the file the [theming guide](https://fuseui.overclk.tech/getting-started/theming.md) reserves for the project. Dark mode is FUSE's `.dark` class with `useColorMode` and the inline script against a flash of the wrong theme ([dark mode guide](https://fuseui.overclk.tech/getting-started/dark-mode.md)).
+
+**i18n:** [vue-i18n](https://vue-i18n.intlify.dev/) with `web/src/locales/pt-BR.json` (default) and `en.json`; `?lang=` wins, then the stored choice, then Portuguese; `?lang` is carried across internal links; `<html lang>` follows; Portuguese program names inside English pages get `lang="pt-BR"`. FUSE's own component strings (close buttons, landmark names) come from its `pt-BR` and `en` locales through a reactive `createFuseLocale`.
+
+**Layout:** skip link to `main` (focusable), `document.title` as "page · program · ASTAS", focus moved to the page's `h1` after every in-app navigation ([WCAG 2.4.3](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)). Below 768 px: top bar (mark, acronym, "Avaliar", "Mais" Sheet with method link, language and theme) and a fixed bottom bar of four Buttons, with content padding equal to the bar plus `env(safe-area-inset-bottom)`; 768–1279 px: FUSE Navbar; from 1280 px: FUSE Sidebar. Footer with program, UFN and Overclock logos (on-light and on-dark files, D48) and the NFR13 credit. Pages are placeholders until E2-13; unknown routes and unpublished programs show the FUSE Error Page.
+
+**Palette** (`config/palette.yaml`, D83), measured from the CSS the app ships (`web/scripts/palette.ts`; 33 assertions in `web/tests/palette.test.ts`):
+
+**Light theme**
+
+| Text pair | Ratio |
+|---|---|
+| foreground on background | 13.11 |
+| muted-foreground on background | 6.47 |
+| muted-foreground on muted | 5.93 |
+| card-foreground on card | 13.11 |
+| primary-text on background | 6.45 |
+| primary-text on card | 6.45 |
+| primary-foreground on primary | 6.45 |
+
+| Area | Colour | vs background | vs card |
+|---|---|---|---|
+| physical_sciences | `#5000cf` | 9.37 | 9.37 |
+| life_sciences | `#175200` | 9.36 | 9.36 |
+| health_sciences | `#67001a` | 13.19 | 13.19 |
+| social_sciences | `#bd8a00` | 3.09 | 3.09 |
+| multidisciplinary | `#667a85` | 4.48 | 4.48 |
+
+| Vision | Closest pair | ΔE2000 |
+|---|---|---|
+| normal | physical_sciences / multidisciplinary | 22.31 |
+| protanopia | life_sciences / social_sciences | 26.13 |
+| deuteranopia | life_sciences / health_sciences | 19.54 |
+| tritanopia | life_sciences / multidisciplinary | 21.80 |
+
+**Dark theme**
+
+| Text pair | Ratio |
+|---|---|
+| foreground on background | 15.74 |
+| muted-foreground on background | 7.47 |
+| muted-foreground on muted | 5.70 |
+| card-foreground on card | 12.01 |
+| primary-text on background | 7.45 |
+| primary-text on card | 5.69 |
+| primary-foreground on primary | 7.41 |
+
+| Area | Colour | vs background | vs card |
+|---|---|---|---|
+| physical_sciences | `#aa74ff` | 5.44 | 4.15 |
+| life_sciences | `#5aa13e` | 5.40 | 4.12 |
+| health_sciences | `#ff4e7b` | 5.42 | 4.14 |
+| social_sciences | `#eac300` | 10.07 | 7.68 |
+| multidisciplinary | `#a0adb4` | 7.47 | 5.70 |
+
+| Vision | Closest pair | ΔE2000 |
+|---|---|---|
+| normal | physical_sciences / multidisciplinary | 15.70 |
+| protanopia | life_sciences / social_sciences | 16.15 |
+| deuteranopia | health_sciences / multidisciplinary | 16.83 |
+| tritanopia | life_sciences / multidisciplinary | 16.75 |
+
+Thresholds: 4.5:1 for text ([WCAG 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)), 3:1 for area colours ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)), ΔE2000 ≥ 10 between any two area colours under each simulated vision (our choice, [CIEDE2000](https://doi.org/10.1002/col.20070); simulation by [Machado et al., 2009](https://doi.org/10.1109/TVCG.2009.113) in [culori](https://culorijs.org/api/)). The tightest value is the gold of social sciences in the light theme, 3.09:1. SDG colours are not in this check: their number and name are always written, so the dot is decorative (`notes/sdg.md`).
+
+**Images:** `web` is now a Node 26.13.1 build stage plus nginx serving `dist` (103 MB); a root `.dockerignore` keeps `.env`, `data/`, `node_modules` and the git history out of every build context.
+
+**What failed:**
+- The first area palette (blue, green, purple, orange) had ΔE 2.89 between blue and purple under deuteranopia; replaced by the search result (D83).
+- TypeScript 7.0.2 is the newest, but typescript-eslint 8.73 accepts `<6.1.0`; 6.0.3 kept (D84). TypeScript 6 also deprecates `baseUrl`, removed from `tsconfig.app.json`.
+- `@axe-core/playwright` declares `playwright-core` only as a peer and npm installed 1.65.2 next to the 1.65.1 of `@playwright/test`, which broke the `Page` type in the image build; `playwright-core` is now a pinned dev dependency.
+- FUSE Buttons are at most 40 px tall; on phones the 44 px target comes from `min-h-11` through `class` (D82).
+- The FUSE Error Page `h1` has no `tabindex`, so focus could not move to it; the router adds `tabindex="-1"` at runtime.
+- The questionnaire link (`survey_url`) lives only in `work.program` (FR-A02), but the dashboard reads only `pub`: **open question**, see the end of this file. The invite is built and tested with a mocked link.
+
+## Open questions
+
+- **Questionnaire link on the dashboard (FR-D09).** `survey_url` is set in the admin and stored only in `work.program`, while the dashboard reads only `pub` (D73, D78). Options: copy it into `pub.program` at publish time (a new link needs a republish), or a small public read of that one column. To decide before E10-05.
+- **One job at a time (FR-A13 vs D57).** The queue enforces "one job overall"; to confirm whether CPU jobs may run next to a GPU job.

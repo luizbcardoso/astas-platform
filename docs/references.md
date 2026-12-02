@@ -172,17 +172,25 @@ Version = latest on npm or PyPI on that date. The pinned version is chosen in th
 
 | Tool | Documentation | Version (licence) |
 |---|---|---|
-| Vue | https://vuejs.org/guide/introduction.html | 3.5.46 (MIT) |
-| Vue Router | https://router.vuejs.org/ | 5.6.0 (MIT) |
-| Vite | https://vite.dev/guide/ | 8.4.0 (MIT) |
-| vue-i18n | https://vue-i18n.intlify.dev/ | 11.4.24 (MIT) |
-| Tailwind CSS | https://tailwindcss.com/docs/installation/using-vite | 4.3.5 (MIT) |
-| Reka UI | https://reka-ui.com/ | 2.12.0 (MIT) |
-| FUSE UI (CLI) | https://fuseui.overclk.tech/llms.txt | 0.8.0 (MIT) |
+| Vue | https://vuejs.org/guide/introduction.html | 3.5.46 (MIT); 3.5.45 pinned 2026-12-02 (D84) |
+| Vue Router | https://router.vuejs.org/ | 5.6.0 (MIT); 5.5.1 pinned |
+| Vite | https://vite.dev/guide/ | 8.4.0 (MIT); 8.3.8 pinned, @vitejs/plugin-vue 6.0.11 |
+| vue-i18n | https://vue-i18n.intlify.dev/ | 11.4.24 (MIT); 11.4.22 pinned |
+| Tailwind CSS | https://tailwindcss.com/docs/installation/using-vite | 4.3.5 (MIT), pinned with @tailwindcss/vite 4.3.5 |
+| Reka UI | https://reka-ui.com/ | 2.12.0 (MIT), pinned: FUSE's floor (D84) |
+| FUSE UI (CLI) | https://fuseui.overclk.tech/llms.txt | 0.8.0 (MIT), used 2026-12-02 |
+| TypeScript | https://www.typescriptlang.org/docs/ | 6.0.3 pinned (7.0.2 newest; D84) |
+| vue-tsc | https://github.com/vuejs/language-tools | 3.3.14 |
+| Node.js (web build image) | https://nodejs.org/en/about/previous-releases | 26.13.1 LTS, `node:26.13.1-trixie-slim` |
+| @lucide/vue, class-variance-authority, clsx, tailwind-merge | https://lucide.dev/guide/packages/lucide-vue , https://cva.style/docs , https://github.com/lukeed/clsx , https://github.com/dcastil/tailwind-merge | 1.85.0, 0.7.1, 2.1.1, 3.7.3 (installed by FUSE, pinned; D84) |
+| culori (palette check) | https://culorijs.org/api/ | 4.0.2 (MIT); Machado 2009 CVD simulation, CIEDE2000, WCAG ratio |
+| yaml (palette check) | https://eemeli.org/yaml/ | 2.9.1 |
+| Vitest | https://vitest.dev/ | 5.1.1 |
+| @axe-core/playwright | https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright | 4.14.0 (MPL-2.0) |
 | Unovis (likely base of FUSE charts) | https://unovis.dev/ | 1.8.1 (Apache-2.0) |
 | Cytoscape.js | https://js.cytoscape.org/ | 3.35.0 (MIT) |
 | three.js (evaluated, not used) | https://threejs.org/ | — |
-| Playwright | https://playwright.dev/docs/intro | 1.65.1 (Apache-2.0) |
+| Playwright | https://playwright.dev/docs/intro | 1.65.1 (Apache-2.0); image `mcr.microsoft.com/playwright:v1.65.1-noble`, playwright-core 1.65.1 pinned |
 | Mermaid CLI | https://github.com/mermaid-js/mermaid-cli | 12.2.0 (MIT) |
 | FastAPI | https://fastapi.tiangolo.com/ | 0.165.0 |
 | SQLAlchemy | https://docs.sqlalchemy.org/en/20/ | 2.1.9 |

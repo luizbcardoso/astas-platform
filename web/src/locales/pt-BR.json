@@ -1,0 +1,67 @@
+{
+  "app": {
+    "name": "ASTAS",
+    "fullName": "AI-Driven Scientific Trend Analysis System",
+    "documentTitle": "{page} · {program} · ASTAS"
+  },
+  "a11y": {
+    "skip": "Pular para o conteúdo",
+    "newTab": "(abre em nova aba)",
+    "sections": "Seções do painel",
+    "settings": "Idioma e tema"
+  },
+  "nav": {
+    "home": "Início",
+    "topics": "Tópicos",
+    "works": "Trabalhos",
+    "world": "Mundo",
+    "method": "Como foi feito",
+    "more": "Mais"
+  },
+  "settings": {
+    "language": "Idioma",
+    "switchLanguage": "English",
+    "switchLanguageLang": "en",
+    "theme": "Tema",
+    "toDark": "Usar tema escuro",
+    "toLight": "Usar tema claro"
+  },
+  "invite": {
+    "full": "Avaliar os tópicos (5 min)",
+    "short": "Avaliar"
+  },
+  "footer": {
+    "credit": "Desenvolvido por Luiz Batista Cardoso · design com FUSE UI, da Overclock"
+  },
+  "brand": {
+    "ufn": "Universidade Franciscana",
+    "overclock": "Overclock"
+  },
+  "programs": {
+    "title": "Painéis publicados",
+    "lead": "Escolha um programa de pós-graduação da UFN.",
+    "empty": "Nenhum programa publicado ainda.",
+    "notValidated": "Este painel ainda não foi avaliado com a comunidade do programa."
+  },
+  "pages": {
+    "home": "Início",
+    "topics": "Tópicos",
+    "works": "Trabalhos",
+    "world": "O programa na literatura mundial",
+    "method": "Como foi feito",
+    "soon": "Esta seção está em construção."
+  },
+  "errors": {
+    "notFoundCode": "404",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundDescription": "O endereço não existe ou o programa ainda não foi publicado.",
+    "back": "Voltar",
+    "home": "Ir para os painéis",
+    "load": "Não foi possível carregar.",
+    "retry": "Tentar de novo"
+  },
+  "admin": {
+    "title": "Administração",
+    "soon": "O painel de administração está em construção."
+  }
+}
