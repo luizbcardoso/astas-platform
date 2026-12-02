@@ -23,6 +23,21 @@
 | Passage retrieval (RAG) | LLM context | It beats the other context strategies (E5-04b) |
 | External LLM API | Calibration ceiling | The local Qwen3 is not reliable (D43; Luiz decides) |
 
+## Layout
+
+| Folder | Content |
+|---|---|
+| `core/` | Code shared by API and worker: configuration, logger, database models, job queue |
+| `api/` | FastAPI app (public and admin routes) |
+| `worker/` | Job runner and CLI (`python -m worker`) |
+| `migrations/` | Alembic migrations |
+| `web/` | Vue app and nginx configuration; `web/public/brand/` holds the logos |
+| `docker/` | Dockerfiles |
+| `tests/` | pytest, with hand-written fixtures (D80) |
+| `config/` | Fixed YAML (programs, SDGs, questionnaire, training areas) |
+
+`core/` is not in E2-01's original list: API and worker share the models and the queue, and neither should import the other.
+
 ## Routes
 
 | Route | Access | Use |
