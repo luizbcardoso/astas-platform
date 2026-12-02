@@ -4,7 +4,7 @@ import httpx
 from sqlalchemy.orm import Session
 
 from core.config import get_settings
-from core.data import oai, webcheck
+from core.data import clean, oai, pipeline, webcheck
 from core.data.programs import load_config, sync_programs
 from core.jobs import Handler, JobContext
 
@@ -58,4 +58,19 @@ def web_check(context: JobContext) -> None:
     context.log("web_check.done", mismatches=context.metric["mismatches"])
 
 
-HANDLERS: dict[str, Handler] = {"sample": sample, "harvest": harvest, "web_check": web_check}
+def clean_records(context: JobContext) -> None:
+    """FR-A04, "Limpar de novo": rebuilds the clean data from the harvested records."""
+    audit = clean.Audit()
+    with Session(context.engine) as session:
+        records = pipeline.build_records(session, audit)
+        context.metric["cleaning"] = pipeline.cleaning_report(records, audit)
+    context.metric["abstract_language_handles"] = [
+        (event["handle"], event["field"], event["detected"]) for event in audit.events
+        if event["rule"] == "abstract_language"]
+    context.metric["funding_dropped_values"] = [event["value"] for event in audit.events
+                                                if event["rule"] == "funding_dropped"]
+    context.log("clean.done", records=len(records))
+
+
+HANDLERS: dict[str, Handler] = {"sample": sample, "harvest": harvest, "web_check": web_check,
+                                "clean": clean_records}

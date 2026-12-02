@@ -9,7 +9,7 @@ Source read: `astas-minimal/01_extract.ipynb`, `02_transform.ipynb`, `03_load.ip
 | Step | Paper 1 rule | Paper 1 number | Port |
 |---|---|---|---|
 | Harvest | OAI-PMH `ListRecords`, prefix `xoai` (DSpace's native tree, language qualifier on every field, bitstreams with MD5); resumption tokens; total checked against `completeListSize`; header `status="deleted"` kept | 1116 records, 0 deleted | Same, as a worker job. The raw XML of each record goes to `work.oai_record` with its SHA-256, so a re-harvest reports new, changed, unchanged and deleted records; incremental runs use `from=` the last datestamp (FR-A03) |
-| Web check | Collection browse page "Mostrando resultados 1 a 20 de N" against the OAI count | equal for all collections (267 in 280) | Same (E3-04) |
+| Web check | Collection browse page "Mostrando resultados 1 a 20 de N" against the OAI count | equal except 451 (item 1391, removed but still served) | Same (E3-04) |
 | Field access | Values under `none`, `pt_BR`, `por` qualifiers, exact keys only | — | Same |
 | Text | NFC, whitespace collapsed; comparison key folded to ASCII lowercase alphanumerics | — | Same |
 | Names | `Surname, Given` → `Given Surname`; lowercase tokens capitalised except particles; leading punctuation removed; repeated word sequences dropped | — | Same |
@@ -76,8 +76,38 @@ Tests: 7 in `tests/test_oai.py`, on hand-written xoai pages served by an `httpx.
 | 355 | 339 | 339 | equal |
 | 449 | 135 | 135 | equal |
 | 450 | 212 | 212 | equal |
-| 451 | 163 | **162** | equal |
+| 451 | 163 | **162** | 163 / 162, same item |
 
-**Difference explained:** item `UFN-BDTD/1391` (collection 451, dissertation "Inclusão social de surdos no município de Santa Maria (RS), na perspectiva de uma cidade educadora", defended 2025-05-13, OAI datestamp 2026-02-25) is still served by OAI-PMH but its item page now answers HTTP 404 and it is gone from the listing. In Paper 1 both counts were equal, so the item left the web interface after 2026-11-13 without a change in OAI-PMH (no new datestamp, no deleted header): DSpace's OAI index was not updated. The harvest keeps it, because OAI-PMH is the source of record (FR-A03); it does not touch PPGNano (collection 280) and it will leave the data by itself if the repository marks it deleted.
+**Difference explained, the same as Paper 1:** item `UFN-BDTD/1391` (collection 451, dissertation "Inclusão social de surdos no município de Santa Maria (RS), na perspectiva de uma cidade educadora", OAI datestamp 2026-02-25) is served by OAI-PMH with full metadata, is absent from the web listing and its item page answers HTTP 404. Paper 1 found the same (`astas-minimal/docs/01_extract.md`): a removed item whose OAI entry was never purged (no deleted header), and the duplicate of item 1417 (pair 1391/1417 in `02_deduplication.md`). It is kept by the harvest, because OAI-PMH is the source of record (FR-A03), and the deduplication folds it into 1417 (E3-07). It does not touch PPGNano.
 
 Test: `tests/test_webcheck.py` (hand-written OAI and browse pages).
+
+## E3-05. Cleaning
+
+`core/data/clean.py` ports Paper 1's §2–§8 as plain functions (field access by qualifier, text and fold, names, abstract language, keywords, dates, access, funding, files, one record); `core/data/pipeline.py` runs them over the harvested records; the worker job `clean` ("Limpar de novo") stores the counts. Every record-level correction is an audit entry (rule, handle, field, before/after or scores); the entries are written to `work.audit_event` by the load (E3-09).
+
+Run of 2026-12-02 on the harvest of the same day (1116 records), against Paper 1 (`astas-minimal/docs/02_transform.md`):
+
+| Check | Platform | Paper 1 |
+|---|---|---|
+| Records built (active) | 1116 (267 in 280) | 1116 (267) |
+| Abstract language disagreements | 25, same handles (18 English in `abstract.por`, 3 English in `resumo.por`, 2 Spanish and 1 Portuguese in `abstract.eng`, 1 mixed) | 25 |
+| Portuguese keywords | 4756 | 4756 |
+| Keywords of ≤ 2 characters | `CO` 2, `β` 2 | `CO` (real) and `β` (split in the source, item 287) |
+| Access | 991 open, 125 embargoed | 991 / 125 |
+| Funders | CAPES 320, CAPES/COFEN 9, CAPES/Abdias Nascimento 3, Fundacred 3, UFN 3, FAPERGS 2, CNPq 1, INCT 1, PROSUC 1; dropped: `cdl`, a keyword list, `Don José` | same |
+| Records without defence date in 280 | 12: 282, 283, 284, 286, 287, 292, 303, 314, 325, 336, 347, 353 | the same 12 |
+
+Coverage before deduplication, all collections (n = 1116) and collection 280 (n = 267); identical to Paper 1 field by field:
+
+| Field | All | 280 | Field | All | 280 |
+|---|---|---|---|---|---|
+| title | 1116 | 267 | co_supervisors | 362 | 166 |
+| title_en | 2 | 1 | referees | 966 | 206 |
+| document_type | 1115 | 267 | abstract_pt | 1113 | 266 |
+| issue_date | 1103 | 255 | abstract_en | 1103 | 267 |
+| authors | 1116 | 267 | keywords_pt | 1116 | 267 |
+| supervisors | 1116 | 267 | keywords_en | 1082 | 258 |
+| research_line | 1116 | 267 | program | 1116 | 267 |
+
+**Evidence:** Paper 1 counts reproduced, no difference to explain. Tests: `tests/test_clean.py` (16 cases: the 8 name examples of Paper 1, keyword splitting with `L. monocytogenes`, language routing and its audit entry, mixed text, dates, funders, the `+` URL fix, one full record).
