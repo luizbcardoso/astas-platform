@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from api.auth import AuthError, prepare_setup_code
-from api.routes import admin_auth, public
+from api.routes import admin_auth, dashboard, public
 from core.config import ConfigError, get_settings
 from core.db.session import get_engine
 from core.log import log_event
@@ -26,6 +26,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="ASTAS", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.include_router(public.routes)
+app.include_router(dashboard.routes)
 app.include_router(admin_auth.open_routes)
 app.include_router(admin_auth.session_routes)
 
