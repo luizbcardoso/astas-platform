@@ -79,8 +79,8 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 
 | Element | Where | File |
 |---|---|---|
-| PPGNano | Início and footer (footer: small, grey, D86) | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg` (path in `config/programs.yaml`) |
-| UFN | Next to the program logo | `web/public/brand/ufn-on-{light,dark}.svg` |
+| PPGNano | Início (vertical mark as watermark, D87) and footer (small, grey, D86) | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg` (path in `config/programs.yaml`) |
+| UFN | Footer, next to the program logo (D86) | `web/public/brand/ufn-on-{light,dark}.svg` |
 | Overclock | Footer, after "Desenvolvido por" (D86) | `web/public/brand/overclock-{horizontal,vertical}-on-{light,dark}.svg` |
 | ASTAS | Top: mark and name; on phones and favicon, the mark only | `web/public/brand/astas/astas-{icon,horizontal}-{solid,outline}-on-{light,dark}.svg`, a **placeholder** (D51) until a designer delivers the logo; replace files keeping the names |
 
@@ -104,7 +104,7 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 ## Pages
 
 **Início**
-- Program and UFN logos and name; a neutral notice only for programs not validated with their community (never PPGNano).
+- Program name first; the program's vertical mark on the right as a grey, low-opacity watermark behind the text, sized with the screen up to 15 rem and scrolling with the page (D87); the UFN logo only in the footer (D86). A neutral notice only for programs not validated with their community (never PPGNano).
 - Search with the hint "Digite uma palavra da sua área de pesquisa e veja em quais tópicos ela aparece" (FR-D06).
 - 4 [Stat Cards](https://fuseui.overclk.tech/blocks/stat-card.md): works, dissertations/theses, first and last year, supervisors.
 - Works per year with a type filter ([Tabs](https://fuseui.overclk.tech/components/tabs.md): all, master's, doctorate).

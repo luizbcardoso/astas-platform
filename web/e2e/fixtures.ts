@@ -9,6 +9,8 @@ const PROGRAM = {
   logo: {
     on_light: "brand/programs/ppgnano-horizontal-on-light.svg",
     on_dark: "brand/programs/ppgnano-horizontal-on-dark.svg",
+    vertical_on_light: "brand/programs/ppgnano-vertical-on-light.svg",
+    vertical_on_dark: "brand/programs/ppgnano-vertical-on-dark.svg",
   },
   version: 1,
   description: null,
@@ -59,4 +61,9 @@ export { expect };
 
 export async function horizontalOverflow(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+}
+
+/** Entrance animations start at opacity 0; checks and screenshots wait until they end. */
+export async function settled(page: Page) {
+  await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
 }

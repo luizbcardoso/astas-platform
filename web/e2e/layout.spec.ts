@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, horizontalOverflow, prepare, test, type Theme } from "./fixtures";
+import { expect, horizontalOverflow, prepare, settled, test, type Theme } from "./fixtures";
 
 const WIDTHS = [240, 360, 768, 1280];
 const THEMES: Theme[] = ["light", "dark"];
@@ -14,6 +14,7 @@ for (const width of WIDTHS) {
         await prepare(page, theme);
         await page.goto(`/dashboard/ppgnano?lang=${language}`);
         await expect(page.locator("main h1")).toBeVisible();
+        await settled(page);
         await expect(page.locator("html")).toHaveAttribute("lang", language);
         expect(await page.locator("html").getAttribute("class")).toContain(theme === "dark" ? "dark" : "");
         if (theme === "light") expect(await page.locator("html").getAttribute("class") ?? "").not.toContain("dark");
@@ -42,6 +43,7 @@ test("programs list and 404 pass axe at 360 px", async ({ page }) => {
   for (const path of ["/dashboard", "/dashboard/ppgxyz", "/nada"]) {
     await page.goto(path);
     await expect(page.locator("main h1")).toBeVisible();
+    await settled(page);
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
     const axe = await new AxeBuilder({ page }).withTags(WCAG).analyze();
     expect(axe.violations.map((v) => v.id), path).toEqual([]);

@@ -256,6 +256,10 @@ Whole run: 50 s with warm caches. The workflow was checked with [actionlint](htt
 - pip-audit warned against `--no-deps`; it now reads the hashed export instead.
 - A gitleaks scan of the working directory (not of git) finds the real keys in `.env`, which is git-ignored by design; CI scans the history and the hook scans what is staged.
 
+## Prototype review (2026-12-02)
+
+Luiz reviewed the screenshots and asked for two changes: a one-row grey footer (D86) and, on Início, the name first with the program mark as a watermark (D87). **What failed:** the first watermark used a scoped style `:global(.dark) .watermark`, which Vue compiles to `.dark` alone, so the whole page went to 10% opacity in the dark theme; axe did not flag it. The styles moved to Tailwind classes (`grayscale`, `opacity-[.12]`, `dark:opacity-10`). One run in five also failed once, very likely axe measuring text mid-entrance; the screenshot tests now wait until `document.getAnimations()` has nothing running. After both fixes: 25 tests pass, 125 of 125 over 5 repeats.
+
 ## Open questions
 
 - **Questionnaire link on the dashboard (FR-D09).** `survey_url` is set in the admin and stored only in `work.program`, while the dashboard reads only `pub` (D73, D78). Options: copy it into `pub.program` at publish time (a new link needs a republish), or a small public read of that one column. To decide before E10-05.

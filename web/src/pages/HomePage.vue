@@ -8,21 +8,35 @@ import { PROGRAM } from "@/program";
 const { t, locale } = useI18n();
 const program = inject(PROGRAM);
 const name = computed(() => localized(program?.value?.name, locale.value as Language));
+const mark = computed(() => program?.value?.logo);
 </script>
 
 <template>
-  <article class="flex animate-fade flex-col gap-6">
-    <div class="flex flex-wrap items-center gap-6">
+  <article class="relative isolate flex flex-col gap-6">
+    <!-- Program mark as a quiet watermark (D87): grey, low opacity, behind the text, scrolls with the page. -->
+    <div
+      v-if="mark?.vertical_on_light && mark.vertical_on_dark"
+      aria-hidden="true"
+      class="pointer-events-none absolute top-0 right-0 -z-10 opacity-[.12] grayscale select-none dark:opacity-10"
+    >
       <BrandLogo
-        v-if="program?.logo?.on_light && program.logo.on_dark"
-        :light="`/${program.logo.on_light}`"
-        :dark="`/${program.logo.on_dark}`"
+        :light="`/${mark.vertical_on_light}`"
+        :dark="`/${mark.vertical_on_dark}`"
         alt=""
-        :height="48"
+        class="h-[clamp(8rem,22vw,15rem)] w-auto animate-focus motion-duration-300 motion-delay-150"
       />
-      <BrandLogo light="/brand/ufn-on-light.svg" dark="/brand/ufn-on-dark.svg" :alt="t('brand.ufn')" :height="48" />
     </div>
-    <h1 tabindex="-1" class="text-heading-3 font-semibold tablet:text-heading-2" :lang="name.lang">{{ name.text }}</h1>
-    <p class="max-w-prose text-body-lg text-muted-foreground">{{ t("pages.soon") }}</p>
+    <div class="flex min-h-[clamp(8rem,22vw,15rem)] max-w-prose flex-col gap-4 pt-2">
+      <h1
+        tabindex="-1"
+        class="animate-slide-up text-heading-3 font-semibold motion-duration-300 tablet:text-heading-2"
+        :lang="name.lang"
+      >
+        {{ name.text }}
+      </h1>
+      <p class="animate-slide-up text-body-lg text-muted-foreground motion-duration-300 motion-delay-75">
+        {{ t("pages.soon") }}
+      </p>
+    </div>
   </article>
 </template>
