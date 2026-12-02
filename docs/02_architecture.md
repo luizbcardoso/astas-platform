@@ -85,7 +85,7 @@ classDiagram
 | `Sdg` | `id` (1–17), `name` (jsonb pt/en), `short` (jsonb pt/en), `color` | Loaded from `config/sdgs.yaml` |
 | `PaperSdg` | `paper_id`, `sdg_id`, `score`, `source` (local, api) | All 17 scores, mean of 3 runs; analyses cut at 0.4, dashboard at 0.5 |
 | `Snapshot` | `program_id`, `run_id`, `version`, `status` (draft, published, archived), `published_at`, `frozen_at`, `manifest` (jsonb) | A frozen snapshot cannot be unpublished or replaced and its labels are locked; unfreezing is audited |
-| `User` | `email`, `password_hash`, `last_login_at` | Argon2id ([RFC 9106](https://www.rfc-editor.org/rfc/rfc9106); OWASP minimum 19 MiB, t=2, p=1) with [argon2-cffi](https://argon2-cffi.readthedocs.io/) |
+| `User` (table `app_user`; `user` is reserved in PostgreSQL) | `email`, `password_hash`, `last_login_at` | Argon2id ([RFC 9106](https://www.rfc-editor.org/rfc/rfc9106); OWASP minimum 19 MiB, t=2, p=1) with [argon2-cffi](https://argon2-cffi.readthedocs.io/) |
 
 **Support tables:**
 - `user_session`: `token_hash` (SHA-256 of the random token from [`secrets`](https://docs.python.org/3/library/secrets.html); only the cookie holds the token), `user_id`, `created_at`, `expires_at`, `last_seen_at`.

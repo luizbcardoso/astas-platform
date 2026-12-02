@@ -76,3 +76,11 @@ Invalid configuration in .env (see .env.example):
 - POSTGRES_PASSWORD is missing or empty
 - OPENALEX_ROUTE: Input should be 'gpu' or 'api' (received 'cloud')
 ```
+
+## E2-04. Migrations
+
+One Alembic revision (`79b32042084d`) creates the `vector` and `unaccent` extensions, the `work` schema (30 tables) and the `pub` schema (18 tables); the API applies `alembic upgrade head` at startup. Entities are column mixins (`core/db/models.py`) built into `work` classes (foreign keys, serial ids) and `pub` classes (`snapshot_id` in the primary key and in every unique key, no foreign keys), as D78 decided. `pub` holds only what the dashboard reads: program, paper, researcher, authorship, topic, paper_topic, openalex_topic, paper_openalex_topic, sdg, paper_sdg, facet, openalex_trend, related_work, paper_projection, literature_item, metric, plus `snapshot` and `active_snapshot`. `document_chunk` is not created: it exists only if strategy S3 stays (D53). Enumerated text fields are `CHECK` constraints instead of PostgreSQL enums, which are awkward to change in migrations ([Alembic autogenerate limits](https://alembic.sqlalchemy.org/en/latest/autogenerate.html#what-does-autogenerate-detect-and-what-does-it-not-detect)).
+
+**Evidence:** 6 tests in `tests/test_migrations.py`, in a throwaway database: upgrade creates both schemas and extensions; autogenerate finds **no difference** between models and migration; downgrade to base leaves no table, schema or extension, and upgrade runs again; `pub` keys include the snapshot (same program in two snapshots is accepted, a duplicate inside one snapshot is refused); a `CHECK` refuses `degree = 'phd'`; one `embedding.vector` column stores 1,024 and 768 dimensions side by side.
+
+**What failed:** inserting a program and its paper in one flush broke the foreign key, since the models have no `relationship()` to order inserts; tests flush in between (the loaders in stage 3 will do the same or add relationships). The admin table is `app_user`, because `user` is reserved in PostgreSQL.
