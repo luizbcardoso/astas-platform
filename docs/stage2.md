@@ -136,5 +136,19 @@ nginx logged these four admin requests and none of the public ones (`/api/health
 **To watch:**
 - `__Host-` cookies need a secure context ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)); browsers treat `http://localhost` as one, but opening the admin through a LAN IP over plain HTTP will not keep the session. To confirm with Playwright in E2-10.
 - Starlette warns that its test client with `httpx` is deprecated in favour of `httpx2`; tests still pass, to revisit when FastAPI's docs switch.
-- A `ResourceWarning` about an unclosed psycopg connection appears once during tests; harmless, to trace.
+- A `ResourceWarning` about unclosed psycopg connections came from the migration engine; fixed in E2-08 with `NullPool`, as Alembic's own `env.py` template does.
 - With a single admin, an attacker can lock Luiz out for 15 min (accepted, `02_architecture.md`).
+
+## E2-08. Public routes
+
+`api/routes/public.py`: `GET /api/public/programs` lists the programs with a live snapshot; `GET /api/public/programs/{slug}` returns one, or `404 {"detail": "program_not_found"}` for an unknown slug or a program with nothing published. Both read only `pub`, joining `pub.active_snapshot` (the only source of what is live, D78), send `Cache-Control: public, max-age=60` and never a cookie. nginx redirects `/` to `/dashboard` with a relative `Location` (`absolute_redirect off`, [nginx core module](https://nginx.org/en/docs/http/ngx_http_core_module.html#absolute_redirect)); the first try sent `http://localhost/dashboard`, dropping the port 8080. Topic and work routes, with their 404s, come with the E2-13 prototype, which is the first to need them.
+
+**Evidence:** 5 tests in `tests/test_public.py` with hand-written `pub` fixtures (3 snapshots, 2 programs, 1 live): the list shows only the live program, without cookie and with the cache header; program by slug; 404 for an unknown slug and for an unpublished program; a rollback (moving `active_snapshot` to version 1) changes what is served; an admin cookie on a public route changes nothing. 47 tests in total, lint clean. Through nginx on the empty database:
+
+```text
+GET /                           302  Location: /dashboard
+GET /api/public/programs        200  []
+GET /api/public/programs/ppgnano 404 {"detail": "program_not_found"}
+```
+
+nginx wrote no access-log line for these public requests.

@@ -2,6 +2,7 @@ from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import create_engine
+from sqlalchemy.pool import NullPool
 
 from core.config import get_settings
 from core.db import models  # noqa: F401  (registers every table)
@@ -19,7 +20,7 @@ def include_name(name, type_, parent_names):
 
 def run_migrations_online() -> None:
     url = config.attributes.get("url") or get_settings().database_url()
-    with create_engine(url).connect() as connection:
+    with create_engine(url, poolclass=NullPool).connect() as connection:
         context.configure(
             connection=connection,
             target_metadata=[WorkBase.metadata, PubBase.metadata],
