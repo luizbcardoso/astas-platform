@@ -1,11 +1,12 @@
 import json
-import os
 import shutil
 import subprocess
 import sys
 import time
 import urllib.request
 from pathlib import Path
+
+from core.config import ConfigError, get_settings
 
 ALIVE_FILE = Path("/tmp/worker-alive")  # noqa: S108
 
@@ -34,8 +35,8 @@ def ollama_version(url: str) -> str:
 def check() -> int:
     report = gpu_report()
     try:
-        report["ollama"] = ollama_version(os.environ["OLLAMA_URL"])
-    except (OSError, KeyError) as error:
+        report["ollama"] = ollama_version(get_settings().ollama_url)
+    except OSError as error:
         report["ollama"] = f"unreachable: {error}"
     print(json.dumps(report))
     return 0
@@ -54,4 +55,10 @@ def healthy() -> int:
 COMMANDS = {"check": check, "run": run, "healthy": healthy}
 
 if __name__ == "__main__":
-    sys.exit(COMMANDS[sys.argv[1] if len(sys.argv) > 1 else "run"]())
+    command = sys.argv[1] if len(sys.argv) > 1 else "run"
+    if command != "healthy":
+        try:
+            get_settings()
+        except ConfigError as error:
+            sys.exit(str(error))
+    sys.exit(COMMANDS[command]())

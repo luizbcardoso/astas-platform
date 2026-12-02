@@ -63,3 +63,16 @@ $ docker compose --profile cpu exec worker-cpu python -m worker check
 - `uv lock` in the official container wrote `uv.lock` as root; the `make lock` target now runs as the host user.
 - PyTorch warns that NumPy is missing; harmless until a stage adds NumPy.
 - `web` serves a placeholder page until E2-09 builds the Vue app.
+
+## E2-03. Configuration
+
+`core/config.py` reads `.env` with [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/); an empty variable counts as missing (`env_ignore_empty`), secrets are `SecretStr` (never printed), and a provider chosen in `LLM_PROVIDER` requires its own keys. API and worker stop at startup with a readable message. New variable: `PUBLIC_ORIGIN` (used by the Origin check, E2-07).
+
+**Evidence:** 6 tests pass (`tests/test_config.py`); with an empty password and a wrong route:
+
+```text
+$ docker compose run --rm --no-deps -e POSTGRES_PASSWORD= -e OPENALEX_ROUTE=cloud api python -c "import api.main"
+Invalid configuration in .env (see .env.example):
+- POSTGRES_PASSWORD is missing or empty
+- OPENALEX_ROUTE: Input should be 'gpu' or 'api' (received 'cloud')
+```
