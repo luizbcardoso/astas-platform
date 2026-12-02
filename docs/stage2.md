@@ -233,3 +233,28 @@ Thresholds: 4.5:1 for text ([WCAG 1.4.3](https://www.w3.org/WAI/WCAG22/Understan
 
 - **Questionnaire link on the dashboard (FR-D09).** `survey_url` is set in the admin and stored only in `work.program`, while the dashboard reads only `pub` (D73, D78). Options: copy it into `pub.program` at publish time (a new link needs a republish), or a small public read of that one column. To decide before E10-05.
 - **One job at a time (FR-A13 vs D57).** The queue enforces "one job overall"; to confirm whether CPU jobs may run next to a GPU job.
+
+## E2-10. Screenshot and accessibility tests
+
+[Playwright](https://playwright.dev/docs/intro) 1.65.1 in its official image (`make e2e`), against the production build served by `vite preview`; the public API is mocked in the browser with hand-written answers (`web/e2e/fixtures.ts`, D80). Every test fails on a console error or uncaught exception. [axe-core](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright) runs with the WCAG 2.0, 2.1 and 2.2 A/AA tags.
+
+| Test | What it checks |
+|---|---|
+| Home × 240, 360, 768, 1280 px × light, dark × PT, EN (16) | `<html lang>` and theme class, no horizontal overflow, no axe violation, screenshot |
+| Programs list, unknown program, unknown route at 360 px | axe, overflow, screenshot |
+| Phone targets | every visible link and button ≥ 44 × 44 px at 360 px ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)) |
+| Keyboard at 360 and 1280 px | Tab through the page: every stop shows a focus ring (outline or ring shadow); the first stop is the skip link, which moves focus to `main` |
+| Route change | focus on the new `h1`, `document.title` updated, `?lang=en` kept |
+| Language and theme | both switches apply and survive navigation |
+| Phone navigation | bottom bar sets `aria-current`; "Mais" opens a Sheet with method, language and theme and closes with Esc; content padding covers the bar |
+| Hover | no element on the page is hidden until hovered (every `:hover` rule's elements are visible without it), at 360 and 1280 px |
+| Reduced motion | with `prefers-reduced-motion: reduce`, every running animation lasts ≤ 0.01 ms (FUSE `motion.css`) and nothing in `main` is `display: none` |
+
+**Evidence:** 25 tests pass; the suite repeated 5 times in a row passed 125 of 125. Keyboard order captured by the tests:
+
+- 360 px: skip link → ASTAS mark → "Avaliar" → "Mais" → Início → Tópicos → Trabalhos → Mundo.
+- 1280 px: skip link → ASTAS logo → sidebar scroll area → Início → Tópicos → Trabalhos → Mundo → Como foi feito → English → Usar tema escuro → "Avaliar os tópicos (5 min)".
+
+The sidebar's scroll area is a focus stop because Reka's ScrollArea makes a scrollable region keyboard-reachable (the axe-core rule `scrollable-region-focusable`); it is library behaviour.
+
+**What failed on the way:** the first runs had test mistakes, not app faults: the theme init script overwrote the stored choice on every navigation; a link name matched "Topics" inside "Rate the topics"; the hover check counted FUSE rules that only raise opacity from 70% to 100%; the expected 404 of an unknown program was taken as a console error. One run out of three had the skip-link test press Tab before the page had loaded; it now waits, and `main` got `tabindex="-1"` so the skip link really moves focus. The `__Host-` cookie on `http://localhost` (E2-07) is not tested here: the admin screens come later.
