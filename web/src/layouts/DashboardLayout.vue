@@ -5,12 +5,12 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { api, NotFound, type Program } from "@/api";
 import AppFooter from "@/components/AppFooter.vue";
-import BrandLogo from "@/components/BrandLogo.vue";
+import AstasSignature from "@/components/AstasSignature.vue";
 import InviteLink from "@/components/InviteLink.vue";
+import ProgramBrand from "@/components/ProgramBrand.vue";
 import SettingsControls from "@/components/SettingsControls.vue";
 import { useMediaQuery } from "@/composables/useMediaQuery";
 import { usePageTitle } from "@/composables/usePageTitle";
-import { localized, type Language } from "@/i18n";
 import NotFoundPage from "@/pages/NotFoundPage.vue";
 import { PROGRAM } from "@/program";
 import { Alert } from "@/ui/alert";
@@ -39,7 +39,7 @@ import {
 } from "@/ui/sidebar";
 import { Skeleton } from "@/ui/skeleton";
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const route = useRoute();
 const isDesktop = useMediaQuery("(min-width: 1280px)");
 const isPhone = useMediaQuery("(max-width: 767.98px)");
@@ -66,7 +66,6 @@ watch(() => route.fullPath, () => {
   moreOpen.value = false;
 });
 
-const name = computed(() => localized(program.value?.name, locale.value as Language));
 usePageTitle(computed(() => program.value?.acronym));
 
 const sections = computed(() => [
@@ -88,13 +87,8 @@ const active = (name: string) => route.name === name;
   <SidebarProvider v-else class="bg-background text-foreground">
     <Sidebar v-if="isDesktop" :label="t('a11y.sections')" class="sticky top-0 h-svh">
       <SidebarHeader>
-        <RouterLink :to="to('home')" class="flex items-center gap-2 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-          <BrandLogo
-            light="/brand/astas/astas-horizontal-solid-on-light.svg"
-            dark="/brand/astas/astas-horizontal-solid-on-dark.svg"
-            :alt="t('app.name')"
-            :height="32"
-          />
+        <RouterLink :to="to('home')" class="flex rounded-md p-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+          <ProgramBrand :program="program" logo-class="h-14 w-auto" />
         </RouterLink>
       </SidebarHeader>
       <SidebarContent>
@@ -113,20 +107,16 @@ const active = (name: string) => route.name === name;
       </SidebarContent>
       <SidebarFooter>
         <SettingsControls stacked />
+        <AstasSignature class="px-2 pt-2" />
       </SidebarFooter>
     </Sidebar>
 
-    <div class="flex min-w-0 flex-1 flex-col" :class="isPhone ? 'pb-[calc(4.5rem+env(safe-area-inset-bottom))]' : ''">
+    <div class="flex min-w-0 flex-1 flex-col" :class="isPhone ? 'pb-[calc(3.5rem+1px+env(safe-area-inset-bottom))]' : ''">
       <Navbar v-if="!isDesktop && !isPhone" v-model:open="menuOpen" variant="fixed">
         <NavbarTrigger :aria-label="t('a11y.sections')" class="min-h-11 min-w-11" />
         <NavbarBrand>
-          <RouterLink :to="to('home')" class="rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-            <BrandLogo
-              light="/brand/astas/astas-horizontal-solid-on-light.svg"
-              dark="/brand/astas/astas-horizontal-solid-on-dark.svg"
-              :alt="t('app.name')"
-              :height="28"
-            />
+          <RouterLink :to="to('home')" class="flex rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+            <ProgramBrand :program="program" logo-class="h-10 w-auto" />
           </RouterLink>
         </NavbarBrand>
         <NavbarNav>
@@ -150,21 +140,16 @@ const active = (name: string) => route.name === name;
         </template>
       </Navbar>
 
-      <header v-if="isPhone" class="sticky top-0 z-40 flex flex-wrap items-center gap-2 border-b border-border bg-background/95 px-3 py-2 backdrop-blur">
-        <RouterLink :to="to('home')" class="flex min-h-11 min-w-11 items-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-          <BrandLogo
-            light="/brand/astas/astas-icon-solid-on-light.svg"
-            dark="/brand/astas/astas-icon-solid-on-dark.svg"
-            :alt="t('app.name')"
-            :height="28"
-            :width="28"
-          />
+      <header v-if="isPhone" class="sticky top-0 z-40 flex items-center gap-1 border-b border-border bg-background/95 px-3 py-2 backdrop-blur min-[360px]:gap-2">
+        <RouterLink :to="to('home')" class="mr-auto flex min-h-11 min-w-0 items-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+          <ProgramBrand :program="program" logo-class="h-9 w-auto" narrow-acronym />
         </RouterLink>
-        <span class="min-w-0 flex-1 truncate text-action-md font-semibold">{{ program?.acronym }}</span>
         <InviteLink v-if="program?.survey_url" :href="program.survey_url" short />
         <Sheet v-model:open="moreOpen">
           <SheetTrigger as-child>
-            <Button variant="ghost" size="md" class="min-h-11 min-w-11" :icon-leading="Menu">{{ t("nav.more") }}</Button>
+            <Button variant="ghost" size="md" class="min-h-11 min-w-11 shrink-0 max-[359.98px]:px-0" :icon-leading="Menu" :aria-label="t('nav.more')">
+              <span class="max-[359.98px]:sr-only">{{ t("nav.more") }}</span>
+            </Button>
           </SheetTrigger>
           <SheetContent side="right" :title="t('nav.more')" :description="t('a11y.settings')">
             <nav :aria-label="t('nav.more')" class="flex flex-col gap-2">
@@ -173,12 +158,12 @@ const active = (name: string) => route.name === name;
               </Button>
             </nav>
             <SettingsControls stacked />
+            <AstasSignature class="mt-auto" />
           </SheetContent>
         </Sheet>
       </header>
 
-      <header v-if="isDesktop" class="flex flex-wrap items-center justify-between gap-4 border-b border-border px-8 py-4">
-        <p class="text-heading-6 font-semibold" :lang="name.lang">{{ name.text }}</p>
+      <header v-if="isDesktop && program?.survey_url" class="flex items-center justify-end border-b border-border px-8 py-3">
         <InviteLink v-if="program?.survey_url" :href="program.survey_url" />
       </header>
 
@@ -212,7 +197,7 @@ const active = (name: string) => route.name === name;
           as-child
           variant="ghost"
           :class="[
-            'h-auto min-h-14 flex-col gap-0.5 rounded-none px-1 text-caption',
+            'h-14 flex-col gap-0.5 rounded-none px-1 text-caption',
             active(link.name) ? 'text-primary-text' : 'text-muted-foreground',
           ]"
         >

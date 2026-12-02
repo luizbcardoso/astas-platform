@@ -25,18 +25,16 @@ for (const width of WIDTHS) {
           return boxes.length === 2 && boxes[0].bottom > boxes[1].top && boxes[1].bottom > boxes[0].top ? 1 : 2;
         });
         expect(footerRows, "footer stays on one row").toBe(1);
+        if (width < 768) {
+          const header = await page.locator("header.sticky").boundingBox();
+          expect(header?.height, "phone header stays on one row").toBeLessThanOrEqual(61);
+        }
 
         const axe = await new AxeBuilder({ page }).withTags(WCAG).analyze();
         expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 
         const name = `test-results/screens/home-${width}-${theme}-${language}`;
-        if (width < 768) {
-          await page.screenshot({ path: `${name}-top.png` });
-          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-          await page.screenshot({ path: `${name}-end.png` });
-        } else {
-          await page.screenshot({ path: `${name}.png`, fullPage: true });
-        }
+        await page.screenshot({ path: `${name}.png`, fullPage: true });
       });
     }
   }
