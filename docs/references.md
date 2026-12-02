@@ -239,6 +239,7 @@ Version = latest on npm or PyPI on that date. The pinned version is chosen in th
 | NIST SP 800-63B | https://pages.nist.gov/800-63-4/sp800-63b.html | — |
 | DuckDB (E2-13 export only, D92) | https://duckdb.org/docs/stable/clients/python/overview | 2.0.0, the version that wrote `interface.duckdb` (1.4.2 cannot read storage version 999) |
 | Unovis (FUSE charts, D94) | https://unovis.dev/ and https://fuseui.overclk.tech/charts/bar-chart.md | 1.8.1 (released 2026-11-10) |
+| Cloudflare Tunnel (`cloudflared`, D95) | https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/ and https://hub.docker.com/r/cloudflare/cloudflared | 2026.11.1 (2026-11-17) |
 | MDN (`Intl`, `prefers-reduced-motion`) | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl and https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion | — |
 
 ## Guides and context texts (non-academic)
