@@ -3,6 +3,7 @@
 # the program x collection check (E3-08). Slugs are fixed and give the public URL /dashboard/{slug} (D09).
 # Acronyms: the official program e-mails (ppgXXX@ufn.edu.br). Checked on 2026-12-02 (E3-02); the UFN program pages
 # are rendered by script, so dates and descriptions come from the UFN documents and news pages below.
+# `process_by_default` only sets the admin's "process" switch when the program is first created.
 # `founded` is the year (or day) the first course started; `founded_note` says what the date means.
 programs:
   - collection: "280"
@@ -13,6 +14,7 @@ programs:
       vertical_on_light: brand/programs/ppgnano-vertical-on-light.svg
       vertical_on_dark: brand/programs/ppgnano-vertical-on-dark.svg
     acronym: PPGNano
+    process_by_default: true  # only the first copy into the database; then the admin decides (Programas)
     name_pt: Programa de Pós-Graduação em Nanociências
     name_en: Graduate Program in Nanosciences
     description_pt: Mestrado e doutorado acadêmicos em Nanociências, nas fronteiras da Física, da Química e da Biologia. Criado em 2006, foi o primeiro programa da área na América Latina; o doutorado começou em 2012.

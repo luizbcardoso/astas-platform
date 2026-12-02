@@ -47,3 +47,21 @@ Source read: `astas-minimal/01_extract.ipynb`, `02_transform.ipynb`, `03_load.ip
 **Training areas:** `config/training_areas.yaml` was checked against the text of [Edital nº 26/2026](https://www.ufn.edu.br//Arquivos/vue/Edital/34bc79cd-3a3f-40a8-a0e6-51a3ee90054a.pdf), item 1.2 (extracted with pypdf 6.1.3): the master's list (17 areas) and the doctorate list (13 areas) match. The edital writes "Ciências da Computação" in the master's list and "Ciência da Computação" in the doctorate list; the file keeps one spelling.
 
 **What failed:** reading the UFN CMS API behind the program pages was refused by the agent's permission guard, so it was not used.
+
+## E3-03. Harvest
+
+`core/data/oai.py` and the worker job `harvest` (`python -m worker enqueue harvest [--params '{"mode":"full"}']`). The job first copies `config/programs.yaml` into `work.program` (admin choices kept; PPGNano starts with "process" on), calls `Identify`, then lists records with resumption tokens (1 s between pages, 4 retries with back-off on network errors and 5xx). Each record's XML is stored in `work.oai_record` with its SHA-256; the job's counts are saved in the new `job.result` column for the admin. HTTP goes through [httpx](https://www.python-httpx.org/) 0.28.1, now a runtime dependency (0.29.0 is younger than 14 days).
+
+`Identify` (2026-12-02): UFN Universidade Franciscana, granularity `YYYY-MM-DDThh:mm:ssZ`, `deletedRecord` persistent, earliest datestamp 2020-07-11.
+
+| Run | Mode | Pages | Received | `completeListSize` | New | Changed | Unchanged | Deleted | Seconds |
+|---|---|---|---|---|---|---|---|---|---|
+| job 2 | full | 12 | 1116 | 1116 | 1116 | 0 | 0 | 0 | 13.6 |
+| job 5 | incremental | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0.1 |
+| job 6 | full | 12 | 1116 | 1116 | 0 | 0 | 1116 | 0 | 13.9 |
+
+**Evidence:** 1116 records = `completeListSize` = Paper 1. The incremental run right after finds nothing new; `from=` is inclusive, so the record with the latest datestamp comes back once, as unchanged. Per collection: 280 → 267, 355 → 339, 449 → 135, 450 → 212, 451 → 163, the same as Paper 1's harvest (unique works plus absorbed duplicates in `03_load.md`).
+
+**What failed:** the first incremental run (job 3) reported the returning record as *changed*. The hash covered the whitespace after `</record>`, which depends on where the record sits in the page; the tail is now dropped before hashing (job 4 re-hashed all 1116, hence "changed 1116"), and a test keeps it so.
+
+Tests: 7 in `tests/test_oai.py`, on hand-written xoai pages served by an `httpx.MockTransport` (`tests/fixtures/xoai.py`, D80): tokens, counts, changes, persistent and unlisted deletions, `from=`, `noRecordsMatch`, OAI errors and reading a stored record.

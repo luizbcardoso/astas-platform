@@ -50,6 +50,11 @@ class PaperColumns:
     keywords_en: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
     committee: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
     access_rights: Mapped[str | None]
+    embargo_until: Mapped[date | None]
+    funding: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
+    research_line: Mapped[str | None]
+    program_name: Mapped[str | None]
+    merged_handles: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
     source_url: Mapped[str | None]
     provenance: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
 
@@ -59,7 +64,7 @@ class PaperColumns:
             cls,
             choices={
                 "degree": ("master", "doctorate"),
-                "year_source": ("metadata", "cover"),
+                "year_source": ("metadata", "duplicate", "cover"),
                 "text_status": ("full", "partial_only", "none"),
             },
             unique=(("handle",), ("oai_identifier",)),
@@ -379,6 +384,7 @@ class Job(WorkBase):
     progress: Mapped[float] = mapped_column(Float, server_default=text("0"))
     log: Mapped[str] = mapped_column(server_default="")
     error: Mapped[str | None]
+    result: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
     attempts: Mapped[int] = mapped_column(server_default=text("0"))
     worker: Mapped[str | None]
     cancel_requested: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))

@@ -132,7 +132,7 @@ def execute(engine: Engine, job_id: int, handlers: dict[str, Handler],
     finally:
         stop.set()
         beat.join()
-    _finish(engine, job_id, status, error)
+    _finish(engine, job_id, status, error, context.metric)
     log_event("job.finished", context.metric, time.perf_counter() - start, context.append_log,
               job_id=job_id, kind=kind, status=status, error=error)
     return status
@@ -144,13 +144,13 @@ def run_once(engine: Engine, worker: str, handlers: dict[str, Handler]) -> str |
     return None if job_id is None else execute(engine, job_id, handlers)
 
 
-def _finish(engine: Engine, job_id: int, status: str, error: str | None) -> None:
+def _finish(engine: Engine, job_id: int, status: str, error: str | None, result: dict[str, Any]) -> None:
     with engine.begin() as connection:
         connection.execute(text(
             "UPDATE work.job SET status = :status, error = :error, finished_at = now(), "
-            "progress = CASE WHEN :status = 'done' THEN 1 ELSE progress END "
+            "result = CAST(:result AS jsonb), progress = CASE WHEN :status = 'done' THEN 1 ELSE progress END "
             "WHERE id = :id AND status = 'running'"
-        ), {"status": status, "error": error, "id": job_id})
+        ), {"status": status, "error": error, "id": job_id, "result": json.dumps(result, default=str)})
 
 
 def _heartbeat(engine: Engine, job_id: int, stop: threading.Event, every: float) -> None:
