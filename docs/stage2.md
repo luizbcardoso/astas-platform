@@ -94,3 +94,20 @@ One Alembic revision (`79b32042084d`) creates the `vector` and `unaccent` extens
 ```json
 {"time": "2026-12-02T04:22:35.957+00:00", "action": "harvest.page", "metric": {"records": 100}, "seconds": 1.235, "program": "ppgnano"}
 ```
+
+## E2-06. Job queue
+
+`core/jobs.py` and `python -m worker`. A claim is one `UPDATE … WHERE id = (SELECT … FOR UPDATE SKIP LOCKED LIMIT 1)` ([SELECT, locking clause](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)). FR-A13's "one job at a time overall" is enforced by the database with a partial unique index on `status` where `status = 'running'` ([partial unique index](https://www.postgresql.org/docs/current/indexes-partial.html)); a second worker that tries gets nothing. A thread updates `heartbeat_at` every 10 s while the handler runs; `requeue_stalled` returns jobs silent for 60 s to the queue and fails them after 3 attempts. Cancellation sets `cancel_requested`; a queued job is cancelled at once, a running one at its next `check_cancel()`. Every job line goes to stdout and to `job.log` (E2-05 sink). CLI: `run`, `enqueue KIND --params JSON`, `cancel ID`, `list`. Second migration `4a2f141c9b5b` adds the two job indexes.
+
+**Evidence:** 10 tests in `tests/test_jobs.py`: a sample job goes queued → done with progress 1 and its log; a row locked by another transaction is skipped, not shared; 4 concurrent workers run 12 jobs, each exactly once; a second claim is refused while one job runs; a stalled job returns to the queue twice and fails on the third stall; the heartbeat refreshes a job whose heartbeat was 1 h old; cancellation stops a running job between items (progress between 0 and 1) and cancels a queued one at once; a raising handler and an unknown kind are recorded as failed; the CLI enqueues into the same queue. In the real `worker-gpu` container:
+
+```text
+$ docker compose exec worker-gpu python -m worker enqueue sample --params '{"items": 4, "seconds": 0.5}'
+1
+$ docker compose exec worker-gpu python -m worker list --limit 1
+1  sample  queued  0.00  0  2026-12-02 04:27:32
+1  sample  done    1.00  1  2026-12-02 04:27:32  2026-12-02 04:27:36
+worker-gpu-1 | {"action": "job.finished", "metric": {"items": 4}, "seconds": 2.068, "job_id": 1, "kind": "sample", "status": "done", "error": null}
+```
+
+**Open:** whether "one job at a time" should cover CPU jobs too (D57 speaks of GPU jobs; FR-A13 says overall). The code follows FR-A13; relaxing it means replacing one index.

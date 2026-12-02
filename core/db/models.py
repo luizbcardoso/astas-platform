@@ -2,7 +2,7 @@
 from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import Boolean, Float, ForeignKey, LargeBinary, SmallInteger, Text, func, text
+from sqlalchemy import Boolean, Float, ForeignKey, Index, LargeBinary, SmallInteger, Text, func, text
 from sqlalchemy.orm import Mapped, declared_attr, mapped_column
 
 from core.db.base import PubBase, Snapshotted, WorkBase, ref, table_args
@@ -389,7 +389,11 @@ class Job(WorkBase):
 
     @declared_attr.directive
     def __table_args__(cls):
-        return table_args(cls, choices={"status": ("queued", "running", "done", "failed", "cancelled")})
+        return (
+            *table_args(cls, choices={"status": ("queued", "running", "done", "failed", "cancelled")}),
+            Index("uq_job_one_running", "status", unique=True, postgresql_where=text("status = 'running'")),
+            Index("ix_job_queued", "id", postgresql_where=text("status = 'queued'")),
+        )
 
 
 class AuditEvent(WorkBase):
