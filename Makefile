@@ -1,12 +1,13 @@
 .PHONY: ci up down lock hooks check-gpu \
 	test-image lint typecheck test audit-python \
 	web web-lint web-test e2e audit-web \
-	diagrams secrets dockerfiles
+	diagrams secrets dockerfiles paper2-export paper2-load
 
 UV_IMAGE := ghcr.io/astral-sh/uv:0.13.8-python3.12-trixie-slim
 PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.65.1-noble
 GITLEAKS_IMAGE := zricethezav/gitleaks:v8.30.1
 HADOLINT_IMAGE := hadolint/hadolint:v2.15.1
+INTERFACE_REPO := /home/lb/astas-interface
 AS_ME := --user "$$(id -u):$$(id -g)" -e HOME=/tmp
 TEST := docker compose --profile test run --rm --no-deps test
 TEST_DB := docker compose --profile test run --rm test
@@ -68,3 +69,12 @@ secrets:
 
 dockerfiles:
 	for file in docker/*.Dockerfile; do docker run --rm -i $(HADOLINT_IMAGE) hadolint - < $$file || exit 1; done
+
+# E2-13, one-off: Paper 2 data from astas-interface (mounted read-only) to data/fixtures/paper2/, then into pub.
+paper2-export:
+	docker run --rm $(AS_ME) -e UV_CACHE_DIR=/tmp/uv -v "$(INTERFACE_REPO)":/source:ro -v "$(CURDIR)":/app -w /app \
+		$(UV_IMAGE) uv run --no-project -q --with duckdb==2.0.0 python scripts/export_paper2_fixtures.py
+
+paper2-load:
+	docker compose run --rm --no-deps -v "$(CURDIR)/scripts":/app/scripts:ro -v "$(CURDIR)/data/fixtures":/app/data/fixtures:ro \
+		api python scripts/load_paper2_fixtures.py
