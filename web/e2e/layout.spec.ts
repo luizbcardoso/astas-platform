@@ -20,6 +20,11 @@ for (const width of WIDTHS) {
         if (theme === "light") expect(await page.locator("html").getAttribute("class") ?? "").not.toContain("dark");
 
         expect(await horizontalOverflow(page), "horizontal overflow in px").toBeLessThanOrEqual(0);
+        const footerRows = await page.evaluate(() => {
+          const boxes = [...document.querySelectorAll("[data-footer-item]")].map((el) => el.getBoundingClientRect());
+          return boxes.length === 2 && boxes[0].bottom > boxes[1].top && boxes[1].bottom > boxes[0].top ? 1 : 2;
+        });
+        expect(footerRows, "footer stays on one row").toBe(1);
 
         const axe = await new AxeBuilder({ page }).withTags(WCAG).analyze();
         expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

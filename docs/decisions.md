@@ -75,6 +75,7 @@ Active decisions, with what came before and why. Superseded decisions are listed
 | D85 | 2026-12-02 | `make ci` = Ruff, mypy, pytest-cov (floor 90%), pip-audit, ESLint, vue-tsc, Vitest, Playwright with axe-core, npm audit, mermaid-cli, gitleaks (history) and hadolint, every tool from a pinned image or lockfile; the GitHub workflow only calls `make ci`; a plain git hook (`core.hooksPath`) runs Ruff and gitleaks on staged changes through their images | pre-commit framework; CI defined twice | One definition of the checks; the hook needs only Docker, which the project already requires |
 | D86 | 2026-12-02 | Footer in one row: "Desenvolvido por" + Overclock logo on one side, program and UFN logos on the other, all smaller (16 and 28 px tall) and grey (`grayscale(1)`, 70% opacity); composed with FUSE Container, Site Footer dropped | NFR13 credit "Desenvolvido por Luiz Batista Cardoso · design com FUSE UI, da Overclock" under a stacked logo block | Decided by Luiz on the prototype: less contrast and less weight at the end of every page. Logos are exempt from contrast minimums ([WCAG 1.4.3, logotypes](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)) |
 | D87 | 2026-12-02 | Início opens with the program name and text; the program's vertical mark sits at the right as a watermark (grey, 12% opacity, 10% in dark), behind the text, `clamp(8rem, 22vw, 15rem)` tall, inside the page flow so it scrolls away; it enters with FUSE `animate-focus` and the text with `animate-slide-up` (300 ms, 75–150 ms stagger), all ending at once under reduced motion. The UFN logo leaves the top. `config/programs.yaml` gains `vertical_on_light`/`vertical_on_dark` | Program and UFN logos above the name | Decided by Luiz on the prototype: the name comes first, the mark stays as identity without competing with it |
+| D88 | 2026-12-02 | Início: the program's vertical mark at the left of the name, in its own colours (blue on light; white at 90% opacity on dark, close to the text), `clamp(4rem, 14vw, 7rem)` tall, same FUSE entrances as D87. Footer: Overclock credit on one side and only the UFN logo on the other (the program logo is already on Início and in the header), held on one row at every width from 240 px with sizes that follow the screen | D87 watermark; footer wrapping to two lines on phones | Decided by Luiz on the prototype: the watermark was too faint to read as identity, and the program logo in the footer was redundant |
 
 ## Superseded
 
@@ -87,6 +88,7 @@ Active decisions, with what came before and why. Superseded decisions are listed
 | D16 | Only FUSE components; missing things dropped | D45, D54 |
 | D17 | Qualitative panel with an LLM draft | D74 |
 | D20 | Extractor chosen by testing six tools | D70 |
+| D87 | Program mark on Início as a watermark | D88 |
 | D22 | Navbar and Sheet on phones | D46 |
 | D25 | Parquet and npy artifacts | D27 |
 | D30 | Admin created from `.env` | D39 |

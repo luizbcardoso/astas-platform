@@ -199,7 +199,7 @@ const active = (name: string) => route.name === name;
         </template>
       </main>
 
-      <AppFooter :program="program" />
+      <AppFooter />
 
       <nav
         v-if="isPhone"

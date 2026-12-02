@@ -30,7 +30,7 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html), [Vue Router](https://r
 
 | Width | Navigation | Content |
 |---|---|---|
-| < 768 px | Fixed bottom bar with the 4 sections ([Button](https://fuseui.overclk.tech/components/button.md), D46). Top: ASTAS mark, program name, the invite (short form "Avaliar", same i18n key family; it must fit at 360 and 240 px) and a "Mais" button ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) with language, theme and "Como foi feito" | One column, tables as card lists; program and UFN logos on Início and in the footer |
+| < 768 px | Fixed bottom bar with the 4 sections ([Button](https://fuseui.overclk.tech/components/button.md), D46). Top: ASTAS mark, program name, the invite (short form "Avaliar", same i18n key family; it must fit at 360 and 240 px) and a "Mais" button ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) with language, theme and "Como foi feito" | One column, tables as card lists; program mark on Início; UFN logo in the footer, one row (D88) |
 | 768–1279 px | [Navbar](https://fuseui.overclk.tech/components/navbar.md) | Two columns |
 | ≥ 1280 px | [App Shell](https://fuseui.overclk.tech/blocks/app-shell.md) and [Sidebar](https://fuseui.overclk.tech/components/sidebar.md) | [Grid](https://fuseui.overclk.tech/components/grid.md) |
 
@@ -79,8 +79,8 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 
 | Element | Where | File |
 |---|---|---|
-| PPGNano | Início (vertical mark as watermark, D87) and footer (small, grey, D86) | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg` (path in `config/programs.yaml`) |
-| UFN | Footer, next to the program logo (D86) | `web/public/brand/ufn-on-{light,dark}.svg` |
+| PPGNano | Início (vertical mark at the left of the name, D88) and header | `web/public/brand/programs/ppgnano-{horizontal,vertical}-on-{light,dark}.svg` (path in `config/programs.yaml`) |
+| UFN | Footer, opposite the credit (D86, D88) | `web/public/brand/ufn-on-{light,dark}.svg` |
 | Overclock | Footer, after "Desenvolvido por" (D86) | `web/public/brand/overclock-{horizontal,vertical}-on-{light,dark}.svg` |
 | ASTAS | Top: mark and name; on phones and favicon, the mark only | `web/public/brand/astas/astas-{icon,horizontal}-{solid,outline}-on-{light,dark}.svg`, a **placeholder** (D51) until a designer delivers the logo; replace files keeping the names |
 
@@ -104,7 +104,7 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 ## Pages
 
 **Início**
-- Program name first; the program's vertical mark on the right as a grey, low-opacity watermark behind the text, sized with the screen up to 15 rem and scrolling with the page (D87); the UFN logo only in the footer (D86). A neutral notice only for programs not validated with their community (never PPGNano).
+- Program name first; the program's vertical mark at the left of the name, in its own colours (white near the text colour in dark), sized with the screen up to 7 rem (D88); the UFN logo only in the footer (D86). A neutral notice only for programs not validated with their community (never PPGNano).
 - Search with the hint "Digite uma palavra da sua área de pesquisa e veja em quais tópicos ela aparece" (FR-D06).
 - 4 [Stat Cards](https://fuseui.overclk.tech/blocks/stat-card.md): works, dissertations/theses, first and last year, supervisors.
 - Works per year with a type filter ([Tabs](https://fuseui.overclk.tech/components/tabs.md): all, master's, doctorate).
