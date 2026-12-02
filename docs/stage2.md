@@ -26,6 +26,8 @@ Rule used: the newest release published at least 14 days before pinning, so a br
 | pytest | 9.2.0 | same | [PyPI](https://pypi.org/project/pytest/) |
 | httpx (tests) | 0.28.1 | 0.29.0 (2026-11-26) | [PyPI](https://pypi.org/project/httpx/) |
 | Ruff | 0.17.5 | 0.17.6 (2026-11-19) | [PyPI](https://pypi.org/project/ruff/) |
+| Unovis (`@unovis/ts`, `@unovis/vue`, via FUSE charts, E2-13) | 1.8.1 (2026-11-10) | same | [npm](https://www.npmjs.com/package/@unovis/ts) |
+| DuckDB (E2-13 export only, outside the app) | 2.0.0 | — (the version that wrote `interface.duckdb`) | [PyPI](https://pypi.org/project/duckdb/) |
 
 `uv.lock` resolves 65 packages, limited to Linux x86_64 (`tool.uv.environments`). PyTorch comes only from the CUDA 13.0 index, marked `explicit` so no other package is taken from it ([uv indexes](https://docs.astral.sh/uv/concepts/indexes/)).
 
@@ -265,6 +267,7 @@ On the second review Luiz dropped the watermark (D88): too faint to read as the 
 ## Open questions
 
 - **Questionnaire link on the dashboard (FR-D09).** `survey_url` is set in the admin and stored only in `work.program`, while the dashboard reads only `pub` (D73, D78). Options: copy it into `pub.program` at publish time (a new link needs a republish), or a small public read of that one column. To decide before E10-05.
+- **Questionnaire link, confirmed by E2-13:** with the Paper 2 snapshot the "Avaliar" button and the topic-page invite do not appear, because `pub.program` has no `survey_url`. The e2e fixtures carry one, so the layout is tested; the real data path is still open.
 - **One job at a time (FR-A13 vs D57).** The queue enforces "one job overall"; to confirm whether CPU jobs may run next to a GPU job.
 
 ## E2-10. Screenshot and accessibility tests
@@ -303,3 +306,46 @@ On the third review Luiz found the phone header wrapping to two lines at 240 px,
 Luiz rejected D89 on the fourth review (D90): the program logo in the header did not make sense, and the acronym and icon-only switching under 360 px was code for little gain. ASTAS returned to the top and the earlier phone header came back (it may wrap at 240 px; the one-row check now runs at 360 px only). On Início the program mark sits on the right of the name in its own colours at 70% opacity and is shown only when a container query finds at least 42 rem, so phones do not show it. The bottom-bar fix and the single name on desktop stay. 25 tests pass.
 
 Fifth review (D91): language and theme became FUSE segmented Toggle Groups (`npx @overclock/fuse-ui@0.8.0 add toggle`; `diff` still reports "Everything is up to date"), the phone header shows the ASTAS logo with its name and no acronym, and the top bars centre the program name only where it fits on one line (pure CSS: it fits at 1280 px; at 240, 360 and 768 px it is not shown). 25 tests pass.
+
+## E2-13. Navigable prototype with Paper 2 data
+
+**Data (D92).** `make paper2-export` runs `scripts/export_paper2_fixtures.py` in the uv image with `astas-interface` mounted read-only and DuckDB 2.0.0 (1.4.2 fails: "database file with version number 999"); it writes nine JSON files and a manifest with the source SHA-256 (`75bb0027…`) to `data/fixtures/paper2/` (git-ignored). `make paper2-load` loads them into `pub` as live snapshot 1 of PPGNano in 0.23 s. `git status` in `astas-interface` is unchanged.
+
+| Table | Rows | Table | Rows |
+|---|---|---|---|
+| program | 1 | paper_topic (primary only) | 244 |
+| paper | 244 | openalex_topic (4 levels) | 158 |
+| researcher | 468 | paper_openalex_topic | 244 |
+| authorship (author, advisor, co-advisor) | 652 | related_work (5 per work) | 1,220 |
+| topic | 10 | | |
+
+The counts match Paper 2: 244 works (180 dissertations, 64 theses, 2008–2026, 2 without year), 76/84/82 works in the three periods, T01 with 17/15/11 works and shares 22.4%, 17.9%, 13.4%; 33 supervisors. Topic areas (most frequent OpenAlex domain): 5 Physical Sciences, 4 Life Sciences, 1 Health Sciences, so three colours.
+
+**API.** `api/routes/dashboard.py` adds `overview`, `topics`, `topics/{code}`, `works` (search, topic, type, years, pages of 10), `works/{id}` and `world` under `/api/public/programs/{slug}/`, all on the live snapshot, with the same `no-cache` + ETag and anonymous logs as E2-08. Search is accent- and case-insensitive with `unaccent` over titles, abstracts and keywords ("nanocapsula" finds "nanocápsula"). On the real stack each answer takes 10–50 ms. 6 new tests (`tests/test_dashboard.py`, hand-written snapshot): 55 tests, 95% coverage, 99% on the new module.
+
+**Pages.** Início (search, 4 Stat Cards, works per year as a stacked Bar Chart with a type filter, 4 featured topics with Sparkline and written shares, "O que mudou" by share), Tópicos (cards filterable by area, topic × period table), Tópico (breadcrumb, terms, evolution table, OpenAlex paths, paginated works, questionnaire card), Trabalhos (search, topic and type Selects kept in the URL, topics where the term appears, pagination, Empty State), Trabalho (metadata, AI-translation badge, TEDE button, keywords, expandable abstract, topics, OpenAlex path, 5 similar works), Mundo (domains and fields as Bar Lists, top subfields per topic) and Como foi feito (Accordion, 7 questions). Blocks without Paper 2 data (SDGs, facets, world trends, the map of works) are left out and named on the page where relevant.
+
+**Work network: dropped (D93).** Among each work's 5 similar works, 46% of the pairs are linked too (median 40%; 5 of 244 works have none), 56% of the links are mutual, and the 1st and 5th neighbours differ little (median similarity 0.74 vs 0.66); 63% of neighbours share the work's topic. A 6-node drawing would be a dense knot whose one extra fact (the neighbours resemble each other) helps nobody find a work, against ~139 KB, a canvas screen readers cannot read and small targets on phones. The list stays; Cytoscape.js was never installed.
+
+**Evidence.** Navigation reviewed on phone and desktop with the real data (screenshots at 360 and 1280 px, light and dark, of all seven pages, no console error) and in e2e: a new test walks Início → Tópicos → Tópico → Trabalho → Trabalhos (search) → Mundo → Como foi feito at 360 and 1280 px with axe, overflow and heading focus on every page. `make ci`: all 11 targets pass (55 Python tests, 33 unit, 27 e2e).
+
+**What failed on the way, now fixed:**
+- Topic names were not links: `TopicTag` used `link?: boolean` and tested `link === false`, but Vue turns a missing boolean prop into `false`, so every tag rendered as a `<span>`. Now an opt-in `plain` prop.
+- The area dot was invisible: `theme.css` is imported outside Tailwind's sources, so `bg-area-*` utilities were never generated (D94); inline `var(--area-…)` styles now.
+- At 240 px the type Tabs and the long OpenAlex field names overflowed; the Tabs may shrink and scroll, and the Bar Lists sit in their own `overflow-x-auto` box.
+- Topic links were 22 px tall on phones; they now have 44 px targets.
+- After a navigation, pages that load data had no `h1` yet, so focus stayed behind; the router now looks for the heading for up to 2 s.
+- The keyboard test failed on the search field because FUSE draws its focus ring on the wrapper (`focus-within`); the test now accepts the ring on the field's two nearest ancestors.
+
+**Adjustments for Luiz's review:** "Avaliar" is missing with real data (open question above); periods are fixed to Paper 2's until stage 6; English titles are mostly AI translations (235 of 244), badged on the work page.
+
+## Stage 2 closing
+
+| Gate item | Status |
+|---|---|
+| Everything starts with `docker compose --profile gpu up -d` | Done: after `down`, `up -d --wait` brings db, api, web and worker-gpu to healthy in 23 s; the dashboard and API answer 200 with the snapshot kept in the `pgdata` volume |
+| Prototype approved (L) | **Waiting for Luiz** |
+
+**What worked:** column mixins for `work`/`pub` (D78) took the Paper 2 data without a schema change; the live snapshot plus ETag kept every route to one rule; FUSE covered every page block, charts included; the e2e tests (axe, overflow, targets) and the real-data screenshots caught six faults before Luiz saw them.
+
+**What failed or stays open:** the D86–D91 layout rounds show that a header and a logo are hard to settle from screenshots alone; Luiz noted that layout work remains ("ainda não está perfeito") and moved on to function, so the shell may move to FUSE's [App Shell](https://fuseui.overclk.tech/blocks/app-shell.md) later. Open questions: the questionnaire link in `pub`, one job overall or per device, the `__Host-` cookie on `http://localhost`.

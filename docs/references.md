@@ -198,7 +198,7 @@ Version = latest on npm or PyPI on that date. The pinned version is chosen in th
 | actions/checkout, actions/setup-node | https://github.com/actions/checkout , https://github.com/actions/setup-node | v7.0.1 (`3d3c42e`), v7.1.0 (`949feb2`), pinned by SHA |
 | actionlint (one-off check of the workflow) | https://github.com/rhysd/actionlint | 1.7.7 |
 | Unovis (likely base of FUSE charts) | https://unovis.dev/ | 1.8.1 (Apache-2.0) |
-| Cytoscape.js | https://js.cytoscape.org/ | 3.35.0 (MIT) |
+| Cytoscape.js | https://js.cytoscape.org/ | 3.35.0 (MIT); not used, network dropped (D93) |
 | three.js (evaluated, not used) | https://threejs.org/ | — |
 | Playwright | https://playwright.dev/docs/intro | 1.65.1 (Apache-2.0); image `mcr.microsoft.com/playwright:v1.65.1-noble`, playwright-core 1.65.1 pinned |
 | Mermaid CLI | https://github.com/mermaid-js/mermaid-cli | 12.2.0 (MIT) on npm; image `minlag/mermaid-cli:12.0.1` used (E2-11) |
@@ -237,6 +237,8 @@ Version = latest on npm or PyPI on that date. The pinned version is chosen in th
 | OAI-PMH 2.0 | https://www.openarchives.org/OAI/openarchivesprotocol.html | TEDE endpoint answered `Identify` on 2026-11-30 |
 | Argon2 (RFC 9106) e OWASP | https://www.rfc-editor.org/rfc/rfc9106 , https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html , https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html , https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html | Argon2id minimum: 19 MiB, t=2, p=1 |
 | NIST SP 800-63B | https://pages.nist.gov/800-63-4/sp800-63b.html | — |
+| DuckDB (E2-13 export only, D92) | https://duckdb.org/docs/stable/clients/python/overview | 2.0.0, the version that wrote `interface.duckdb` (1.4.2 cannot read storage version 999) |
+| Unovis (FUSE charts, D94) | https://unovis.dev/ and https://fuseui.overclk.tech/charts/bar-chart.md | 1.8.1 (released 2026-11-10) |
 | MDN (`Intl`, `prefers-reduced-motion`) | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl and https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion | — |
 
 ## Guides and context texts (non-academic)

@@ -43,12 +43,7 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html), [Vue Router](https://r
 
 FUSE first; no React and no imitated components; what FUSE lacks comes from an established, maintained, open-licensed library, recorded here and in `decisions.md`. No 3D: [three.js](https://threejs.org/) adds no information here and hurts phones and accessibility.
 
-**Work network ([Cytoscape.js](https://js.cytoscape.org/) 3.35.0, MIT, no dependencies; [paper](https://doi.org/10.1093/bioinformatics/btv557)):** the work at the centre and up to 5 similar works.
-- `concentric` layout; `userZoomingEnabled`, `userPanningEnabled`, `boxSelectionEnabled` false and `autoungrabify` true, so it never captures scroll; tapping a node (`cy.on('tap', 'node', …)`) opens the work; colours read from FUSE tokens with `getComputedStyle`, again on theme change.
-- Own small Vue component, loaded only on the work page (`import()`); ~139 KB gzip ([Bundlephobia](https://bundlephobia.com/package/cytoscape@3.35.0)); space reserved so the page does not shift.
-- Budget: the work page stays within the "good" [Core Web Vitals](https://web.dev/articles/vitals) on a phone (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, Lighthouse mobile).
-- The canvas is not read by screen readers; the "Trabalhos parecidos" list below carries the same information, and the block's `aria-label` points to it.
-- The agent decides in E2-13 whether the network adds anything to the list; if not, it and the library are dropped.
+**Work network: dropped in E2-13 (D93).** Paper 2's similar works form dense 6-node knots (46% of neighbour pairs linked) whose only extra fact does not help find a work; the "Trabalhos parecidos" list stays, and Cytoscape.js is not installed.
 
 ## Animation
 
@@ -133,7 +128,7 @@ FUSE [Animation](https://fuseui.overclk.tech/animation.md): 32 presets as Tailwi
 - Title and type; **SDG tags right after the title** in a wrapping row: "ODS 13 · Clima" (Badge with the official colour as a dot, short name from `config/sdgs.yaml`, full name as visually hidden text, since `aria-label` on a plain span is not reliably read), and below them, small: "Marcados automaticamente por IA; pode haver erros. Como é feito →". No icons (FR-D11).
 - Author, supervisor, co-supervisor when present, defence date ([Description List](https://fuseui.overclk.tech/components/description-list.md)); keywords as Badges; abstract in a [Collapsible](https://fuseui.overclk.tech/components/collapsible.md).
 - Buttons "Abrir no TEDE" and "PDF" (the PDF link on TEDE; ASTAS does not serve files; under embargo, the TEDE page).
-- Topics of this work: Badges with the code and "principal" or "secundário" (no decimals), and the small network (optional, see above).
+- Topics of this work: Badges with the code and "principal" or "secundário" (no decimals).
 - Up to 5 similar works; up to 5 world articles (computed at generation, no API call at visit time).
 
 **Mundo** (title "O programa na literatura mundial")

@@ -17,7 +17,7 @@
 
 | Tool | For | Kept if |
 |---|---|---|
-| [Cytoscape.js](https://js.cytoscape.org/) | Work network | It shows something the "similar works" list does not, within Core Web Vitals (E2-13) |
+| ~~[Cytoscape.js](https://js.cytoscape.org/)~~ | Work network | Dropped in E2-13: it adds nothing to the "similar works" list (D93) |
 | [Docling](https://docling-project.github.io/docling/) | Tables and figures | An analysis needs tables (none today; `guides/docling_docker.md`) |
 | [PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) | OCR of pages without text | A context page has no text (none in PPGNano) |
 | Passage retrieval (RAG) | LLM context | It beats the other context strategies (E5-04b) |
