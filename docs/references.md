@@ -187,6 +187,16 @@ Version = latest on npm or PyPI on that date. The pinned version is chosen in th
 | yaml (palette check) | https://eemeli.org/yaml/ | 2.9.1 |
 | Vitest | https://vitest.dev/ | 5.1.1 |
 | @axe-core/playwright | https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright | 4.14.0 (MPL-2.0) |
+| mypy | https://mypy.readthedocs.io/en/stable/ | 2.4.1 |
+| pytest-cov | https://pytest-cov.readthedocs.io/ | 7.1.0 |
+| pip-audit | https://github.com/pypa/pip-audit | 2.10.1 |
+| types-PyYAML | https://pypi.org/project/types-PyYAML/ | 6.0.12.20261113 |
+| ESLint, eslint-plugin-vue, typescript-eslint, @vue/eslint-config-typescript | https://eslint.org/ , https://eslint.vuejs.org/ , https://typescript-eslint.io/ , https://github.com/vuejs/eslint-config-typescript | 10.15.0, 10.12.1, 8.73.0, 14.9.0 |
+| gitleaks | https://github.com/gitleaks/gitleaks | 8.30.1 (`zricethezav/gitleaks:v8.30.1`) |
+| hadolint | https://github.com/hadolint/hadolint | 2.15.1 (`hadolint/hadolint:v2.15.1`) |
+| Ruff image (pre-commit) | https://docs.astral.sh/ruff/integrations/ | `ghcr.io/astral-sh/ruff:0.17.5` |
+| actions/checkout, actions/setup-node | https://github.com/actions/checkout , https://github.com/actions/setup-node | v7.0.1 (`3d3c42e`), v7.1.0 (`949feb2`), pinned by SHA |
+| actionlint (one-off check of the workflow) | https://github.com/rhysd/actionlint | 1.7.7 |
 | Unovis (likely base of FUSE charts) | https://unovis.dev/ | 1.8.1 (Apache-2.0) |
 | Cytoscape.js | https://js.cytoscape.org/ | 3.35.0 (MIT) |
 | three.js (evaluated, not used) | https://threejs.org/ | — |

@@ -59,7 +59,7 @@ Handler = Callable[[JobContext], None]
 
 def enqueue(engine: Engine, kind: str, params: dict[str, Any] | None = None, program_id: int | None = None) -> int:
     with engine.begin() as connection:
-        job_id = connection.execute(
+        job_id: int = connection.execute(
             text("INSERT INTO work.job (kind, params, program_id) VALUES (:kind, CAST(:params AS jsonb), :program) "
                  "RETURNING id"),
             {"kind": kind, "params": json.dumps(params or {}), "program": program_id},

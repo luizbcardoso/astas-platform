@@ -229,6 +229,33 @@ Thresholds: 4.5:1 for text ([WCAG 1.4.3](https://www.w3.org/WAI/WCAG22/Understan
 - The FUSE Error Page `h1` has no `tabindex`, so focus could not move to it; the router adds `tabindex="-1"` at runtime.
 - The questionnaire link (`survey_url`) lives only in `work.program` (FR-A02), but the dashboard reads only `pub`: **open question**, see the end of this file. The invite is built and tested with a mocked link.
 
+## E2-12. Local CI and GitHub workflow
+
+`make ci` runs, in order (`.github/workflows/ci.yml` runs the same `make ci` on `ubuntu-24.04`, with actions pinned by commit SHA as GitHub's [security guide](https://docs.github.com/en/actions/reference/security/secure-use) recommends):
+
+| Target | Tool (version) | Result on 2026-12-02 |
+|---|---|---|
+| `lint` | [Ruff](https://docs.astral.sh/ruff/) 0.17.5 | all checks passed |
+| `typecheck` | [mypy](https://mypy.readthedocs.io/en/stable/) 2.4.1 with the Pydantic plugin | no issues in 19 files |
+| `test` | pytest 9.2.0 with [pytest-cov](https://pytest-cov.readthedocs.io/) 7.1.0 (branch coverage, floor 90%) | 49 passed, 94% |
+| `audit-python` | [pip-audit](https://github.com/pypa/pip-audit) 2.10.1 on the hashed requirements exported from `uv.lock` | no known vulnerabilities; torch `2.14.1+cu130` skipped (local version, not on PyPI) |
+| `web-lint` | [ESLint](https://eslint.vuejs.org/) 10.15.0 with eslint-plugin-vue 10.12.1 and [typescript-eslint](https://typescript-eslint.io/) 8.73.0; vue-tsc 3.3.14 | clean; 26 own files (copied FUSE code ignored, D82) |
+| `web-test` | Vitest 5.1.1 | 33 palette assertions |
+| `e2e` | Playwright 1.65.1 + axe-core (E2-10) | 25 passed |
+| `audit-web` | [npm audit](https://docs.npmjs.com/cli/v11/commands/npm-audit), level moderate | 0 vulnerabilities |
+| `diagrams` | mermaid-cli (E2-11) | 3 diagrams |
+| `secrets` | [gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 over the git history | 55 commits, no leaks |
+| `dockerfiles` | [hadolint](https://github.com/hadolint/hadolint) 2.15.1 | no warnings on both Dockerfiles |
+
+Whole run: 50 s with warm caches. The workflow was checked with [actionlint](https://github.com/rhysd/actionlint) 1.7.7 (no findings) but has not run on GitHub: nothing is pushed.
+
+**Pre-commit hook** (`.githooks/pre-commit`, enabled with `make hooks`, which sets `core.hooksPath`; [githooks](https://git-scm.com/docs/githooks)): Ruff on the staged Python files and `gitleaks git --pre-commit --staged`, both from their official images, so the host needs no Python. Tested: a staged file with an unused import was refused by Ruff; a staged file with a fake API key was refused by gitleaks ("leaks found: 1").
+
+**What failed on the way:**
+- mypy first reported 340 errors, almost all from `mapped_column(**NOW)`-style keyword dictionaries it cannot type; the defaults are now explicit `server_default=` arguments. Three `Any` returns were typed, and `torch` (only in the GPU image) is declared as untyped.
+- pip-audit warned against `--no-deps`; it now reads the hashed export instead.
+- A gitleaks scan of the working directory (not of git) finds the real keys in `.env`, which is git-ignored by design; CI scans the history and the hook scans what is staged.
+
 ## Open questions
 
 - **Questionnaire link on the dashboard (FR-D09).** `survey_url` is set in the admin and stored only in `work.program`, while the dashboard reads only `pub` (D73, D78). Options: copy it into `pub.program` at publish time (a new link needs a republish), or a small public read of that one column. To decide before E10-05.

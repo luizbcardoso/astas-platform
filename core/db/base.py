@@ -53,10 +53,10 @@ def ref(table: str, *, column: str = "id", nullable: bool = False, primary_key: 
 
     @declared_attr
     def attribute(cls) -> Mapped[Any]:
-        options = {"nullable": nullable, "primary_key": primary_key, "index": not primary_key}
         if cls.metadata.schema == "work":
-            return mapped_column(kind, ForeignKey(f"work.{table}.{column}", ondelete=ondelete), **options)
-        return mapped_column(kind, **options)
+            key = ForeignKey(f"work.{table}.{column}", ondelete=ondelete)
+            return mapped_column(kind, key, nullable=nullable, primary_key=primary_key, index=not primary_key)
+        return mapped_column(kind, nullable=nullable, primary_key=primary_key, index=not primary_key)
 
     return attribute
 

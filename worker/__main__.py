@@ -39,7 +39,7 @@ def gpu_report() -> dict:
 
 def ollama_version(url: str) -> str:
     with urllib.request.urlopen(f"{url}/api/version", timeout=5) as response:  # noqa: S310
-        return json.load(response)["version"]
+        return str(json.load(response)["version"])
 
 
 def check(_: argparse.Namespace) -> int:
@@ -114,7 +114,8 @@ def main(argv: list[str] | None = None) -> int:
             get_settings()
         except ConfigError as error:
             sys.exit(str(error))
-    return arguments.handler(arguments)
+    code: int = arguments.handler(arguments)
+    return code
 
 
 if __name__ == "__main__":

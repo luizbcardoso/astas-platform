@@ -7,9 +7,9 @@ from sqlalchemy.orm import Mapped, declared_attr, mapped_column
 
 from core.db.base import PubBase, Snapshotted, WorkBase, ref, table_args
 
-NOW = {"server_default": func.now()}
-EMPTY_JSON = {"server_default": text("'{}'::jsonb")}
-EMPTY_LIST = {"server_default": text("'{}'::text[]")}
+NOW = func.now()
+EMPTY_JSON = text("'{}'::jsonb")
+EMPTY_LIST = text("'{}'::text[]")
 
 
 # ---------- entities copied to pub ----------
@@ -20,7 +20,7 @@ class ProgramColumns:
     slug: Mapped[str]
     acronym: Mapped[str]
     name: Mapped[dict[str, Any]]
-    former_names: Mapped[list[str]] = mapped_column(**EMPTY_LIST)
+    former_names: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
     description: Mapped[dict[str, Any] | None]
     founded_on: Mapped[date | None]
     logo: Mapped[dict[str, Any] | None]
@@ -46,12 +46,12 @@ class PaperColumns:
     title_en: Mapped[str | None]
     abstract_pt: Mapped[str | None]
     abstract_en: Mapped[str | None]
-    keywords_pt: Mapped[list[str]] = mapped_column(**EMPTY_LIST)
-    keywords_en: Mapped[list[str]] = mapped_column(**EMPTY_LIST)
-    committee: Mapped[list[str]] = mapped_column(**EMPTY_LIST)
+    keywords_pt: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
+    keywords_en: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
+    committee: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
     access_rights: Mapped[str | None]
     source_url: Mapped[str | None]
-    provenance: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
+    provenance: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
 
     @declared_attr.directive
     def __table_args__(cls):
@@ -69,7 +69,7 @@ class PaperColumns:
 class ResearcherColumns:
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str]
-    aliases: Mapped[list[str]] = mapped_column(**EMPTY_LIST)
+    aliases: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
 
 
 class AuthorshipColumns:
@@ -90,8 +90,8 @@ class TopicColumns:
     id: Mapped[int] = mapped_column(primary_key=True)
     run_id: Mapped[int] = ref("model_run")
     code: Mapped[str]
-    label: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
-    terms: Mapped[list[str]] = mapped_column(**EMPTY_LIST)
+    label: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
+    terms: Mapped[list[str]] = mapped_column(server_default=EMPTY_LIST)
 
     @declared_attr.directive
     def __table_args__(cls):
@@ -198,7 +198,7 @@ class LiteratureItemColumns:
     doi: Mapped[str | None]
     venue: Mapped[str | None]
     score: Mapped[float] = mapped_column(Float)
-    reason: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
+    reason: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
 
 
 class MetricColumns:
@@ -243,7 +243,7 @@ class PaperFile(WorkBase):
     name_signal: Mapped[str]
     access_status: Mapped[str]
     page_count: Mapped[int | None]
-    page_sources: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
+    page_sources: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
     is_chosen: Mapped[bool] = mapped_column(server_default=text("false"))
     choice_reason: Mapped[str | None]
     needs_review: Mapped[bool] = mapped_column(server_default=text("false"))
@@ -288,7 +288,7 @@ class ModelRun(WorkBase):
     __tablename__ = "model_run"
     id: Mapped[int] = mapped_column(primary_key=True)
     program_id: Mapped[int] = ref("program")
-    params: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
+    params: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
     status: Mapped[str] = mapped_column(server_default="queued")
     started_at: Mapped[datetime | None]
     finished_at: Mapped[datetime | None]
@@ -327,7 +327,7 @@ class Snapshot(WorkBase):
     status: Mapped[str] = mapped_column(server_default="draft")
     published_at: Mapped[datetime | None]
     frozen_at: Mapped[datetime | None]
-    manifest: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
+    manifest: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
 
     @declared_attr.directive
     def __table_args__(cls):
@@ -341,7 +341,7 @@ class User(WorkBase):
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(unique=True)
     password_hash: Mapped[str]
-    created_at: Mapped[datetime] = mapped_column(**NOW)
+    created_at: Mapped[datetime] = mapped_column(server_default=NOW)
     last_login_at: Mapped[datetime | None]
 
 
@@ -349,9 +349,9 @@ class UserSession(WorkBase):
     __tablename__ = "user_session"
     token_hash: Mapped[bytes] = mapped_column(LargeBinary, primary_key=True)
     user_id: Mapped[int] = ref("app_user")
-    created_at: Mapped[datetime] = mapped_column(**NOW)
+    created_at: Mapped[datetime] = mapped_column(server_default=NOW)
     expires_at: Mapped[datetime]
-    last_seen_at: Mapped[datetime] = mapped_column(**NOW)
+    last_seen_at: Mapped[datetime] = mapped_column(server_default=NOW)
 
 
 class LoginAttempt(WorkBase):
@@ -366,7 +366,7 @@ class Setting(WorkBase):
     __tablename__ = "setting"
     key: Mapped[str] = mapped_column(primary_key=True)
     value: Mapped[dict[str, Any]]
-    updated_at: Mapped[datetime] = mapped_column(**NOW, onupdate=func.now())
+    updated_at: Mapped[datetime] = mapped_column(server_default=NOW, onupdate=func.now())
 
 
 class Job(WorkBase):
@@ -374,7 +374,7 @@ class Job(WorkBase):
     id: Mapped[int] = mapped_column(primary_key=True)
     kind: Mapped[str]
     program_id: Mapped[int | None] = ref("program", nullable=True)
-    params: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
+    params: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
     status: Mapped[str] = mapped_column(server_default="queued")
     progress: Mapped[float] = mapped_column(Float, server_default=text("0"))
     log: Mapped[str] = mapped_column(server_default="")
@@ -382,7 +382,7 @@ class Job(WorkBase):
     attempts: Mapped[int] = mapped_column(server_default=text("0"))
     worker: Mapped[str | None]
     cancel_requested: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
-    created_at: Mapped[datetime] = mapped_column(**NOW)
+    created_at: Mapped[datetime] = mapped_column(server_default=NOW)
     started_at: Mapped[datetime | None]
     heartbeat_at: Mapped[datetime | None]
     finished_at: Mapped[datetime | None]
@@ -399,11 +399,11 @@ class Job(WorkBase):
 class AuditEvent(WorkBase):
     __tablename__ = "audit_event"
     id: Mapped[int] = mapped_column(primary_key=True)
-    at: Mapped[datetime] = mapped_column(**NOW)
+    at: Mapped[datetime] = mapped_column(server_default=NOW)
     user_id: Mapped[int | None] = ref("app_user", nullable=True, ondelete="SET NULL")
     action: Mapped[str]
     target: Mapped[str | None]
-    detail: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
+    detail: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
 
 
 class ReviewItem(WorkBase):
@@ -411,10 +411,10 @@ class ReviewItem(WorkBase):
     id: Mapped[int] = mapped_column(primary_key=True)
     kind: Mapped[str]
     paper_id: Mapped[int | None] = ref("paper", nullable=True)
-    detail: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
+    detail: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
     status: Mapped[str] = mapped_column(server_default="open")
     resolution: Mapped[dict[str, Any] | None]
-    created_at: Mapped[datetime] = mapped_column(**NOW)
+    created_at: Mapped[datetime] = mapped_column(server_default=NOW)
     resolved_at: Mapped[datetime | None]
 
     @declared_attr.directive
@@ -435,7 +435,7 @@ class Embedding(WorkBase):
     model: Mapped[str]
     input: Mapped[str]
     vector: Mapped[list[float]]
-    created_at: Mapped[datetime] = mapped_column(**NOW)
+    created_at: Mapped[datetime] = mapped_column(server_default=NOW)
 
     @declared_attr.directive
     def __table_args__(cls):
@@ -470,7 +470,7 @@ class OaiRecord(WorkBase):
     xml: Mapped[str]
     sha256: Mapped[str]
     deleted: Mapped[bool] = mapped_column(server_default=text("false"))
-    harvested_at: Mapped[datetime] = mapped_column(**NOW)
+    harvested_at: Mapped[datetime] = mapped_column(server_default=NOW)
 
 
 class Cache(WorkBase):
@@ -478,7 +478,7 @@ class Cache(WorkBase):
     key: Mapped[str] = mapped_column(primary_key=True)
     kind: Mapped[str] = mapped_column(index=True)
     value: Mapped[dict[str, Any]]
-    created_at: Mapped[datetime] = mapped_column(**NOW)
+    created_at: Mapped[datetime] = mapped_column(server_default=NOW)
 
 
 # ---------- pub: what the dashboard reads ----------
@@ -492,7 +492,7 @@ class PubSnapshot(PubBase):
     version: Mapped[int]
     published_at: Mapped[datetime]
     frozen_at: Mapped[datetime | None]
-    manifest: Mapped[dict[str, Any]] = mapped_column(**EMPTY_JSON)
+    manifest: Mapped[dict[str, Any]] = mapped_column(server_default=EMPTY_JSON)
 
 
 class ActiveSnapshot(PubBase):
@@ -501,7 +501,7 @@ class ActiveSnapshot(PubBase):
     __tablename__ = "active_snapshot"
     program_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=False)
     snapshot_id: Mapped[int] = mapped_column(ForeignKey("pub.snapshot.id", ondelete="RESTRICT"), unique=True)
-    activated_at: Mapped[datetime] = mapped_column(**NOW)
+    activated_at: Mapped[datetime] = mapped_column(server_default=NOW)
 
 
 class PubProgram(Snapshotted, ProgramColumns, PubBase):
