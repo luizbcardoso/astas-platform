@@ -196,7 +196,7 @@ Version = latest on npm or PyPI on that date. The pinned version is chosen in th
 | SQLAlchemy declarative mixins (D78) | https://docs.sqlalchemy.org/en/20/orm/declarative_mixins.html | checked 2026-12-02 |
 | nginx (official image; `access_log off`, D81) | https://hub.docker.com/_/nginx and https://nginx.org/en/docs/http/ngx_http_log_module.html#access_log | checked 2026-12-02; tag pinned in E2-02 |
 | PyTorch CUDA 13.0 wheels (D79) | https://download.pytorch.org/whl/cu130 | 2.14.1+cu130 in `guides/docling_docker.md` |
-| pgvector | https://github.com/pgvector/pgvector | 0.8.7 (image `pgvector/pgvector`) |
+| pgvector | https://github.com/pgvector/pgvector | 0.8.7 (image `pgvector/pgvector:0.8.7-pg18-trixie`, pinned in `stage2.md`) |
 | Docker Compose (GPU, profiles) | https://docs.docker.com/compose/how-tos/gpu-support/ and https://docs.docker.com/compose/how-tos/profiles/ | — |
 | NVIDIA Container Toolkit (CDI) | https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html | 1.20.2 installed |
 | Ollama | https://docs.ollama.com/ (structured outputs: https://docs.ollama.com/capabilities/structured-outputs; context: https://docs.ollama.com/context-length; thinking: https://docs.ollama.com/capabilities/thinking) | 0.33.3 installed; Python client 0.6.3 |
