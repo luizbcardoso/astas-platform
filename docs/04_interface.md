@@ -30,9 +30,8 @@ Base: [Vue 3](https://vuejs.org/guide/introduction.html), [Vue Router](https://r
 
 | Width | Navigation | Content |
 |---|---|---|
-| < 768 px | Fixed bottom bar with the 4 sections ([Button](https://fuseui.overclk.tech/components/button.md), D46). Top: ASTAS logo with its name, the program name centred when it fits (D91), the invite (short form "Avaliar", same i18n key family; it must fit at 360 and 240 px) and a "Mais" button ([Sheet](https://fuseui.overclk.tech/components/sheet.md)) with language and theme as segmented switches (D91) and "Como foi feito" | One column, tables as card lists; UFN logo in the footer, one row (D88) |
-| 768–1279 px | [Navbar](https://fuseui.overclk.tech/components/navbar.md) | Two columns |
-| ≥ 1280 px | [App Shell](https://fuseui.overclk.tech/blocks/app-shell.md) and [Sidebar](https://fuseui.overclk.tech/components/sidebar.md) | [Grid](https://fuseui.overclk.tech/components/grid.md) |
+| < 1280 px | [App Shell](https://fuseui.overclk.tech/blocks/app-shell.md) sidebar as a drawer, opened by the header button (44 px on phones); header: program name on the left, the invite on the right (short form "Avaliar" below 768 px) (D96) | One column below 768 px, tables as card lists; two columns from 768 px |
+| ≥ 1280 px | App Shell with its [Sidebar](https://fuseui.overclk.tech/components/sidebar.md): ASTAS logo with the light/dark switch beside it, the sections, the language Select at the foot (D96) | [Grid](https://fuseui.overclk.tech/components/grid.md) |
 
 - Mobile first, one idea per screen, values written on the charts; also test at 240 px (Android large font); no chart captures page scroll.
 - Touch targets 44 × 44 px on phones ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)), including clickable badges, pagination, breadcrumb and filter tags; on phones the year range uses two Selects ("De", "Até") instead of a Slider.

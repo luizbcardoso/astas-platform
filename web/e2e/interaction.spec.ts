@@ -38,7 +38,7 @@ for (const width of [360, 1280]) {
     await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#conteudo$/);
-    await expect(page.locator("main")).toBeFocused();
+    await expect(page.locator("#conteudo")).toBeFocused();
   });
 }
 
@@ -57,7 +57,8 @@ test("language and theme switches are remembered", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await prepare(page, "light");
   await page.goto("/dashboard/ppgnano");
-  await page.getByLabel("EN, English").click();
+  await page.getByRole("combobox", { name: "Idioma" }).click();
+  await page.getByRole("option", { name: "English" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.getByLabel("Dark theme").click();
   await expect(page.locator("html")).toHaveClass(/dark/);
@@ -66,25 +67,21 @@ test("language and theme switches are remembered", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/dark/);
 });
 
-test("phone: bottom bar navigates and the More sheet holds language, theme and method", async ({ page }) => {
+test("phone: the App Shell drawer holds the sections, theme and language", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await prepare(page, "light");
   await page.goto("/dashboard/ppgnano");
-  const bar = page.getByRole("navigation", { name: "Seções do painel" });
-  await bar.getByRole("link", { name: "Trabalhos" }).click();
+  await page.getByRole("button", { name: "Abrir ou fechar a barra lateral" }).click();
+  const drawer = page.getByRole("dialog");
+  await expect(drawer.getByLabel("Tema escuro")).toBeVisible();
+  await expect(drawer.getByRole("combobox", { name: "Idioma" })).toBeVisible();
+  await drawer.getByRole("link", { name: "Trabalhos" }).click();
   await expect(page.locator("main h1")).toHaveText("Trabalhos");
-  await expect(bar.getByRole("link", { name: "Trabalhos" })).toHaveAttribute("aria-current", "page");
-  await page.getByRole("button", { name: "Mais" }).click();
-  const sheet = page.getByRole("dialog");
-  await expect(sheet.getByRole("link", { name: "Como foi feito" })).toBeVisible();
-  await expect(sheet.getByLabel("EN, English")).toBeVisible();
+  await expect(drawer).toBeHidden();
+  await page.getByRole("button", { name: "Abrir ou fechar a barra lateral" }).click();
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Trabalhos" })).toHaveAttribute("aria-current", "page");
   await page.keyboard.press("Escape");
-  await expect(sheet).toBeHidden();
-  const space = await page.evaluate(() => ({
-    bar: document.querySelector("nav.fixed")!.getBoundingClientRect().height,
-    padding: parseFloat(getComputedStyle(document.querySelector("main")!.parentElement!).paddingBottom),
-  }));
-  expect(space.padding, "content padding covers the bottom bar").toBeGreaterThanOrEqual(space.bar);
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 test("nothing depends on hover: no element is hidden until hovered", async ({ page }) => {

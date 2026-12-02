@@ -23,3 +23,11 @@
   --color-area-social-sciences: var(--area-social-sciences);
   --color-area-multidisciplinary: var(--area-multidisciplinary);
 }
+
+/* D96 exception: FUSE's sidebar trigger is 32 px; on phones ASTAS keeps 44 px targets (WCAG 2.5.5). */
+@media (max-width: 767.98px) {
+  [data-sidebar-trigger] {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}

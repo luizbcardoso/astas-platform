@@ -6,12 +6,14 @@ import { useRoute } from "vue-router";
 import { api, type ProgramSummary } from "@/api";
 import AppFooter from "@/components/AppFooter.vue";
 import BrandLogo from "@/components/BrandLogo.vue";
-import SettingsControls from "@/components/SettingsControls.vue";
+import LanguageSelect from "@/components/LanguageSelect.vue";
+import ThemeSwitch from "@/components/ThemeSwitch.vue";
 import { usePageTitle } from "@/composables/usePageTitle";
 import { localized, type Language } from "@/i18n";
 import { Alert } from "@/ui/alert";
 import { Button } from "@/ui/button";
 import { Card, CardContent } from "@/ui/card";
+import { Container } from "@/ui/container";
 import { Skeleton } from "@/ui/skeleton";
 
 const { t, locale } = useI18n();
@@ -40,7 +42,10 @@ onMounted(load);
         :alt="t('app.name')"
         :height="28"
       />
-      <SettingsControls />
+      <div class="flex items-center gap-2">
+        <LanguageSelect class="w-36" />
+        <ThemeSwitch />
+      </div>
     </header>
     <main id="conteudo" tabindex="-1" class="mx-auto flex w-full max-w-3xl flex-1 animate-fade flex-col gap-6 px-4 py-8">
       <h1 tabindex="-1" class="text-heading-3 font-semibold tablet:text-heading-2">{{ t("programs.title") }}</h1>
@@ -72,6 +77,10 @@ onMounted(load);
         </li>
       </ul>
     </main>
-    <AppFooter />
+    <footer class="border-t border-border text-body-sm text-muted-foreground">
+      <Container class="flex flex-col gap-3 py-5 tablet:flex-row tablet:items-center tablet:justify-between">
+        <AppFooter />
+      </Container>
+    </footer>
   </div>
 </template>

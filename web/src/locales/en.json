@@ -87,7 +87,9 @@
     "changed": "What changed",
     "changedNote": "Share of each topic in the works of {first} and of {last}. Shares, not counts, because the periods differ in size.",
     "grew": "Grew most",
-    "shrank": "Shrank most"
+    "shrank": "Shrank most",
+    "advisorsInsight": "{n} supervisors",
+    "perYearNote": "Dissertations and theses defended each year."
   },
   "topics": {
     "lead": "Themes found automatically in the texts of the works. Each work is in the topic it matches best.",

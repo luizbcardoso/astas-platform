@@ -12,7 +12,8 @@ import { Sparkline } from "@/charts/sparkline";
 import { PROGRAM } from "@/program";
 import { Button } from "@/ui/button";
 import { Card } from "@/ui/card";
-import { StatCard } from "@/ui/stat-card";
+import { ChartCard } from "@/ui/chart-card";
+import { DonutChart } from "@/charts/donut-chart";
 import { Tabs, TabsList, TabsTrigger } from "@/ui/tabs";
 
 const { t, slug, to, text, number, percent } = useDashboard();
@@ -29,6 +30,10 @@ const series = computed(() => {
   ];
   return degree.value === "all" ? all : all.filter((item) => item.key === degree.value);
 });
+const degrees = computed(() => [
+  { name: t("works.degree.master"), works: data.value?.stats.master ?? 0 },
+  { name: t("works.degree.doctorate"), works: data.value?.stats.doctorate ?? 0 },
+]);
 const featured = computed(() => data.value?.topics.slice(0, 4) ?? []);
 const span = (periods: { share: number }[]) => `${percent(periods[0].share)} → ${percent(periods[periods.length - 1].share)}`;
 </script>
@@ -55,26 +60,29 @@ const span = (periods: { share: number }[]) => `${percent(periods[0].share)} →
 
     <PageState :state="state" @retry="reload" />
     <template v-if="state === 'ready' && data">
-      <section :aria-label="t('home.numbers')" class="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 desktop:grid-cols-4">
-        <StatCard :label="t('home.works')" :value="number(data.stats.works)" :heading-level="2" />
-        <StatCard :label="t('home.byDegree')" :value="`${number(data.stats.master)} / ${number(data.stats.doctorate)}`" :heading-level="2" />
-        <StatCard :label="t('home.years')" :value="`${data.stats.first_year}–${data.stats.last_year}`" :heading-level="2" />
-        <StatCard :label="t('home.advisors')" :value="number(data.stats.advisors)" :heading-level="2" />
-      </section>
+      <section :aria-label="t('home.numbers')" class="grid grid-cols-1 gap-6 desktop:grid-cols-3">
+        <ChartCard :title="t('home.works')" :description="`${data.stats.first_year}–${data.stats.last_year}`" :heading-level="2">
+          <DonutChart :data="degrees" category="name" value="works" :height="180" :arc-width="18" :value-format="number">
+            <template #default="{ total }">
+              <span class="text-heading-5 font-semibold tabular-nums">{{ number(total) }}</span>
+            </template>
+          </DonutChart>
+          <template #insight>{{ t("home.advisorsInsight", { n: data.stats.advisors }) }}</template>
+        </ChartCard>
 
-      <section class="flex flex-col gap-4" aria-labelledby="per-year">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="per-year" class="text-heading-5 font-semibold">{{ t("home.perYear") }}</h2>
-          <Tabs v-model="degree" class="max-w-full">
-            <TabsList variant="fill" :aria-label="t('home.degreeFilter')">
-              <TabsTrigger value="all" variant="fill" class="min-h-11">{{ t("works.degree.all") }}</TabsTrigger>
-              <TabsTrigger value="master" variant="fill" class="min-h-11">{{ t("works.degree.master") }}</TabsTrigger>
-              <TabsTrigger value="doctorate" variant="fill" class="min-h-11">{{ t("works.degree.doctorate") }}</TabsTrigger>
-            </TabsList>
-          </Tabs>
-        </div>
-        <BarChart :data="data.per_year" x="year" :series="series" stacked :height="240" :value-format="number" />
-        <p v-if="data.stats.without_year" class="text-body-sm text-muted-foreground">{{ t("home.withoutYear", { n: data.stats.without_year }) }}</p>
+        <ChartCard :title="t('home.perYear')" :description="t('home.perYearNote')" :heading-level="2" class="desktop:col-span-2">
+          <template #actions>
+            <Tabs v-model="degree" class="max-w-full">
+              <TabsList variant="fill" :aria-label="t('home.degreeFilter')">
+                <TabsTrigger value="all" variant="fill" class="min-h-11 tablet:min-h-9">{{ t("works.degree.all") }}</TabsTrigger>
+                <TabsTrigger value="master" variant="fill" class="min-h-11 tablet:min-h-9">{{ t("works.degree.master") }}</TabsTrigger>
+                <TabsTrigger value="doctorate" variant="fill" class="min-h-11 tablet:min-h-9">{{ t("works.degree.doctorate") }}</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </template>
+          <BarChart :data="data.per_year" x="year" :series="series" :height="240" :value-format="number" />
+          <template v-if="data.stats.without_year" #insight>{{ t("home.withoutYear", { n: data.stats.without_year }) }}</template>
+        </ChartCard>
       </section>
 
       <section class="flex flex-col gap-4" aria-labelledby="featured">

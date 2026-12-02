@@ -87,7 +87,9 @@
     "changed": "O que mudou",
     "changedNote": "Participação de cada tópico nos trabalhos de {first} e de {last}. A participação, e não a contagem, porque os períodos têm tamanhos diferentes.",
     "grew": "Mais cresceram",
-    "shrank": "Mais diminuíram"
+    "shrank": "Mais diminuíram",
+    "advisorsInsight": "{n} orientadores",
+    "perYearNote": "Dissertações e teses defendidas em cada ano."
   },
   "topics": {
     "lead": "Temas encontrados automaticamente nos textos dos trabalhos. Cada trabalho está no tópico que mais combina com ele.",
