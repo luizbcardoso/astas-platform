@@ -65,3 +65,19 @@ Source read: `astas-minimal/01_extract.ipynb`, `02_transform.ipynb`, `03_load.ip
 **What failed:** the first incremental run (job 3) reported the returning record as *changed*. The hash covered the whitespace after `</record>`, which depends on where the record sits in the page; the tail is now dropped before hashing (job 4 re-hashed all 1116, hence "changed 1116"), and a test keeps it so.
 
 Tests: 7 in `tests/test_oai.py`, on hand-written xoai pages served by an `httpx.MockTransport` (`tests/fixtures/xoai.py`, D80): tokens, counts, changes, persistent and unlisted deletions, `from=`, `noRecordsMatch`, OAI errors and reading a stored record.
+
+## E3-04. Each collection against the TEDE web page
+
+`core/data/webcheck.py`, job `web_check`: the OAI-PMH count of each collection against the web browse page ("Mostrando resultados 1 a 20 de N", same host as the OAI endpoint); where they differ, the handles served by OAI-PMH but missing from the title listing. 3.2 s.
+
+| Collection | OAI-PMH | Web (2026-12-02) | Paper 1 (2026-11-13) |
+|---|---|---|---|
+| 280 Nanociências | 267 | 267 | 267 = 267 |
+| 355 | 339 | 339 | equal |
+| 449 | 135 | 135 | equal |
+| 450 | 212 | 212 | equal |
+| 451 | 163 | **162** | equal |
+
+**Difference explained:** item `UFN-BDTD/1391` (collection 451, dissertation "Inclusão social de surdos no município de Santa Maria (RS), na perspectiva de uma cidade educadora", defended 2025-05-13, OAI datestamp 2026-02-25) is still served by OAI-PMH but its item page now answers HTTP 404 and it is gone from the listing. In Paper 1 both counts were equal, so the item left the web interface after 2026-11-13 without a change in OAI-PMH (no new datestamp, no deleted header): DSpace's OAI index was not updated. The harvest keeps it, because OAI-PMH is the source of record (FR-A03); it does not touch PPGNano (collection 280) and it will leave the data by itself if the repository marks it deleted.
+
+Test: `tests/test_webcheck.py` (hand-written OAI and browse pages).
