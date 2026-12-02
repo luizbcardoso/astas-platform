@@ -1,4 +1,4 @@
-.PHONY: up down lock test lint check-gpu web e2e
+.PHONY: up down lock test lint check-gpu web e2e diagrams
 
 UV_IMAGE := ghcr.io/astral-sh/uv:0.13.8-python3.12-trixie-slim
 PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.65.1-noble
@@ -27,3 +27,6 @@ web:
 
 e2e: web
 	docker run --rm --ipc=host $(AS_ME) -e CI=1 -v "$(CURDIR)":/repo -w /repo/web $(PLAYWRIGHT_IMAGE) npx playwright test
+
+diagrams:
+	./scripts/check_mermaid.sh

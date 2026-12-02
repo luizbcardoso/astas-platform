@@ -258,3 +258,9 @@ Thresholds: 4.5:1 for text ([WCAG 1.4.3](https://www.w3.org/WAI/WCAG22/Understan
 The sidebar's scroll area is a focus stop because Reka's ScrollArea makes a scrollable region keyboard-reachable (the axe-core rule `scrollable-region-focusable`); it is library behaviour.
 
 **What failed on the way:** the first runs had test mistakes, not app faults: the theme init script overwrote the stored choice on every navigation; a link name matched "Topics" inside "Rate the topics"; the hover check counted FUSE rules that only raise opacity from 70% to 100%; the expected 404 of an unknown program was taken as a console error. One run out of three had the skip-link test press Tab before the page had loaded; it now waits, and `main` got `tabindex="-1"` so the skip link really moves focus. The `__Host-` cookie on `http://localhost` (E2-07) is not tested here: the admin screens come later.
+
+## E2-11. Mermaid diagrams
+
+`make diagrams` (`scripts/check_mermaid.sh`) renders every `mermaid` block of `README.md` and `docs/` with [mermaid-cli](https://github.com/mermaid-js/mermaid-cli) in the `minlag/mermaid-cli:12.0.1` image (the CLI reports 12.0.0; npm already has 12.2.0, the image tag lags). `mmdc` takes Markdown as input and fails on a parse error.
+
+**Evidence:** 3 diagrams (README flow, `02_architecture.md` class diagram, `03_method.md` OpenAlex bridge) render without errors in 5 s; a deliberately broken diagram (`A -->` with no target) exits 1 with "Parse error on line 4".

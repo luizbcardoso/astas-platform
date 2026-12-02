@@ -191,7 +191,7 @@ Version = latest on npm or PyPI on that date. The pinned version is chosen in th
 | Cytoscape.js | https://js.cytoscape.org/ | 3.35.0 (MIT) |
 | three.js (evaluated, not used) | https://threejs.org/ | — |
 | Playwright | https://playwright.dev/docs/intro | 1.65.1 (Apache-2.0); image `mcr.microsoft.com/playwright:v1.65.1-noble`, playwright-core 1.65.1 pinned |
-| Mermaid CLI | https://github.com/mermaid-js/mermaid-cli | 12.2.0 (MIT) |
+| Mermaid CLI | https://github.com/mermaid-js/mermaid-cli | 12.2.0 (MIT) on npm; image `minlag/mermaid-cli:12.0.1` used (E2-11) |
 | FastAPI | https://fastapi.tiangolo.com/ | 0.165.0 |
 | SQLAlchemy | https://docs.sqlalchemy.org/en/20/ | 2.1.9 |
 | Alembic | https://alembic.sqlalchemy.org/en/latest/ | 1.20.1 |
