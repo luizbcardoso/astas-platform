@@ -158,6 +158,15 @@ def pdf_evidence(tokens: list[str] | None, given: str, other: str) -> str:
     return "both" if given_hits and other_hits else "not_found"
 
 
+def leads_to(mapping: dict[str, str], start: str, end: str) -> bool:
+    """Whether following `mapping` from `start` reaches `end`; a merge that would close a cycle is not made."""
+    while start in mapping:
+        start = mapping[start]
+        if start == end:
+            return True
+    return start == end
+
+
 def review_typos(records: list[dict[str, Any]], result: People, evidence: Evidence,
                  tede_shows: Callable[[dict[str, Any], str, str], bool], audit: Audit) -> None:
     """Merge X → Y only if a record of X prints Y and none prints X (or both); otherwise keep and report."""
@@ -172,7 +181,8 @@ def review_typos(records: list[dict[str, Any]], result: People, evidence: Eviden
         given, other = (a, b) if len(by_name[a]) <= len(by_name[b]) else (b, a)
         found = [evidence(record, given, other) for record in by_name[given]]
         shown = [tede_shows(record, given, other) for record in by_name[given]]
-        confirmed = "typo" in found and "as_given" not in found and "both" not in found
+        confirmed = "typo" in found and "as_given" not in found and "both" not in found \
+            and not leads_to(typo_map, other, given)
         if confirmed:
             typo_map[given] = other
             audit.add("name_typo", by_name[given][0]["handle"], given=given, other=other)
