@@ -10,6 +10,7 @@ from typing import Any
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from core.corpus.versions import name_signal
 from core.data.clean import Audit
 from core.data.dedup import Dedup
 from core.data.people import People
@@ -17,12 +18,6 @@ from core.db.models import AuditEvent, Authorship, Paper, PaperFile, Program, Re
 
 ACCESS = {"Acesso Aberto": "open", "Acesso Embargado": "embargoed"}
 ROLES = (("authors", "author"), ("supervisors", "advisor"), ("co_supervisors", "co_advisor"))
-PARTIAL = ("parcial", "incomplet", "_vp")
-
-
-def name_signal(name: str) -> str:
-    """D71: a file named as partial is a candidate to drop; the full/neutral choice is made in stage 4."""
-    return "partial" if any(mark in name.lower() for mark in PARTIAL) else "neutral"
 
 
 def paper_fields(record: dict[str, Any]) -> dict[str, Any]:
