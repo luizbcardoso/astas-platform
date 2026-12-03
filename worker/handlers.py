@@ -4,6 +4,7 @@ import httpx
 from sqlalchemy.orm import Session
 
 from core.config import get_settings
+from core.corpus import run as corpus
 from core.data import clean, files, load, oai, pipeline, webcheck
 from core.data.programs import by_collection, load_config, sync_programs
 from core.data.tede import Tede
@@ -123,5 +124,20 @@ def sync_files(context: JobContext) -> None:
         context.metric["files"] = sync_media(context, session, client, start=0.0)
 
 
+def extract_texts(context: JobContext) -> None:
+    """E4-01, E4-02: version choice and sections of every work of the programs marked to process."""
+
+    with Session(context.engine) as session:
+        def on_paper(done: int, total: int) -> None:
+            context.progress(done / total)
+            if done % 25 == 0:
+                session.commit()
+                context.log("extract.progress", done=done, of=total)
+
+        context.metric.update(corpus.run(session, context.check_cancel, on_paper))
+        session.commit()
+    context.log("extract.done", papers=context.metric["papers"])
+
+
 HANDLERS: dict[str, Handler] = {"sync_files": sync_files, "sample": sample, "harvest": harvest, "web_check": web_check,
-                                "clean": clean_records}
+                                "clean": clean_records, "extract": extract_texts}
