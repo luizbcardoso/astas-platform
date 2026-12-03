@@ -35,17 +35,24 @@ def target(collection: str, handle: str, file_id: int, name: str) -> Path:
 
 
 def download(client: httpx.Client, url: str, destination: Path) -> str:
-    """Streams to a temporary file next to the destination; returns `ok`, `restricted` or `http_<code>`."""
+    """Streams to a temporary file next to the destination; returns `ok`, `restricted`, `http_<code>` or
+    `network_error`."""
     destination.parent.mkdir(parents=True, exist_ok=True)
     partial = destination.with_suffix(destination.suffix + ".part")
-    with client.stream("GET", url) as response:
-        if "login" in str(response.url) or "text/html" in response.headers.get("content-type", ""):
-            return "restricted"
-        if response.status_code != 200:
-            return f"http_{response.status_code}"
-        with partial.open("wb") as handle:
-            for chunk in response.iter_bytes(1 << 20):
-                handle.write(chunk)
+    try:
+        with client.stream("GET", url) as response:
+            if "login" in str(response.url):
+                return "restricted"
+            if response.status_code != 200:
+                return f"http_{response.status_code}"
+            if "text/html" in response.headers.get("content-type", ""):
+                return "restricted"
+            with partial.open("wb") as handle:
+                for chunk in response.iter_bytes(1 << 20):
+                    handle.write(chunk)
+    except httpx.TransportError:
+        partial.unlink(missing_ok=True)
+        return "network_error"
     partial.replace(destination.with_suffix(destination.suffix + ".new"))
     return "ok"
 
