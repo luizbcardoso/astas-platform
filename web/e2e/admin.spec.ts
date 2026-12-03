@@ -45,6 +45,13 @@ async function mockAdmin(page: Page, state: State) {
     if (path === "/cleaning") return json({ running: [], review_open: state.review.filter((r) => r.status === "open").length,
       last_clean: { id: 4, kind: "clean", status: "done", finished_at: new Date().toISOString(), result: {} },
       summary: { records: 3, people: 4, duplicate_pairs: 1, unique: 2, by_collection: { "280": { harvested: 3, pairs: 1, unique: 2 } }, files: { files: 2, kept: 2, embargoed: 0 } } });
+    if (path === "/texts") return json({ works: 3, text_status: { full: 2, partial_only: 1 }, abstract_en: { metadata: 3 },
+      sections: { resumo: { found: 3, omitted: 0, out_of_range: 0, missing: 0 }, abstract: { found: 3, omitted: 0, out_of_range: 0, missing: 0 },
+        introduction: { found: 3, omitted: 0, out_of_range: 0, missing: 0 }, conclusion: { found: 2, omitted: 1, out_of_range: 0, missing: 0 } },
+      embeddings: { A: 3, B: 3 }, running: [], last_extract: null, last_embed: { id: 9, kind: "embed", status: "done", result: { neighbours: { probe: "UFN-BDTD/919", B: [["UFN-BDTD/1319", 0.08]] } } },
+      last_tokens: { id: 8, kind: "tokens", status: "done", result: { context: { median: 4100, p95: 6900, max: 9800 }, s1: { budget: 12288, over_budget: [], over_window: [] } } },
+      attention: [{ handle: "UFN-BDTD/1447", title: "Uma dissertação parcial", issues: ["text_partial_only", "conclusion_omitted"], file: "x_VersaoParcial.pdf",
+        sections: { introduction: { status: "found", pages: [10, 14], chars: 2524, method: "toc" } } }] });
     if (path.startsWith("/review/")) {
       const item = state.review.find((r) => r.id === Number(path.split("/")[2]));
       if (!item) return json({ detail: "review_item_not_found" }, 404);
@@ -114,5 +121,23 @@ for (const width of [360, 1280]) {
     await page.getByRole("button", { name: "Descartar" }).click();
     await expect(page.getByText("Nada nesta lista.")).toBeVisible();
     expect(state.review[0].status).toBe("dismissed");
+  });
+}
+
+for (const width of [360, 1280]) {
+  test(`admin Textos at ${width}px: sections, context tokens and works to look at`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await prepare(page, "light");
+    const state = { ...fresh(), signedIn: true, setup: false };
+    await mockAdmin(page, state);
+
+    await page.goto("/admin/textos");
+    await expect(page.locator("main h1")).toHaveText("Textos");
+    await expect(page.getByText("Uma dissertação parcial")).toBeVisible();
+    await expect(page.getByText("Conclusão em branco")).toBeVisible();
+    await expect(page.getByText("Vizinhos de UFN-BDTD/919 (entrada B): UFN-BDTD/1319 (0.08)")).toBeVisible();
+    await axe(page, "texts");
+    await page.getByRole("button", { name: "Extrair textos" }).click();
+    await expect(page.getByText("Concluído")).toBeVisible();
   });
 }
