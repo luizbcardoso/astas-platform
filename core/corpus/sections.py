@@ -25,6 +25,10 @@ TOC_MIN_LEADER_LINES = 2
 TOC_MIN_ENTRIES = 3
 TOC_MIN_ENTRY_SHARE = 0.4
 TOC_MIN_BARE_NUMBERS = 5
+FRONT_PAGES = 25  # resumo and abstract sit within the first 25 pages
+FRONT_TOP_LINES = 6  # ... at the top of their page
+PATTERN_MAX_CHARS = 80
+CHAPTER_LINE = re.compile(r"^\s*[0-9]{1,2}\s*[.)\-–]?\s*[A-ZÀ-Ý][A-ZÀ-Ý ,:;()\-–/]{3,}$")
 LEADER = re.compile(r"(\.{3,}|…{2,}|_{3,}|(\. ){3,})")
 LETTERS = re.compile(r"[A-Za-zÀ-ÿ]")
 TOC_TITLE = re.compile(r"^\s*(SUMARIO|INDICE|CONTENTS|TABLE OF CONTENTS)\s*$")
@@ -35,6 +39,7 @@ COVER_PAGE_CHARS = 150  # a page this short holding only a title is a chapter co
 HEADING_MAX_CHARS = 120
 CLOSING_HEADING_MAX_CHARS = 60
 CLOSING_KINDS = ("references", "appendix")
+CHAPTER_KINDS = ("introduction", "methods", "results", "articles", "conclusion", "references")
 ENDING_KINDS = ("references", "conclusion", "methods", "results", "articles")
 UNPLACED_KINDS = ("resumo", "abstract", "introduction", "objectives", "conclusion")  # never placed by page alone
 SECTION_KINDS = ("resumo", "abstract", "introduction", "objectives", "methods", "results", "articles", "conclusion",
@@ -226,8 +231,74 @@ def from_toc(texts: list[str], entries: list[tuple[str, int]], toc_end: int) -> 
     return cut(texts, located, "toc")
 
 
+# ---------- heading patterns and front matter ----------
+
+def chapter_headings(texts: list[str], first_page: int) -> list[Heading]:
+    """Short, uppercase, top-level numbered lines ("2 REVISÃO BIBLIOGRÁFICA"): chapter limits of any kind."""
+    found = []
+    for page in range(first_page, len(texts)):
+        lines = split_lines(texts[page])
+        if looks_like_toc_page(lines):
+            continue
+        found += [Heading(line, page, position) for position, line in enumerate(lines)
+                  if len(line) <= PATTERN_MAX_CHARS and CHAPTER_LINE.match(line) and not LEADER.search(line)]
+    return found
+
+
+def from_patterns(texts: list[str], first_page: int) -> dict[str, Section]:
+    """Short lines naming a section kind that are numbered, uppercase or alone at the top of a page."""
+    located = []
+    seen = set()
+    for page in range(first_page, len(texts)):
+        lines = split_lines(texts[page])
+        if looks_like_toc_page(lines):
+            continue
+        for position, line in enumerate(lines):
+            if LEADER.search(line) or len(line) > PATTERN_MAX_CHARS:
+                continue
+            kind = kind_of(line)
+            numbered = NUMBERING.match(normalize(line)) is not None
+            alone = position < FRONT_TOP_LINES and normalize(line) == strip_numbering(normalize(line))
+            if kind and (numbered or alone or line.isupper()) and (kind not in seen or kind == "articles"):
+                seen.add(kind)
+                located.append(Heading(line, page, position))
+    known = {(heading.page, heading.line) for heading in located}
+    limits = [heading for heading in chapter_headings(texts, first_page) if (heading.page, heading.line) not in known]
+    return cut(texts, located + limits, "pattern")
+
+
+def front_matter(texts: list[str]) -> dict[str, Section]:
+    """Resumo and abstract come before the table of contents and are usually not listed in it."""
+    found: dict[str, Section] = {}
+    for page, text in enumerate(texts[:FRONT_PAGES]):
+        lines = split_lines(text)
+        for position, line in enumerate(lines[:FRONT_TOP_LINES]):
+            kind = kind_of(line)
+            if kind in ("resumo", "abstract") and kind not in found and compact(line) in ("RESUMO", "ABSTRACT"):
+                found[kind] = Section(kind, line, page + 1, page + 1, "front", "\n".join(lines[position + 1:]),
+                                      position)
+    return found
+
+
+def trim_by_neighbours(sections: dict[str, Section], texts: list[str], limits: list[Heading]) -> None:
+    """A chapter never runs past the next chapter heading, whatever method found it."""
+    marks = sorted({(s.first_page - 1, s.start_line) for s in sections.values() if s.kind in CHAPTER_KINDS}
+                   | {(heading.page, heading.line) for heading in limits})
+    for section in sections.values():
+        if section.kind not in CHAPTER_KINDS:
+            continue
+        start = (section.first_page - 1, section.start_line)
+        later = [mark for mark in marks if mark > start]
+        if not later or later[0][0] > section.last_page - 1:
+            continue
+        tagged = body(texts, start, later[0])
+        trimmed = "\n".join(line for _, line in tagged).strip()
+        if len(trimmed) < len(section.text):
+            section.text, section.last_page = trimmed, (tagged[-1][0] if tagged else start[0]) + 1
+
+
 def extract(texts: list[str], outline: list[list]) -> dict[str, Section]:
-    sections: dict[str, Section] = {}
+    sections = front_matter(texts)
     if len(outline) >= MIN_OUTLINE_ENTRIES:
         for kind, section in from_outline(texts, outline).items():
             sections.setdefault(kind, section)
@@ -235,4 +306,8 @@ def extract(texts: list[str], outline: list[list]) -> dict[str, Section]:
     if entries and toc_end is not None:
         for kind, section in from_toc(texts, entries, toc_end).items():
             sections.setdefault(kind, section)
+    first_body = toc_end + 1 if toc_end is not None else 0
+    for kind, section in from_patterns(texts, first_body).items():
+        sections.setdefault(kind, section)
+    trim_by_neighbours(sections, texts, chapter_headings(texts, first_body))
     return {kind: section for kind, section in sections.items() if kind in SECTION_KINDS}

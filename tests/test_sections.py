@@ -33,7 +33,7 @@ def test_outline_gives_the_sections():
 
 def test_a_short_outline_is_not_trusted():
     texts = [page("1 INTRODUÇÃO")]
-    assert sections.extract(texts, [[1, "1 INTRODUÇÃO", 1]]) == {}
+    assert sections.extract(texts, [[1, "1 INTRODUÇÃO", 1]])["introduction"].method == "pattern"
 
 
 def test_heading_split_over_two_lines_ends_on_the_second():
@@ -126,3 +126,53 @@ def test_the_table_of_contents_ends_where_entries_stop():
     entries, end = sections.toc_entries(texts)
     assert end == 1
     assert len(entries) == 4
+
+
+def test_heading_patterns_without_outline_or_table_of_contents():
+    """Last source (12 works in the guide): numbered or uppercase lines naming a section kind."""
+    texts = [page("Capa"), page("1 INTRODUÇÃO", "Texto da introdução."), page("2 REVISÃO BIBLIOGRÁFICA"),
+             page("3 CONCLUSÕES", "Texto da conclusão."), page("REFERÊNCIAS", "AUTOR, A.")]
+    found = sections.extract(texts, [])
+    assert found["introduction"].method == "pattern"
+    assert (found["introduction"].first_page, found["introduction"].last_page) == (2, 2)
+    assert found["conclusion"].text.startswith("Texto da conclusão.")
+
+
+def test_resumo_and_abstract_from_the_front_pages():
+    texts = [page("Capa"), page("RESUMO", "Este trabalho estuda nanopartículas."),
+             page("ABSTRACT", "This work studies nanoparticles."), "SUMÁRIO\n1 INTRODUÇÃO ..... 1",
+             page("1 INTRODUÇÃO", "Texto.")]
+    found = sections.extract(texts, [])
+    assert found["resumo"].text.startswith("Este trabalho")
+    assert (found["resumo"].method, found["resumo"].first_page) == ("front", 2)
+    assert found["abstract"].text.startswith("This work")
+
+
+def test_thesis_by_articles_keeps_general_introduction_and_conclusion():
+    """Group "thesis by articles" (1105, 1394)."""
+    texts = [page("1 INTRODUÇÃO GERAL", "Texto geral."), page("2 ARTIGO 1", "Introduction", "Artigo."),
+             page("3 ARTIGO 2", "Conclusion", "Outro artigo."), page("4 CONCLUSÃO GERAL", "Fecho."),
+             page("REFERÊNCIAS")]
+    found = sections.extract(texts, [])
+    assert found["introduction"].text.startswith("Texto geral.")
+    assert found["articles"].first_page == 2
+    assert found["conclusion"].text.startswith("Fecho.")
+
+
+def test_work_in_english():
+    """Group "work in English" (1165)."""
+    texts = [page("1 INTRODUCTION", "English text."), page("2 MATERIALS AND METHODS"),
+             page("3 CONCLUSIONS", "Final text."), page("REFERENCES")]
+    found = sections.extract(texts, [])
+    assert {"introduction", "methods", "conclusion", "references"} <= set(found)
+
+
+def test_a_chapter_never_runs_past_the_next_chapter_heading():
+    """The outline lists only the introduction; "2 REVISÃO BIBLIOGRÁFICA" still ends it."""
+    texts = [page("Capa"), page("1 INTRODUÇÃO", "Texto da introdução."), page("2 REVISÃO BIBLIOGRÁFICA", "Revisão."),
+             page("3 CONCLUSÃO", "Fim.")]
+    outline = [[1, "1 INTRODUÇÃO", 2], [2, "1.1 Algo", 2], [2, "1.2 Outro", 2]]
+    found = sections.extract(texts, outline)
+    assert found["introduction"].method == "outline"
+    assert "Revisão." not in found["introduction"].text
+    assert found["introduction"].last_page == 2
