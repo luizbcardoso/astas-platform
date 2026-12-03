@@ -18,7 +18,7 @@ from api.deps import Admin, Db, current_user, same_origin
 from core.config import get_settings
 from core.data import oai
 from core.data.programs import sync_programs
-from core.db.models import Job, OaiRecord, Paper, PaperFile, Program, ReviewItem
+from core.db.models import Embedding, Job, OaiRecord, Paper, PaperFile, PaperSection, Program, ReviewItem
 from core.jobs import enqueue, request_cancel
 
 routes = APIRouter(prefix="/api/admin", dependencies=[Depends(current_user)])
@@ -96,7 +96,7 @@ def test_oai(user: Admin, db: Db) -> dict[str, Any]:
 # ---------- jobs ----------
 
 class JobRequest(BaseModel):
-    kind: Literal["harvest", "web_check", "clean", "sync_files"]
+    kind: Literal["harvest", "web_check", "clean", "sync_files", "extract", "tokens", "embed"]
     mode: Literal["incremental", "full"] | None = None
 
 
@@ -174,6 +174,73 @@ def cleaning_status(db: Db) -> dict[str, Any]:
         "running": [job_summary(j) for j in db.scalars(select(Job).where(
             Job.kind.in_(("clean", "sync_files")), Job.status.in_(("queued", "running"))))],
         "review_open": db.scalar(select(func.count()).where(ReviewItem.status == "open")) or 0,
+    }
+
+
+# ---------- texts ----------
+
+CONTEXT_KINDS = ("resumo", "abstract", "introduction", "conclusion")
+COMPLETE_KINDS = ("introduction", "conclusion")
+
+
+def attention(paper: Paper, sections: dict[str, PaperSection], chosen: PaperFile | None) -> list[str]:
+    """What a person should look at in a work's text: partial or missing PDF, version doubt, section problems."""
+    issues = [] if paper.text_status == "full" else [f"text_{paper.text_status or 'unknown'}"]
+    if chosen is not None and chosen.needs_review:
+        issues.append("version_review")
+    for kind in COMPLETE_KINDS:
+        section = sections.get(kind)
+        if section is None:
+            issues.append(f"{kind}_missing")
+        elif section.status != "found":
+            issues.append(f"{kind}_{section.status}")
+    return issues
+
+
+@routes.get("/texts")
+def texts_status(db: Db) -> dict[str, Any]:
+    """FR-A05, D70: the extraction, token and embedding jobs, counts per section and the works that need a look."""
+    papers = db.scalars(select(Paper).join(Program, Program.id == Paper.program_id).where(Program.process_enabled)
+                        .order_by(Paper.id)).all()
+    ids = [paper.id for paper in papers]
+    sections: dict[int, dict[str, PaperSection]] = {}
+    for section in db.scalars(select(PaperSection).where(PaperSection.paper_id.in_(ids),
+                                                         PaperSection.kind.in_(CONTEXT_KINDS))):
+        sections.setdefault(section.paper_id, {})[section.kind] = section
+    chosen = {row.paper_id: row for row in db.scalars(select(PaperFile).where(PaperFile.paper_id.in_(ids),
+                                                                              PaperFile.is_chosen))}
+    per_kind = {kind: {"found": 0, "omitted": 0, "out_of_range": 0, "missing": 0} for kind in CONTEXT_KINDS}
+    text_status: dict[str, int] = {}
+    abstract_en: dict[str, int] = {}
+    works = []
+    for paper in papers:
+        found = sections.get(paper.id, {})
+        for kind in CONTEXT_KINDS:
+            per_kind[kind][found[kind].status if kind in found else "missing"] += 1
+        status = paper.text_status or "unknown"
+        text_status[status] = text_status.get(status, 0) + 1
+        source = paper.provenance.get("abstract_en") or "none"
+        abstract_en[source] = abstract_en.get(source, 0) + 1
+        issues = attention(paper, found, chosen.get(paper.id))
+        if issues:
+            works.append({"handle": paper.handle, "title": paper.title, "issues": issues, "file":
+                          chosen[paper.id].original_name if paper.id in chosen else None,
+                          "sections": {kind: {"status": s.status, "pages": [s.first_page, s.last_page],
+                                              "chars": s.char_count, "method": s.method}
+                                       for kind, s in found.items()}})
+    embedded = dict(db.execute(select(Embedding.input, func.count()).where(Embedding.paper_id.in_(ids))
+                               .group_by(Embedding.input)).all())
+    jobs = {kind: last_job(db, kind, done=True) for kind in ("extract", "tokens", "embed")}
+    return {
+        "works": len(papers),
+        "text_status": text_status,
+        "sections": per_kind,
+        "abstract_en": abstract_en,
+        "embeddings": embedded,
+        "attention": works,
+        **{f"last_{kind}": job_summary(job) if job else None for kind, job in jobs.items()},
+        "running": [job_summary(j) for j in db.scalars(select(Job).where(
+            Job.kind.in_(("extract", "tokens", "embed")), Job.status.in_(("queued", "running"))))],
     }
 
 

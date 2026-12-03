@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from api.main import app
-from core.db.models import AuditEvent, Job, Paper, Program, ReviewItem
+from core.db.models import AuditEvent, Job, Paper, PaperFile, PaperSection, Program, ReviewItem
 
 ORIGIN = {"Origin": "http://localhost:8080"}
 
@@ -18,7 +18,8 @@ def admin(db):
 
 def test_screens_need_a_session(db):
     anonymous = TestClient(app, base_url="https://testserver", headers=ORIGIN)
-    for path in ("/api/admin/programs", "/api/admin/harvest", "/api/admin/cleaning", "/api/admin/review"):
+    for path in ("/api/admin/programs", "/api/admin/harvest", "/api/admin/cleaning", "/api/admin/review",
+                 "/api/admin/texts"):
         assert anonymous.get(path).status_code == 401
 
 
@@ -76,3 +77,30 @@ def test_review_decisions_are_kept_and_audited(admin, db):
     assert admin.post(f"/api/admin/review/{item_id}", json={"status": "dismissed", "note": "coleção decide"}).is_success
     assert admin.get("/api/admin/review").json()["items"] == []
     assert admin.get("/api/admin/review", params={"status": "dismissed"}).json()["items"][0]["resolution"]["note"]
+
+
+def test_texts_status_counts_sections_and_lists_works_to_look_at(admin, db):
+    admin.get("/api/admin/programs")
+    program = db.scalars(select(Program).where(Program.process_enabled)).one()
+    for number, status in ((1, "full"), (2, "partial_only")):
+        paper = Paper(program_id=program.id, handle=f"UFN-BDTD/{number}", oai_identifier=f"oai:x:{number}",
+                      title=f"Trabalho {number}", text_status=status, provenance={"abstract_en": "metadata"})
+        db.add(paper)
+        db.flush()
+        pdf = PaperFile(paper_id=paper.id, original_name=f"{number}.pdf", access_status="on_disk",
+                        name_signal="neutral", is_chosen=True)
+        db.add(pdf)
+        db.flush()
+        db.add(PaperSection(paper_id=paper.id, file_id=pdf.id, kind="introduction", status="found", text="x",
+                            first_page=10, last_page=20, method="toc", char_count=6000))
+        if number == 1:
+            db.add(PaperSection(paper_id=paper.id, file_id=pdf.id, kind="conclusion", status="found", text="y"))
+    db.add(Job(kind="extract", status="done", result={"papers": 2}))
+    db.commit()
+    status = admin.get("/api/admin/texts").json()
+    assert status["works"] == 2 and status["text_status"] == {"full": 1, "partial_only": 1}
+    assert status["sections"]["introduction"]["found"] == 2 and status["sections"]["conclusion"]["missing"] == 1
+    assert status["abstract_en"] == {"metadata": 2} and status["last_extract"]["result"] == {"papers": 2}
+    assert [(w["handle"], w["issues"]) for w in status["attention"]] == [
+        ("UFN-BDTD/2", ["text_partial_only", "conclusion_missing"])]
+    assert admin.post("/api/admin/jobs", json={"kind": "extract"}).status_code == 201
