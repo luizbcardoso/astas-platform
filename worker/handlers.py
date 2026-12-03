@@ -4,7 +4,7 @@ import httpx
 from sqlalchemy.orm import Session
 
 from core.config import get_settings
-from core.corpus import dspace, tokens
+from core.corpus import abstracts, dspace, tokens
 from core.corpus import run as corpus
 from core.data import clean, files, load, oai, pipeline, webcheck
 from core.data.programs import by_collection, load_config, sync_programs
@@ -126,7 +126,7 @@ def sync_files(context: JobContext) -> None:
 
 
 def extract_texts(context: JobContext) -> None:
-    """E4-01, E4-02: version choice and sections of every work of the programs marked to process."""
+    """E4-01, E4-02, E4-06: version choice, sections and English abstract source of the works to process."""
 
     with Session(context.engine) as session, http_client() as client:
         def on_paper(done: int, total: int) -> None:
@@ -137,6 +137,7 @@ def extract_texts(context: JobContext) -> None:
 
         tede = Tede(session, client, webcheck.web_base(get_settings().tede_oai_url).removesuffix("/handle/UFN-BDTD"))
         context.metric.update(corpus.run(session, context.check_cancel, on_paper, dspace.from_tede(session, tede)))
+        context.metric["abstract_en"] = abstracts.run(session)
         session.commit()
     context.log("extract.done", papers=context.metric["papers"])
 

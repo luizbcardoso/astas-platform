@@ -66,9 +66,13 @@ def load_papers(session: Session, unique: list[dict[str, Any]],
         if program is None:
             continue
         paper = existing.get(record["handle"]) or Paper(handle=record["handle"])
+        from_pdf = (paper.provenance or {}).get("abstract_en") == "pdf" and not record["abstract_en"]
+        kept_abstract = paper.abstract_en
         paper.program_id = program.id
         for key, value in paper_fields(record).items():
             setattr(paper, key, value)
+        if from_pdf:  # E4-06 read it from the PDF; the metadata still has none
+            paper.abstract_en, paper.provenance = kept_abstract, {**paper.provenance, "abstract_en": "pdf"}
         session.add(paper)
         session.flush()
         ids[record["handle"]] = paper.id
