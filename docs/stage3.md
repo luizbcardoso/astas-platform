@@ -154,3 +154,24 @@ The 23 kept records of collection 280 are the same as Paper 1's table, pair by p
 Not ported: Paper 1's independent check with abstract and text similarity (§10b), which validated the rule once (no false positive or negative) and adds nothing to a rerun. Tests: `tests/test_dedup.py` (title rule, collection blocking, wrong attachment, date guard, backfill, author from the twin, date from the twin).
 
 **Evidence:** 31 pairs (23 in PPGNano), 1085 works (244), as in Paper 1.
+
+## E3-08. Year from the cover and program × collection
+
+`core/data/years.py`: Paper 1's cover rule (the first `Santa Maria … YYYY`, at most 40 non-digits between them, in the first 3000 characters of the TEXT bitstream, read with `Range: bytes=0-8000` and cached), validated on the dated works of collection 280 before it is used; then applied to the works still without a date after the merge (`year_source = cover`). New in the platform: each record's `dc.publisher.program` is compared, folded, with the names of its collection in `config/programs.yaml` (current and former); a record naming another program goes to review (FR-A04).
+
+| Check, collection 280 | Platform | Paper 1 |
+|---|---|---|
+| Works without a date before the merge | 12 | 12 |
+| Resolved by the merge (the undated copy was absorbed) | 4: 287, 303, 325, 336 | 4 (and 389 in 355) |
+| Rule validation on 236 dated works: match / mismatch / no match / restricted / no TEXT | 202 / **0** / 3 / 8 / 23 | 201 / 0 / 3 / 9 / 23 |
+| Year from the cover | 6: 282, 283, 284, 286 (2011), 347, 353 (2010 for the others) | 6, same handles |
+| Not recovered (no TEXT bundle) | 2: 292, 314 | 2, same |
+| Works with a date | **242 of 244** (236 metadata, 6 cover) | 242 of 244 |
+
+**Difference explained:** one more match and one fewer restricted text. The embargo of item 1314 (collection 280, `embargo_until` 2026-11-19) ended between Paper 1's harvest (2026-11-13) and this run, so its TEXT bitstream is now readable and its cover year agrees with the metadata. The rule still returns no wrong year.
+
+**Program × collection:** 1 of 1085 works. Item 763 is in collection 450 (Mestrado Profissional em Saúde Materno Infantil) but its record names "Mestrado em Ciências da Saúde e da Vida" (collection 449). The collection decides the program (D09), so it stays in 450 and becomes a review item for the admin.
+
+The run read 219 new TEXT heads and pages (76.8 s for the whole job); the next run reads none. Tests: `tests/test_years.py`.
+
+**Evidence:** 10 of 12 undated PPGNano works dated (4 by the twin, 6 by the cover), as in Paper 1.

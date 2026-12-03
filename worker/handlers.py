@@ -79,6 +79,10 @@ def clean_records(context: JobContext) -> None:
         context.metric["dedup"] = pipeline.dedup_report(records, unique, duplicates)
         context.metric["merge"] = {rule: audit.counts[rule] for rule in (
             "merge_backfill", "merge_conflict", "merge_author_from_twin", "merge_author_from_pdf")}
+        context.progress(0.7)
+        names = {entry["collection"]: entry.get("former_names", []) + [entry["name_pt"]] for entry in load_config()}
+        context.metric["dates"] = pipeline.dates_and_programs(records, unique, tede, names, audit)
+        session.commit()
         context.metric["tede_fetched"] = tede.fetched
     context.metric["abstract_language_handles"] = [
         (event["handle"], event["field"], event["detected"]) for event in audit.events

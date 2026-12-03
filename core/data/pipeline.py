@@ -10,7 +10,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from core.data import clean, dedup, oai, people
+from core.data import clean, dedup, oai, people, years
 from core.data.tede import Tede
 from core.db.models import OaiRecord
 
@@ -130,4 +130,35 @@ def dedup_report(records: list[dict[str, Any]], unique: list[dict[str, Any]], re
                            for absorbed, kept in result.kept.items()
                            if any(r["handle"] == kept and r["collection"] == CASE_STUDY for r in unique)),
         "unique": len(unique),
+    }
+
+
+def head_reader(tede: Tede):
+    def read(record: dict[str, Any]) -> tuple[str | None, str]:
+        url, md5 = text_url(record)
+        if url is None:
+            return None, "no_text_bundle"
+        answer = tede.text_head(url, md5)
+        return answer.get("text"), answer["status"]
+    return read
+
+
+def dates_and_programs(records: list[dict[str, Any]], unique: list[dict[str, Any]], tede: Tede,
+                       names_by_collection: dict[str, list[str]], audit: clean.Audit) -> dict[str, Any]:
+    """E3-08: validate the cover rule on dated works of the case study, recover missing years, check programs."""
+    read = head_reader(tede)
+    missing_before = [r["handle"] for r in records if r["collection"] == CASE_STUDY and r["issue_date"] is None]
+    by_merge = [h for h in missing_before if any(h in r["merged_handles"] for r in unique)]
+    validation = years.validate(unique, read, CASE_STUDY)
+    recovered = years.recover(unique, read, audit)
+    mismatches = years.program_mismatches(unique, names_by_collection, audit)
+    case = [r for r in unique if r["collection"] == CASE_STUDY]
+    return {
+        "missing_280_before": len(missing_before),
+        "resolved_by_merge_280": sorted(h.rsplit("/", 1)[-1] for h in by_merge),
+        "cover_validation_280": validation,
+        "cover_recovery": recovered,
+        "dates_280": dict(Counter(str(r["date_source"]) for r in case)),
+        "with_date_280": sum(1 for r in case if r["issue_date"]),
+        "program_mismatches": mismatches,
     }
