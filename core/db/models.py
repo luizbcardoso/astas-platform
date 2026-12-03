@@ -273,6 +273,7 @@ class PaperSection(WorkBase):
     method: Mapped[str | None]
     status: Mapped[str]
     char_count: Mapped[int] = mapped_column(server_default=text("0"))
+    tokens: Mapped[int | None]
     text: Mapped[str | None]
 
     @declared_attr.directive
