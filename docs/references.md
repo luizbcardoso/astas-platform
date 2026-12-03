@@ -242,6 +242,8 @@ Version = latest on npm or PyPI on that date. The pinned version is chosen in th
 | cryptography (pypdf AES, D99) | https://cryptography.io/ | 50.0.2 (Apache-2.0 or BSD-3-Clause), pinned 2026-12-03; 51.0.0 is newer than 14 days |
 | tokenizers (E4-04) | https://huggingface.co/docs/tokenizers/ | 0.23.3 (Apache-2.0), pinned 2026-12-03 |
 | Qwen3 tokenizer (E4-04) | https://huggingface.co/Qwen/Qwen3-14B | `tokenizer.json` at revision 40c06982 (2025-07-26, Apache-2.0), kept in `models/` |
+| Sentence Transformers (E4-07, GPU worker) | https://sbert.net/ | 6.3.0 (Apache-2.0), pinned 2026-12-03, with transformers 5.23.0 (Apache-2.0) |
+| BGE-M3 (E4-07) | https://huggingface.co/BAAI/bge-m3 | revision 5617a9f6 (2024-07-03, MIT); 1024 dimensions, up to 8192 tokens |
 | DuckDB (E2-13 export only, D92) | https://duckdb.org/docs/stable/clients/python/overview | 2.0.0, the version that wrote `interface.duckdb` (1.4.2 cannot read storage version 999) |
 | Unovis (FUSE charts, D94) | https://unovis.dev/ and https://fuseui.overclk.tech/charts/bar-chart.md | 1.8.1 (released 2026-11-10) |
 | Cloudflare Tunnel (`cloudflared`, D95) | https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/ and https://hub.docker.com/r/cloudflare/cloudflared | 2026.11.1 (2026-11-17) |

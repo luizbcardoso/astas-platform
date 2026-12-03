@@ -4,7 +4,7 @@ import httpx
 from sqlalchemy.orm import Session
 
 from core.config import get_settings
-from core.corpus import abstracts, dspace, tokens
+from core.corpus import abstracts, dspace, embeddings, tokens
 from core.corpus import run as corpus
 from core.data import clean, files, load, oai, pipeline, webcheck
 from core.data.programs import by_collection, load_config, sync_programs
@@ -150,5 +150,22 @@ def count_tokens(context: JobContext) -> None:
     context.log("tokens.done", works=context.metric["context"]["n"] if context.metric["context"] else 0)
 
 
+# PPGNano 919 (dissertation) and 1319 (thesis) are by the same author on the same subject: they should be neighbours.
+PROBE = "UFN-BDTD/919"
+
+
+def embed(context: JobContext) -> None:
+    """E4-07: BGE-M3 vectors for inputs A and B, then the nearest-neighbour check on a known pair (GPU worker)."""
+    encoder = embeddings.BgeM3()
+    with Session(context.engine) as session:
+        context.metric.update(embeddings.run(session, encoder))
+        session.commit()
+        probe = context.params.get("probe", PROBE)
+        context.metric["neighbours"] = {"probe": probe, **{name: embeddings.neighbours(session, probe, name)
+                                                           for name in ("A", "B")}}
+    context.log("embed.done", **context.metric["embedded"])
+
+
 HANDLERS: dict[str, Handler] = {"sync_files": sync_files, "sample": sample, "harvest": harvest, "web_check": web_check,
-                                "clean": clean_records, "extract": extract_texts, "tokens": count_tokens}
+                                "clean": clean_records, "extract": extract_texts, "tokens": count_tokens,
+                                "embed": embed}
