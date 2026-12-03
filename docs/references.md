@@ -237,6 +237,8 @@ Version = latest on npm or PyPI on that date. The pinned version is chosen in th
 | OAI-PMH 2.0 | https://www.openarchives.org/OAI/openarchivesprotocol.html | TEDE endpoint answered `Identify` on 2026-11-30 |
 | Argon2 (RFC 9106) e OWASP | https://www.rfc-editor.org/rfc/rfc9106 , https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html , https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html , https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html | Argon2id minimum: 19 MiB, t=2, p=1 |
 | NIST SP 800-63B | https://pages.nist.gov/800-63-4/sp800-63b.html | — |
+| PyMuPDF (D99) | https://pymupdf.readthedocs.io/ | 2.1 (AGPL-3.0 or Artifex commercial), pinned 2026-12-03; 2.2 is newer than 14 days |
+| pypdf (D99) | https://pypdf.readthedocs.io/ | 7.1.1 (BSD-3-Clause), pinned 2026-12-03; 7.2.0 is newer than 14 days |
 | DuckDB (E2-13 export only, D92) | https://duckdb.org/docs/stable/clients/python/overview | 2.0.0, the version that wrote `interface.duckdb` (1.4.2 cannot read storage version 999) |
 | Unovis (FUSE charts, D94) | https://unovis.dev/ and https://fuseui.overclk.tech/charts/bar-chart.md | 1.8.1 (released 2026-11-10) |
 | Cloudflare Tunnel (`cloudflared`, D95) | https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/ and https://hub.docker.com/r/cloudflare/cloudflared | 2026.11.1 (2026-11-17) |
