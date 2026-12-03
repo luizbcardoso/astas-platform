@@ -1,7 +1,7 @@
 .PHONY: ci up down lock hooks check-gpu \
 	test-image lint typecheck test audit-python \
 	web web-lint web-test e2e audit-web \
-	diagrams secrets dockerfiles paper2-export paper2-load
+	diagrams secrets dockerfiles paper2-export paper2-load sections-sample
 
 UV_IMAGE := ghcr.io/astral-sh/uv:0.13.8-python3.12-trixie-slim
 PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.65.1-noble
@@ -78,3 +78,8 @@ paper2-export:
 paper2-load:
 	docker compose run --rm --no-deps -v "$(CURDIR)/scripts":/app/scripts:ro -v "$(CURDIR)/data/fixtures":/app/data/fixtures:ro \
 		api python scripts/load_paper2_fixtures.py
+
+# E4-03: 30 works stratified by catalogue group, in data/e4_03_sample.html (thesis text, so outside git).
+sections-sample:
+	docker compose run --rm --no-deps $(AS_ME) -v "$(CURDIR)/scripts":/app/scripts:ro -v "$(CURDIR)/data":/app/data \
+		api python scripts/sections_sample.py
