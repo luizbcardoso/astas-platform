@@ -130,7 +130,8 @@ def last_datestamp(session: Session) -> datetime | None:
 
 def harvest(session: Session, client: httpx.Client, url: str, prefix: str, mode: str = "incremental",
             on_page: Callable[[HarvestResult], None] | None = None, pause: float = 1.0) -> HarvestResult:
-    """`full` lists everything and marks unlisted records deleted; `incremental` asks `from=` the last datestamp."""
+    """`full` lists everything and marks unlisted records deleted (only when the list came complete);
+    `incremental` asks `from=` the last datestamp."""
     since = None
     if mode == "incremental":
         latest = last_datestamp(session)
@@ -149,7 +150,7 @@ def harvest(session: Session, client: httpx.Client, url: str, prefix: str, mode:
             on_page(result)
     if result.complete_list_size is None:
         result.complete_list_size = result.received
-    if mode == "full":
+    if mode == "full" and result.received == result.complete_list_size:
         for row in session.scalars(select(OaiRecord).where(OaiRecord.deleted.is_(False))):
             if row.identifier not in seen:
                 row.deleted = True
