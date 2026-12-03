@@ -66,6 +66,11 @@ def test_ligatures_and_invisible_characters():
     assert repair("INTRO​DUÇÃO­", False) == "INTRODUÇÃO"
 
 
+def test_control_characters_are_removed():
+    """Job 49 stopped on a page with NUL bytes, which PostgreSQL text cannot store."""
+    assert repair("Nano\x00partículas\x07\nlinha\ttab", False) == "Nanopartículas\nlinha\ttab"
+
+
 def test_loose_latex_accents_are_repaired_before_nfkc():
     """Group "loose LaTeX accents" (292, 320, 353, 570)."""
     assert repair("Introdu¸c˜ao e conclus˜oes", True) == "Introdução e conclusões"

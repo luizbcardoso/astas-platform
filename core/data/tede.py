@@ -37,7 +37,7 @@ class Tede:
         if response.status_code not in (200, 206):
             return {"status": f"http_{response.status_code}", "text": None}
         response.encoding = "utf-8"
-        return {"status": "ok", "text": response.text}
+        return {"status": "ok", "text": response.text.replace("\x00", "")}  # jsonb cannot hold NUL
 
     def text(self, url: str, md5: str | None) -> dict:
         """The whole TEXT bitstream: {"status", "text"}."""

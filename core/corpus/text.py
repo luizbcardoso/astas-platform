@@ -3,6 +3,7 @@ import re
 import unicodedata
 
 INVISIBLE = re.compile("[\u200b\u200c\u200d\ufeff\u00ad]")
+CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")  # PostgreSQL text cannot hold NUL; the rest is noise
 SPACING_ACCENTS = {"˜": "\u0303", "´": "\u0301", "`": "\u0300", "ˆ": "\u0302", "¨": "\u0308"}
 LATEX_ACCENT = re.compile(r"([˜´`ˆ¨])([A-Za-zı])")
 LATEX_CEDILLA = re.compile(r"¸([cC])|([cC])¸")
@@ -41,7 +42,7 @@ def latex_accents(texts: list[str]) -> bool:
 
 
 def repair(text: str, loose_accents: bool) -> str:
-    """Loose LaTeX accents (Introdu¸c˜ao → Introdução), ligatures and invisible characters.
+    """Loose LaTeX accents (Introdu¸c˜ao → Introdução), ligatures, invisible and control characters.
 
     The LaTeX repair comes before NFKC, which turns "´" into a space plus a combining accent.
     """
@@ -49,7 +50,7 @@ def repair(text: str, loose_accents: bool) -> str:
         text = LATEX_CEDILLA.sub(lambda m: (m.group(1) or m.group(2)) + "\u0327", text)
         text = LATEX_ACCENT.sub(lambda m: m.group(2).replace("ı", "i") + SPACING_ACCENTS[m.group(1)], text)
         text = unicodedata.normalize("NFC", text)
-    return INVISIBLE.sub("", unicodedata.normalize("NFKC", text))
+    return CONTROL.sub("", INVISIBLE.sub("", unicodedata.normalize("NFKC", text)))
 
 
 def normalize(text: str) -> str:
