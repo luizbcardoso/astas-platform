@@ -3,6 +3,7 @@
 Every route needs a session; every change also needs the configured origin and is written to the audit (NFR12).
 Actions start jobs (FR-A13); the worker runs them, the screens read their progress, log and result.
 """
+import xml.etree.ElementTree as ET  # noqa: S405 - only for its ParseError
 from datetime import datetime
 from typing import Annotated, Any, Literal
 
@@ -85,7 +86,7 @@ def test_oai(user: Admin, db: Db) -> dict[str, Any]:
     try:
         with httpx.Client(timeout=20) as client:
             answer = {"ok": True, **oai.identify(client, url)}
-    except (httpx.HTTPError, RuntimeError, ValueError) as error:
+    except (httpx.HTTPError, ET.ParseError, RuntimeError, ValueError) as error:
         answer = {"ok": False, "error": type(error).__name__}
     audit(db, "oai_tested", user.id, ok=answer["ok"])
     db.commit()
