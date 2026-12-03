@@ -210,7 +210,12 @@ def funding(metadata: dict[str, list[str]], handle: str, audit: Audit) -> list[s
 
 def embargo_until(metadata: dict[str, list[str]]) -> date | None:
     value = first(get_values(metadata, "dc.date.available"))
-    return date.fromisoformat(value[:10]) if value else None
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(value[:10])
+    except ValueError:
+        return None
 
 
 # ---------- files (§7) ----------
