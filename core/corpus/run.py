@@ -10,7 +10,7 @@ from typing import Any
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from core.corpus import pages, sections, versions
+from core.corpus import dspace, pages, sections, versions
 from core.data import files
 from core.data.load import load_review
 from core.db.models import Paper, PaperFile, PaperSection, Program
@@ -57,15 +57,17 @@ def review_for(paper: Paper, choice: versions.Choice, found: dict[str, sections.
     return items
 
 
-def extract_paper(session: Session, paper: Paper, rows: list[PaperFile]) -> dict[str, Any]:
+def extract_paper(session: Session, paper: Paper, rows: list[PaperFile],
+                  dspace_text: dspace.DspaceText | None = None) -> dict[str, Any]:
     found_by_file: dict[int, dict[str, sections.Section]] = {}
+    visible: dict[int, int] = {}
     candidates = []
     for row in rows:
         found = None
         chars = 0
         if row.access_status == "on_disk" and row.path:
             read, found = read_file(row)
-            found_by_file[row.id], chars = found, read.chars
+            found_by_file[row.id], chars, visible[row.id] = found, read.chars, read.visible_chars
             row.page_count, row.page_sources = len(read.texts), read.source_summary()
         candidates.append(candidate(row, found, chars))
     choice = versions.choose(candidates)
@@ -75,15 +77,22 @@ def extract_paper(session: Session, paper: Paper, rows: list[PaperFile]) -> dict
         row.needs_review = row.is_chosen and choice.needs_review
     paper.text_status = choice.text_status
     found = found_by_file.get(choice.file_id, {}) if choice.file_id is not None else {}
+    dspace_ratio = None
     if choice.file_id is not None:
         store_sections(session, paper, choice.file_id, found)
+        chosen = next(row for row in rows if row.id == choice.file_id)
+        if dspace_text:
+            dspace_ratio = dspace.ratio(visible[chosen.id], dspace_text(paper, chosen))
+            chosen.page_sources = {**chosen.page_sources, "dspace_ratio": dspace_ratio}
     else:
         session.execute(delete(PaperSection).where(PaperSection.paper_id == paper.id))
-    return {"choice": choice, "sections": found, "review": review_for(paper, choice, found)}
+    return {"choice": choice, "sections": found, "review": review_for(paper, choice, found),
+            "dspace_ratio": dspace_ratio}
 
 
 def run(session: Session, check_cancel: Callable[[], None] = lambda: None,
-        on_paper: Callable[[int, int], None] | None = None) -> dict[str, Any]:
+        on_paper: Callable[[int, int], None] | None = None,
+        dspace_text: dspace.DspaceText | None = None) -> dict[str, Any]:
     papers = session.scalars(select(Paper).join(Program, Program.id == Paper.program_id)
                              .where(Program.process_enabled).order_by(Paper.id)).all()
     rows_by_paper: dict[int, list[PaperFile]] = defaultdict(list)
@@ -96,10 +105,11 @@ def run(session: Session, check_cancel: Callable[[], None] = lambda: None,
     methods: Counter = Counter()
     page_sources: Counter = Counter()
     seconds, review, needs_review, partial_only = [], [], [], []
+    ratios: dict[str, float] = {}
     for index, paper in enumerate(papers, start=1):
         check_cancel()
         start = time.perf_counter()
-        result = extract_paper(session, paper, rows_by_paper[paper.id])
+        result = extract_paper(session, paper, rows_by_paper[paper.id], dspace_text)
         seconds.append(time.perf_counter() - start)
         choice = result["choice"]
         reasons[choice.reason] += 1
@@ -114,6 +124,8 @@ def run(session: Session, check_cancel: Callable[[], None] = lambda: None,
             if section and kind in COMPLETE_KINDS:
                 methods[f"{kind}:{section.method}"] += 1
         review += result["review"]
+        if result["dspace_ratio"] is not None:
+            ratios[paper.handle] = result["dspace_ratio"]
         for row in rows_by_paper[paper.id]:
             page_sources.update(row.page_sources.get("counts", {}) if row.page_sources else {})
         if on_paper:
@@ -128,6 +140,9 @@ def run(session: Session, check_cancel: Callable[[], None] = lambda: None,
         "sections": {kind: dict(counts) for kind, counts in per_kind.items()},
         "methods": dict(methods),
         "page_sources": dict(page_sources),
+        "dspace": {"compared": len(ratios),
+                   "median_ratio": statistics.median(ratios.values()) if ratios else None,
+                   "low": {handle: value for handle, value in ratios.items() if value < dspace.LOW_RATIO}},
         "seconds_median": round(statistics.median(seconds), 2) if seconds else None,
         "review": load_review(session, review, ids, REVIEW_KINDS),
     }

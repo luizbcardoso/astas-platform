@@ -3,10 +3,11 @@ import pymupdf
 import pytest
 from sqlalchemy import select
 
-from core.corpus import run
+from core.corpus import dspace, run
 from core.data import files
 from core.data.programs import by_collection, sync_programs
 from core.db.models import Paper, PaperFile, PaperSection, Program, ReviewItem
+from tests.fixtures.xoai import bitstream, record
 
 LINE = "Linha de texto corrido da tese com palavras suficientes para uma página normal de leitura."
 
@@ -96,3 +97,24 @@ def test_no_readable_pdf(db, work):
     add("x.pdf", "embargoed")
     report = run.run(db)
     assert paper.text_status == "none" and report["choice_reasons"] == {"no_readable_pdf": 1}
+
+
+def test_dspace_text_is_compared_with_the_chosen_file(db, work):
+    paper, add = work
+    chosen = add("x.pdf", "on_disk", FULL)
+
+    def dspace_text(_paper, row):
+        return "palavra " * (100_000 if row.id == chosen.id else 1)
+
+    report = run.run(db, dspace_text=dspace_text)
+    assert chosen.page_sources["dspace_ratio"] < 0.8
+    assert list(report["dspace"]["low"]) == ["UFN-BDTD/1217"]
+
+
+def test_text_bitstream_is_found_by_the_pdf_name():
+    xml = record(1, bitstreams=[bitstream("ORIGINAL", "Tese.pdf", "md5a"),
+                                bitstream("TEXT", "Tese.pdf.txt", "md5b", fmt="text/plain")])
+    assert dspace.text_bitstream(xml, "Tese.pdf") == ("http://tede.example/bitstream/tede/1/text/Tese.pdf.txt", "md5b")
+    assert dspace.text_bitstream(xml, "Outro.pdf") == (None, None)
+    assert dspace.ratio(80, "a b " * 50) == 0.8
+    assert dspace.ratio(80, None) is None

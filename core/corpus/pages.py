@@ -40,6 +40,10 @@ class Pages:
     def chars(self) -> int:
         return sum(len(text) for text in self.texts)
 
+    @property
+    def visible_chars(self) -> int:
+        return sum(len("".join(text.split())) for text in self.texts)
+
     def source_summary(self) -> dict[str, object]:
         """Counts per reader and, for the pages not read by PyMuPDF, the reader of each (1-based page)."""
         other = {str(index + 1): source for index, source in enumerate(self.sources) if source != "pymupdf"}
