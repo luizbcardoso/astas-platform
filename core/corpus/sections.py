@@ -7,16 +7,36 @@ import re
 from dataclasses import dataclass
 from typing import NamedTuple
 
-from core.corpus.text import PAGE_NUMBER, compact, kind_of, level_of, normalize, split_lines, strip_numbering
+from core.corpus.text import (
+    NUMBERING,
+    PAGE_NUMBER,
+    compact,
+    kind_of,
+    level_of,
+    normalize,
+    split_lines,
+    strip_numbering,
+)
 
 MIN_OUTLINE_ENTRIES = 3
+TOC_SEARCH_PAGES = 30  # the table of contents starts within the first 30 pages
+TOC_MAX_PAGES = 6
+TOC_MIN_LEADER_LINES = 2
+TOC_MIN_ENTRIES = 3
+TOC_MIN_ENTRY_SHARE = 0.4
+TOC_MIN_BARE_NUMBERS = 5
 LEADER = re.compile(r"(\.{3,}|…{2,}|_{3,}|(\. ){3,})")
+LETTERS = re.compile(r"[A-Za-zÀ-ÿ]")
+TOC_TITLE = re.compile(r"^\s*(SUMARIO|INDICE|CONTENTS|TABLE OF CONTENTS)\s*$")
+TOC_ENTRY = re.compile(r"^(?P<title>.+?)\s*(\.{2,}|…+|_{2,}|(\. ){2,}|\s{2,}|\s)\s*(?P<page>[0-9]{1,3})\s*$")
+TOC_ENTRY_GLUED = re.compile(r"^(?P<title>.*[A-Za-zÀ-ÿ)])(?P<page>[0-9]{1,3})\s*$")  # "1.1 JUSTIFICATIVA23"
 SPLIT_LABEL = re.compile(r"^\s*((CAP[IÍ]TULO|CHAPTER)\s+[0-9IVX]+|[0-9]{1,2}\.?)\s*$", re.IGNORECASE)
 COVER_PAGE_CHARS = 150  # a page this short holding only a title is a chapter cover
 HEADING_MAX_CHARS = 120
 CLOSING_HEADING_MAX_CHARS = 60
 CLOSING_KINDS = ("references", "appendix")
 ENDING_KINDS = ("references", "conclusion", "methods", "results", "articles")
+UNPLACED_KINDS = ("resumo", "abstract", "introduction", "objectives", "conclusion")  # never placed by page alone
 SECTION_KINDS = ("resumo", "abstract", "introduction", "objectives", "methods", "results", "articles", "conclusion",
                  "references")
 
@@ -137,9 +157,82 @@ def from_outline(texts: list[str], outline: list[list]) -> dict[str, Section]:
     return cut(texts, located, "outline")
 
 
+# ---------- printed table of contents ----------
+
+def parse_toc_page(lines: list[str]) -> list[tuple[str, int]]:
+    """(title, printed page) entries; a title whose page number sits on the next line is joined to it."""
+    entries = []
+    buffer = ""
+    for line in lines:
+        if buffer and (PAGE_NUMBER.match(line) or not re.search(r"\d\s*$", buffer)):
+            candidate = f"{buffer} {line}"
+        else:
+            candidate = line
+        buffer = ""
+        match = TOC_ENTRY.match(candidate) or TOC_ENTRY_GLUED.match(candidate)
+        if match and LETTERS.search(match.group("title")):
+            entries.append((LEADER.sub("", match.group("title")).strip(" .…_"), int(match.group("page"))))
+        elif not PAGE_NUMBER.match(line) and (LEADER.search(line) or NUMBERING.match(line)):
+            buffer = line
+    return entries
+
+
+def looks_like_toc_page(lines: list[str]) -> bool:
+    leaders = sum(1 for line in lines if LEADER.search(line))
+    bare_numbers = sum(1 for line in lines if PAGE_NUMBER.match(line))
+    return leaders >= TOC_MIN_LEADER_LINES or bare_numbers >= TOC_MIN_BARE_NUMBERS
+
+
+def toc_entries(texts: list[str]) -> tuple[list[tuple[str, int]], int | None]:
+    """Entries of the printed table of contents ("SUMÁRIO", "ÍNDICE", "CONTENTS") and the index of its last page."""
+    start = next((index for index, text in enumerate(texts[:TOC_SEARCH_PAGES])
+                  if any(TOC_TITLE.match(normalize(line)) for line in split_lines(text))), None)
+    if start is None:
+        return [], None
+    entries: list[tuple[str, int]] = []
+    end = start
+    for index in range(start, min(start + TOC_MAX_PAGES, len(texts))):
+        lines = split_lines(texts[index])
+        found = parse_toc_page(lines)
+        leaders = sum(1 for line in lines if LEADER.search(line))
+        continues = leaders >= TOC_MIN_LEADER_LINES or (
+            len(found) >= TOC_MIN_ENTRIES and len(found) / max(len(lines), 1) >= TOC_MIN_ENTRY_SHARE)
+        if index > start and not continues:
+            break
+        entries.extend(found)
+        end = index
+    return entries, end
+
+
+def from_toc(texts: list[str], entries: list[tuple[str, int]], toc_end: int) -> dict[str, Section]:
+    """Each title is searched in the body near its printed page plus the offset learnt so far. Titles not found
+    still close the previous section, at their printed page plus the median offset."""
+    located: list[Heading] = []
+    offsets: list[int] = []
+    missing: list[tuple[str, int]] = []
+    for title, printed in entries:
+        hit = find_heading(texts, title, toc_end + 1, printed + offsets[-1] if offsets else None)
+        if hit:
+            offsets.append(hit[0] - printed)
+            located.append(Heading(title, *hit))
+        else:
+            missing.append((title, printed))
+    if offsets:
+        offset = sorted(offsets)[len(offsets) // 2]
+        for title, printed in missing:
+            target = printed + offset
+            if toc_end < target < len(texts) and kind_of(title) not in UNPLACED_KINDS:
+                located.append(Heading(title, target, 0))
+    return cut(texts, located, "toc")
+
+
 def extract(texts: list[str], outline: list[list]) -> dict[str, Section]:
     sections: dict[str, Section] = {}
     if len(outline) >= MIN_OUTLINE_ENTRIES:
         for kind, section in from_outline(texts, outline).items():
+            sections.setdefault(kind, section)
+    entries, toc_end = toc_entries(texts)
+    if entries and toc_end is not None:
+        for kind, section in from_toc(texts, entries, toc_end).items():
             sections.setdefault(kind, section)
     return {kind: section for kind, section in sections.items() if kind in SECTION_KINDS}

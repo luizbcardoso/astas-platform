@@ -81,3 +81,48 @@ def test_outline_on_a_drawn_pdf(tmp_path):
     found = sections.extract(read.texts, read.outline)
     assert set(found) == {"introduction", "methods", "conclusion", "references"}
     assert found["introduction"].text.startswith("Linha de texto")
+
+
+def thesis(toc: list[str], offset: int = 2) -> list[str]:
+    """Cover, table of contents, then the body; printed page n is PDF index n + offset - 1."""
+    body = [page("1 INTRODUÇÃO", "Texto da introdução."), page(filler=5), page("2 REVISÃO BIBLIOGRÁFICA"),
+            page("3 CONCLUSÃO", "Texto da conclusão."), page("REFERÊNCIAS", "AUTOR, A. Título.")]
+    return [page("Capa"), "\n".join(["SUMÁRIO", *toc])] + body[:max(0, offset - 2)] + body
+
+
+def test_dotted_table_of_contents():
+    """Group "normal: dotted table of contents, numbered headings" (283, 998)."""
+    texts = thesis(["1 INTRODUÇÃO ........ 1", "2 REVISÃO BIBLIOGRÁFICA ........ 3", "3 CONCLUSÃO ........ 4",
+                    "REFERÊNCIAS ........ 5"])
+    found = sections.extract(texts, [])
+    assert found["introduction"].method == "toc"
+    assert (found["introduction"].first_page, found["introduction"].last_page) == (3, 4)
+    assert found["conclusion"].text.startswith("Texto da conclusão.")
+    assert set(found) == {"introduction", "conclusion", "references"}
+
+
+def test_no_dot_leaders_and_page_glued_to_the_title():
+    """Group "no dot leaders, or page glued to the title" (945)."""
+    entries = sections.parse_toc_page(["1 INTRODUÇÃO 1", "1.1 JUSTIFICATIVA23", "2 REVISÃO   3"])
+    assert entries == [("1 INTRODUÇÃO", 1), ("1.1 JUSTIFICATIVA", 23), ("2 REVISÃO", 3)]
+
+
+def test_page_number_on_the_next_line():
+    """Group "page number on the next line" (321)."""
+    entries = sections.parse_toc_page(["1 INTRODUÇÃO ..........", "15", "2 MÉTODOS ....", "20"])
+    assert entries == [("1 INTRODUÇÃO", 15), ("2 MÉTODOS", 20)]
+
+
+def test_a_toc_title_missing_from_the_body_still_closes_the_previous_section():
+    texts = thesis(["1 INTRODUÇÃO ........ 1", "2 FUNDAMENTAÇÃO TEÓRICA ........ 2",
+                    "3 REVISÃO BIBLIOGRÁFICA ........ 3", "4 CONCLUSÃO ........ 4"])
+    found = sections.extract(texts, [])
+    assert found["introduction"].last_page == 3
+
+
+def test_the_table_of_contents_ends_where_entries_stop():
+    texts = ["SUMÁRIO\n1 INTRODUÇÃO ..... 3\n2 MÉTODOS ..... 5", "INTRODUÇÃO ..... 3\nMÉTODOS ..... 5",
+             page("Texto comum")]
+    entries, end = sections.toc_entries(texts)
+    assert end == 1
+    assert len(entries) == 4
