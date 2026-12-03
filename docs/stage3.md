@@ -130,3 +130,27 @@ Coverage before deduplication, all collections (n = 1116) and collection 280 (n 
 The first run read 107 pages and bitstreams from the TEDE (24.9 s for the whole job); the rerun read none and took 1.9 s with the same result. The ambiguous short form and the 32 kept pairs become review items in the load (E3-09). Tests: `tests/test_people.py` (levels and the uniqueness guard, `Diego da Silva Alves` ≠ `Diego Alves Silva`, a merged typo and a kept `Alexandra`/`Alexandre`, the evidence window, author written as supervisor).
 
 **Evidence:** 1915 people, as in Paper 1.
+
+## E3-07. Deduplication
+
+`core/data/dedup.py` ports §10–§11: pairs only within a collection; duplicate if the folded titles are ≥ 0.90 similar and the dates compatible, or if the two records share a PDF (MD5) and the titles are ≥ 0.80 similar; union-find clusters; the most complete record kept (non-empty fields, then files, then the latest modification), its empty fields filled from the twin, conflicts kept and audited; an author written as the supervisor, or contradicted by the thesis text, is taken from the twin. The absorbed handles are stored in `paper.merged_handles`.
+
+| Metric | Platform | Paper 1 |
+|---|---|---|
+| Pairs compared (within collection) | 137,416 | 137,416 |
+| Duplicate pairs (280) | 31 (23) | 31 (23) |
+| Decided by title / by same PDF | 29 / 2 | 29 / 2 |
+| Rejected by the date guard; same PDF with unrelated titles (wrong attachment) | 1 (532/894); 2 (362/385, 368/375) | same |
+| Clusters | 31, all of size 2 | 31, all of size 2 |
+| Title similarity of the duplicates | 0.875–1.000 (lowest: 599/692, same PDF) | same pair below 0.90 |
+| Unique works (280) | **1085 (244)** | **1085 (244)** |
+| Per collection (harvested → unique) | 280: 267 → 244; 355: 339 → 334; 449: 135 → 135; 450: 212 → 210; 451: 163 → 162 | same |
+| Backfilled fields | 23 (2 referees, 2 co-supervisors, 19 funding) | 2 + 2, and funding for 19 records |
+| Conflicts kept | 2 (728 married name, 429/794 date) | 2 |
+| Author from the twin / from the PDF | 1 (475) / 2 (477 `Alexandra`, 524 `Baldissera`) | 1 / 2 |
+
+The 23 kept records of collection 280 are the same as Paper 1's table, pair by pair (285→481, 287→497, 493→293, 294→477, 300→512, 303→468, 309→523, 310→511, 311→494, 322→524, 325→466, 336→470, 339→475, 341→484, 500→348, 350→483, 351→509, 352→495, 558→703, 564→728, 565→729, 576→702, 816→828). The backlog's "similarity 0.80–0.97" reads as the band between the two thresholds; the observed duplicates sit at 0.875 and above.
+
+Not ported: Paper 1's independent check with abstract and text similarity (§10b), which validated the rule once (no false positive or negative) and adds nothing to a rerun. Tests: `tests/test_dedup.py` (title rule, collection blocking, wrong attachment, date guard, backfill, author from the twin, date from the twin).
+
+**Evidence:** 31 pairs (23 in PPGNano), 1085 works (244), as in Paper 1.

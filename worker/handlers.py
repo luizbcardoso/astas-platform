@@ -73,6 +73,12 @@ def clean_records(context: JobContext) -> None:
         context.metric["people"] = pipeline.people_report(found)
         context.metric["typo_merges"] = [(r["given"], r["other"]) for r in found.typo_review
                                          if r["decision"] == "merge"]
+        context.progress(0.5)
+        unique, duplicates = pipeline.deduplicate(records, found, tede, audit)
+        session.commit()
+        context.metric["dedup"] = pipeline.dedup_report(records, unique, duplicates)
+        context.metric["merge"] = {rule: audit.counts[rule] for rule in (
+            "merge_backfill", "merge_conflict", "merge_author_from_twin", "merge_author_from_pdf")}
         context.metric["tede_fetched"] = tede.fetched
     context.metric["abstract_language_handles"] = [
         (event["handle"], event["field"], event["detected"]) for event in audit.events

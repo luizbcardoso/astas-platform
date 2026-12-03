@@ -10,7 +10,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from core.data import clean, oai, people
+from core.data import clean, dedup, oai, people
 from core.data.tede import Tede
 from core.db.models import OaiRecord
 
@@ -89,4 +89,45 @@ def people_report(result: people.People) -> dict[str, Any]:
         "pdf_evidence": {kind: sum(row[f"pdf_{kind}"] for row in review)
                          for kind in ("typo", "as_given", "both", "not_found", "no_text")},
         "people": result.people,
+    }
+
+
+def deduplicate(records: list[dict[str, Any]], found: people.People, tede: Tede,
+                audit: clean.Audit) -> tuple[list[dict[str, Any]], dedup.Dedup]:
+    """E3-07; the author check reuses the thesis text read for E3-06."""
+    suspects = people.suspect_authors(records, audit)
+
+    def author_evidence(record: dict[str, Any], given: str, other: str) -> str:
+        url, md5 = text_url(record)
+        text = tede.text(url, md5).get("text") if url else None
+        return people.pdf_evidence(clean.fold(text).split() if text else None, given, other)
+
+    result = dedup.find_duplicates(records)
+    unique = dedup.merge(records, result, suspects, author_evidence, audit)
+    return unique, result
+
+
+def dedup_report(records: list[dict[str, Any]], unique: list[dict[str, Any]], result: dedup.Dedup) -> dict[str, Any]:
+    duplicates = result.duplicates
+    by_collection = {}
+    for collection in sorted({r["collection"] for r in records if r["collection"]}, key=int):
+        harvested = sum(1 for r in records if r["collection"] == collection)
+        kept = sum(1 for r in unique if r["collection"] == collection)
+        by_collection[collection] = {"harvested": harvested, "pairs": sum(1 for p in duplicates
+                                                                          if p["collection"] == collection),
+                                     "unique": kept}
+    scores = [p["title_sim"] for p in duplicates]
+    return {
+        "pairs_compared": result.pairs_compared,
+        "duplicate_pairs": len(duplicates),
+        "cluster_sizes": dict(Counter(len(c) for c in result.clusters)),
+        "decisions": dict(Counter(f"{p['decision']}:{p['reason']}" for p in result.candidates)),
+        "similarity_of_duplicates": [min(scores), max(scores)] if scores else None,
+        "below_0_90": sorted((p["a"], p["b"], p["title_sim"], p["reason"]) for p in duplicates
+                             if p["title_sim"] < dedup.TITLE),
+        "by_collection": by_collection,
+        "kept_280": sorted(f"{absorbed.rsplit('/', 1)[-1]}->{kept.rsplit('/', 1)[-1]}"
+                           for absorbed, kept in result.kept.items()
+                           if any(r["handle"] == kept and r["collection"] == CASE_STUDY for r in unique)),
+        "unique": len(unique),
     }
