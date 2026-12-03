@@ -19,7 +19,11 @@ async function refresh() {
   if (["queued", "running"].includes(job.value.status)) timer = window.setTimeout(refresh, 2000);
   else emit("finished", job.value);
 }
-watch(() => props.jobId, () => { window.clearTimeout(timer); refresh(); }, { immediate: true });
+function restart() {
+  window.clearTimeout(timer);
+  return refresh();
+}
+watch(() => props.jobId, restart, { immediate: true });
 onBeforeUnmount(() => window.clearTimeout(timer));
 
 const INTENT = { queued: "neutral", running: "blue", done: "success", failed: "danger", cancelled: "warning" } as const;
@@ -34,7 +38,7 @@ const seconds = (job: Job) =>
         {{ t(`admin.jobs.kind.${job.kind}`) }} <span class="text-muted-foreground">#{{ job.id }}</span>
         <Badge variant="soft" :intent="INTENT[job.status]" size="sm">{{ t(`admin.jobs.status.${job.status}`) }}</Badge>
       </p>
-      <Button v-if="['queued', 'running'].includes(job.status)" variant="outline" size="sm" @click="admin.cancelJob(job.id).then(refresh)">
+      <Button v-if="['queued', 'running'].includes(job.status)" variant="outline" size="sm" @click="admin.cancelJob(job.id).then(restart)">
         {{ t("admin.jobs.cancel") }}
       </Button>
     </div>
