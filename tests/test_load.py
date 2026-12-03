@@ -67,6 +67,9 @@ def test_review_items_keep_decisions_and_audit_is_written(db, loaded):
     db.scalars(select(ReviewItem).where(ReviewItem.kind == "no_year")).one().status = "dismissed"
     assert load.load_review(db, items[:1], ids)["open"] == 1
     assert db.scalar(select(func.count()).select_from(ReviewItem)) == 2
+    db.add(ReviewItem(kind="version_review", detail={"key": "UFN-BDTD/1"}))
+    load.load_review(db, items[:1], ids)
+    assert db.scalar(select(func.count()).where(ReviewItem.kind == "version_review")) == 1
     audit = clean.Audit()
     audit.add("year_from_cover", "UFN-BDTD/2", year=2010)
     assert load.load_audit(db, audit, 7) == 1

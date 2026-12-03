@@ -4,6 +4,7 @@ Papers are kept by handle, so their ids survive a rerun (later stages point to t
 unique work (deleted in TEDE or absorbed by a duplicate) is removed. Review items keep their status across reruns.
 """
 from collections import defaultdict
+from collections.abc import Collection
 from datetime import date
 from typing import Any
 
@@ -16,6 +17,8 @@ from core.data.dedup import Dedup
 from core.data.people import People
 from core.db.models import AuditEvent, Authorship, Paper, PaperFile, Program, Researcher, ReviewItem
 
+CLEAN_REVIEW_KINDS = ("name_ambiguous", "name_near_miss", "duplicate_same_pdf_unrelated_titles",
+                      "duplicate_date_conflict", "merge_conflict", "program_mismatch", "no_year")
 ACCESS = {"Acesso Aberto": "open", "Acesso Embargado": "embargoed"}
 ROLES = (("authors", "author"), ("supervisors", "advisor"), ("co_supervisors", "co_advisor"))
 
@@ -151,10 +154,12 @@ def review_items(found: People, duplicates: Dedup, dates: dict[str, Any], audit:
     return items
 
 
-def load_review(session: Session, items: list[dict[str, Any]], ids: dict[str, int]) -> dict[str, int]:
-    """Open items are replaced; resolved or dismissed ones keep their decision and are not reopened."""
+def load_review(session: Session, items: list[dict[str, Any]], ids: dict[str, int],
+                kinds: Collection[str] = CLEAN_REVIEW_KINDS) -> dict[str, int]:
+    """Open items of `kinds` (the ones this job produces) are replaced; resolved or dismissed ones keep their
+    decision and are not reopened; items of other kinds belong to other jobs and are left alone."""
     existing: dict[tuple[str, Any], ReviewItem] = {}
-    for r in session.scalars(select(ReviewItem).order_by(ReviewItem.id)):
+    for r in session.scalars(select(ReviewItem).where(ReviewItem.kind.in_(kinds)).order_by(ReviewItem.id)):
         key = (r.kind, r.detail.get("key"))
         if key in existing and r.status == "open":
             session.delete(r)
