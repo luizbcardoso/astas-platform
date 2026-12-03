@@ -206,3 +206,29 @@ Tests: `tests/test_load.py` (load, stable ids on rerun, removal, review decision
 **What failed:** two sessions ended while the job was being started (the disk filled up and Docker's cache under `/var` was pruned); the database volume and the harvest survived, and the work resumed from the same commit.
 
 **Evidence:** 1085 works, 244 in PPGNano, with their PDFs in `media/` synced by MD5.
+
+## E3-10. Admin screens: Programas, Coleta, Limpeza e revisão
+
+API `api/routes/admin.py` (every route needs a session; every change also needs `PUBLIC_ORIGIN` and is written to the audit, NFR12): programs (list from `config/programs.yaml` with counts, switches "processar" and "publicar", questionnaire link limited to `https://`, OAI-PMH `Identify` test), jobs (start `harvest` incremental or full, `web_check`, `clean`, `sync_files`; one active job per kind; progress, log, cancel), harvest and cleaning status (read from the last jobs' results), and the review queue (filter by status and kind; resolve, dismiss with a note, reopen). Web: `/admin/entrar` (setup with the one-time code on the first visit, then e-mail and password), `/admin/programas`, `/admin/coleta`, `/admin/limpeza`, in the FUSE App Shell with the theme switch and the language Select (D98). PT and EN strings in the locale files, error codes translated.
+
+**Evidence:**
+- `tests/test_admin.py` (6 tests): screens need a session; programs listed and changed with audit; a `javascript:` link refused; changes need the origin; one job per kind, cancel, unknown kinds refused; status read from the last jobs; review decisions kept and audited.
+- `tests/test_pipeline.py`: the four jobs end to end on a simulated TEDE (5 hand-written records): harvest, web check, clean with one duplicate, one cover year and one program mismatch, load, PDF download; the rerun reads nothing from the network and keeps the files.
+- `web/e2e/admin.spec.ts`, at 360 and 1280 px on a mocked admin API: a protected page sends to sign-in; first-visit setup with a wrong then a right password; Coleta starts a job and shows it finished; Programas switch saved; OAI test; Limpeza e revisão dismisses an item with a note; axe finds no violation and nothing overflows on any of the four screens.
+- `make ci`: all 11 targets pass (102 Python tests at 93% coverage, 33 unit, 29 e2e).
+
+The real admin account is not created by the agent: Luiz creates it on the first visit to `/admin/entrar` with the one-time code (`ADMIN_SETUP_TOKEN` in `.env`, or the code printed in the API log).
+
+**What failed:** vue-tsc lost the `v-for` variable from the program card onward; while cutting the template to isolate it, a script matched the inner `</template>` and left a duplicated tail, which was the real fault in the second attempt. The card became its own component (`ProgramCard.vue`). The coverage floor (90%) caught the untested job wiring at 87%; the end-to-end pipeline test raised it to 93%.
+
+## Stage 3 closing
+
+| Gate | Result |
+|---|---|
+| 1085 works, 244 in PPGNano, or the difference explained | **1085 works, 244 in PPGNano**, from 1116 harvested records (267 in PPGNano), the same as Paper 1 |
+
+Every Paper 1 number was reproduced: 1116 records = `completeListSize`; the same field coverage; 25 abstract-language corrections; 2070 spellings → 1933 → 1915 people; 50 near-miss pairs, 18 merged; 31 duplicate pairs (23 in PPGNano) with the same kept records; 10 of 12 undated PPGNano works dated, 242 of 244 with a year. The differences found are explained above: item 1391 is served by OAI-PMH but removed from the web (as in Paper 1); one more cover-year match because item 1314's embargo ended on 2026-11-19; item 763 names another program than its collection (new check).
+
+**What worked:** porting the notebooks as plain functions kept every rule testable without the network; caching the TEDE evidence by URL and MD5 made reruns reproducible and fast (182 s first run with downloads, under 2 s for the cleaning steps afterwards); stable paper ids and review decisions survive reruns.
+
+**What failed or stays open:** two sessions ended during E3-09 (full disk, Docker cache pruned under `/var`); the database volume survived and no step had to be redone. The 41 open review items are for Luiz to go through in Limpeza e revisão. The questionnaire link now has a screen, but it still lives only in `work.program` (open question from stage 2). Paper 1's independent abstract/text check of the duplicates was not ported.

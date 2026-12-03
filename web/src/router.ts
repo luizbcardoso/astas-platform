@@ -27,7 +27,17 @@ export const router = createRouter({
         { path: "metodo", name: "method", component: () => import("@/pages/MethodPage.vue"), meta: { title: "pages.method" } },
       ],
     },
-    { path: "/admin/:rest(.*)*", name: "admin", component: () => import("@/pages/AdminPage.vue"), meta: { title: "admin.title" } },
+    { path: "/admin/entrar", name: "admin-login", component: () => import("@/pages/admin/LoginPage.vue"), meta: { title: "admin.login.title" } },
+    {
+      path: "/admin",
+      component: () => import("@/admin/AdminLayout.vue"),
+      children: [
+        { path: "", redirect: { name: "admin-programs" } },
+        { path: "programas", name: "admin-programs", component: () => import("@/pages/admin/ProgramsPage.vue"), meta: { title: "admin.nav.programs" } },
+        { path: "coleta", name: "admin-harvest", component: () => import("@/pages/admin/HarvestPage.vue"), meta: { title: "admin.nav.harvest" } },
+        { path: "limpeza", name: "admin-cleaning", component: () => import("@/pages/admin/CleaningPage.vue"), meta: { title: "admin.nav.cleaning" } },
+      ],
+    },
     { path: "/:rest(.*)*", name: "not-found", component: () => import("@/pages/NotFoundPage.vue"), meta: { title: "errors.notFoundTitle" } },
   ],
   scrollBehavior: (to, _from, saved) => saved ?? (to.hash ? { el: to.hash } : { top: 0 }),

@@ -64,7 +64,145 @@
   },
   "admin": {
     "title": "Administration",
-    "soon": "The administration panel is under construction."
+    "logout": "Sign out",
+    "save": "Save",
+    "saved": "Saved.",
+    "nav": {
+      "programs": "Programs",
+      "harvest": "Harvest",
+      "cleaning": "Cleaning and review"
+    },
+    "login": {
+      "title": "Sign in to administration",
+      "description": "Use the administration account's e-mail and password.",
+      "email": "E-mail",
+      "password": "Password",
+      "submit": "Sign in"
+    },
+    "setup": {
+      "title": "Create the administration account",
+      "description": "First visit: enter the one-time code from .env or from the API log.",
+      "code": "One-time code",
+      "passwordHint": "At least 12 characters.",
+      "submit": "Create account"
+    },
+    "errors": {
+      "error": "Something went wrong. Try again.",
+      "invalid_credentials": "Wrong e-mail or password.",
+      "account_locked": "Account locked after too many attempts. Try again in 15 minutes.",
+      "setup_code_invalid": "Wrong one-time code.",
+      "setup_closed": "The account already exists. Sign in with e-mail and password.",
+      "password_too_short": "The password needs at least 12 characters.",
+      "invalid_email": "Invalid e-mail.",
+      "origin_not_allowed": "Address not allowed. Check PUBLIC_ORIGIN in .env.",
+      "job_already_queued": "That job is already queued or running.",
+      "job_not_active": "The job has already finished.",
+      "invalid_input": "Invalid value. Use a link that starts with https://.",
+      "not_authenticated": "Session expired. Sign in again."
+    },
+    "jobs": {
+      "cancel": "Cancel",
+      "progress": "Progress",
+      "log": "Job log",
+      "seconds": "{n} s",
+      "kind": {
+        "harvest": "Harvest",
+        "web_check": "Check against the website",
+        "clean": "Cleaning",
+        "sync_files": "PDF sync",
+        "sample": "Sample"
+      },
+      "status": {
+        "queued": "Queued",
+        "running": "Running",
+        "done": "Done",
+        "failed": "Failed",
+        "cancelled": "Cancelled"
+      }
+    },
+    "programs": {
+      "lead": "The 5 UFN programs in the TEDE. Choose which to process (download PDFs and model) and publish, and each one's questionnaire link.",
+      "oai": "Connection to the TEDE (OAI-PMH)",
+      "test": "Test connection",
+      "oaiOk": "Connected: {name} ({url}).",
+      "oaiFailed": "No answer from {url} ({error}).",
+      "collection": "collection {c}",
+      "counts": "{papers} works · {pdfs} PDFs downloaded",
+      "process": "Process",
+      "publish": "Publish",
+      "survey": "Questionnaire link",
+      "surveyHint": "Kept in the database only; shown as “Rate the topics” on the dashboard."
+    },
+    "harvest": {
+      "lead": "Brings the TEDE records through OAI-PMH. “Update” fetches only what changed since the last harvest.",
+      "update": "Update",
+      "full": "Harvest everything again",
+      "check": "Check against the TEDE website",
+      "last": "Last harvest",
+      "never": "No harvest yet.",
+      "mode": {
+        "full": "Full",
+        "incremental": "Incremental",
+        "undefined": "—"
+      },
+      "new": "New",
+      "changed": "Changed",
+      "unchanged": "Unchanged",
+      "deleted": "Deleted",
+      "declared": "{received} received of {size} declared by the TEDE.",
+      "collections": "By collection",
+      "collection": "Collection",
+      "web": "TEDE website",
+      "oaiOnly": "only in OAI-PMH: {items}",
+      "total": "{n} active records, {deleted} deleted."
+    },
+    "cleaning": {
+      "lead": "Rebuilds the cleaning from the harvested records: names, abstracts, dates, people, duplicates and year from the cover. At the end it syncs the PDFs of the programs marked to process.",
+      "rerun": "Clean again",
+      "sync": "Sync PDFs",
+      "last": "Last cleaning",
+      "records": "Records",
+      "people": "People",
+      "duplicate_pairs": "Duplicate pairs",
+      "unique": "Works",
+      "harvested": "Harvested",
+      "pairs": "Duplicates",
+      "files": "PDFs of active programs: {files} files, {onDisk} on disk, {embargoed} embargoed."
+    },
+    "review": {
+      "title": "Review queue",
+      "status": "Status",
+      "statuses": {
+        "open": "Open",
+        "resolved": "Resolved",
+        "dismissed": "Dismissed"
+      },
+      "kinds": "Kinds",
+      "all": "All",
+      "empty": "Nothing in this list.",
+      "note": "Note",
+      "resolve": "Resolve",
+      "dismiss": "Dismiss",
+      "reopen": "Reopen",
+      "kind": {
+        "name_ambiguous": "Ambiguous name",
+        "name_near_miss": "Similar names",
+        "duplicate_same_pdf_unrelated_titles": "Same PDF, different titles",
+        "duplicate_date_conflict": "Same title, different dates",
+        "merge_conflict": "Merge conflict",
+        "program_mismatch": "Program × collection",
+        "no_year": "No year"
+      },
+      "describe": {
+        "name_ambiguous": "“{short}” fits more than one person: {fits}. Left as it is.",
+        "name_near_miss": "“{given}” and “{other}” were not merged. PDF: {typo} confirm a typo, {asGiven} print the given spelling, {both} print both.",
+        "duplicate_same_pdf_unrelated_titles": "{a} and {b} share a PDF but have different titles (similarity {sim}): probably a wrong attachment in the TEDE.",
+        "duplicate_date_conflict": "{a} and {b} have nearly equal titles (similarity {sim}) and different dates ({dateA}, {dateB}): kept apart.",
+        "merge_conflict": "In the merge with {donor}, {field} kept “{kept}”; discarded: “{discarded}”.",
+        "program_mismatch": "The record says “{program}” but sits in collection {collection}. The collection decides the program.",
+        "no_year": "No date in the record nor on the cover ({status})."
+      }
+    }
   },
   "search": {
     "label": "Search the works",

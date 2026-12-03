@@ -64,7 +64,145 @@
   },
   "admin": {
     "title": "Administração",
-    "soon": "O painel de administração está em construção."
+    "logout": "Sair",
+    "save": "Salvar",
+    "saved": "Salvo.",
+    "nav": {
+      "programs": "Programas",
+      "harvest": "Coleta",
+      "cleaning": "Limpeza e revisão"
+    },
+    "login": {
+      "title": "Entrar na administração",
+      "description": "Use o e-mail e a senha da conta de administração.",
+      "email": "E-mail",
+      "password": "Senha",
+      "submit": "Entrar"
+    },
+    "setup": {
+      "title": "Criar a conta de administração",
+      "description": "Primeiro acesso: informe o código de uso único que está no .env ou no log da API.",
+      "code": "Código de uso único",
+      "passwordHint": "Pelo menos 12 caracteres.",
+      "submit": "Criar conta"
+    },
+    "errors": {
+      "error": "Algo deu errado. Tente de novo.",
+      "invalid_credentials": "E-mail ou senha incorretos.",
+      "account_locked": "Conta bloqueada por muitas tentativas. Tente de novo em 15 minutos.",
+      "setup_code_invalid": "Código de uso único incorreto.",
+      "setup_closed": "A conta já foi criada. Entre com e-mail e senha.",
+      "password_too_short": "A senha precisa de pelo menos 12 caracteres.",
+      "invalid_email": "E-mail inválido.",
+      "origin_not_allowed": "Endereço não autorizado. Confira PUBLIC_ORIGIN no .env.",
+      "job_already_queued": "Esse job já está na fila ou rodando.",
+      "job_not_active": "O job já terminou.",
+      "invalid_input": "Valor inválido. Use um link que comece com https://.",
+      "not_authenticated": "Sessão expirada. Entre de novo."
+    },
+    "jobs": {
+      "cancel": "Cancelar",
+      "progress": "Progresso",
+      "log": "Registro do job",
+      "seconds": "{n} s",
+      "kind": {
+        "harvest": "Coleta",
+        "web_check": "Conferência com o site",
+        "clean": "Limpeza",
+        "sync_files": "Sincronização de PDFs",
+        "sample": "Exemplo"
+      },
+      "status": {
+        "queued": "Na fila",
+        "running": "Rodando",
+        "done": "Concluído",
+        "failed": "Falhou",
+        "cancelled": "Cancelado"
+      }
+    },
+    "programs": {
+      "lead": "Os 5 programas da UFN no TEDE. Escolha quais processar (baixar PDFs e modelar) e publicar, e o link do questionário de cada um.",
+      "oai": "Conexão com o TEDE (OAI-PMH)",
+      "test": "Testar conexão",
+      "oaiOk": "Conectado: {name} ({url}).",
+      "oaiFailed": "Sem resposta de {url} ({error}).",
+      "collection": "coleção {c}",
+      "counts": "{papers} trabalhos · {pdfs} PDFs baixados",
+      "process": "Processar",
+      "publish": "Publicar",
+      "survey": "Link do questionário",
+      "surveyHint": "Fica só no banco; aparece como “Avaliar os tópicos” no painel."
+    },
+    "harvest": {
+      "lead": "Traz os registros do TEDE pelo OAI-PMH. “Atualizar” busca só o que mudou desde a última coleta.",
+      "update": "Atualizar",
+      "full": "Coletar tudo de novo",
+      "check": "Conferir com o site do TEDE",
+      "last": "Última coleta",
+      "never": "Nenhuma coleta ainda.",
+      "mode": {
+        "full": "Completa",
+        "incremental": "Incremental",
+        "undefined": "—"
+      },
+      "new": "Novos",
+      "changed": "Alterados",
+      "unchanged": "Iguais",
+      "deleted": "Apagados",
+      "declared": "{received} recebidos de {size} declarados pelo TEDE.",
+      "collections": "Por coleção",
+      "collection": "Coleção",
+      "web": "Site do TEDE",
+      "oaiOnly": "só no OAI-PMH: {items}",
+      "total": "{n} registros ativos, {deleted} apagados."
+    },
+    "cleaning": {
+      "lead": "Refaz a limpeza a partir dos registros coletados: nomes, resumos, datas, pessoas, duplicatas e ano pela capa. No fim sincroniza os PDFs dos programas marcados para processar.",
+      "rerun": "Limpar de novo",
+      "sync": "Sincronizar PDFs",
+      "last": "Última limpeza",
+      "records": "Registros",
+      "people": "Pessoas",
+      "duplicate_pairs": "Pares duplicados",
+      "unique": "Trabalhos",
+      "harvested": "Coletados",
+      "pairs": "Duplicatas",
+      "files": "PDFs dos programas ativos: {files} arquivos, {onDisk} no disco, {embargoed} sob embargo."
+    },
+    "review": {
+      "title": "Fila de revisão",
+      "status": "Situação",
+      "statuses": {
+        "open": "Abertos",
+        "resolved": "Resolvidos",
+        "dismissed": "Descartados"
+      },
+      "kinds": "Tipos",
+      "all": "Todos",
+      "empty": "Nada nesta lista.",
+      "note": "Nota",
+      "resolve": "Resolver",
+      "dismiss": "Descartar",
+      "reopen": "Reabrir",
+      "kind": {
+        "name_ambiguous": "Nome ambíguo",
+        "name_near_miss": "Nomes parecidos",
+        "duplicate_same_pdf_unrelated_titles": "Mesmo PDF, títulos diferentes",
+        "duplicate_date_conflict": "Título igual, datas diferentes",
+        "merge_conflict": "Conflito na fusão",
+        "program_mismatch": "Programa × coleção",
+        "no_year": "Sem ano"
+      },
+      "describe": {
+        "name_ambiguous": "“{short}” serve para mais de uma pessoa: {fits}. Ficou como está.",
+        "name_near_miss": "“{given}” e “{other}” não foram unidos. PDF: {typo} confirmam erro, {asGiven} mostram a grafia dada, {both} mostram as duas.",
+        "duplicate_same_pdf_unrelated_titles": "{a} e {b} têm o mesmo PDF, mas títulos diferentes (similaridade {sim}): provável anexo errado no TEDE.",
+        "duplicate_date_conflict": "{a} e {b} têm títulos quase iguais (similaridade {sim}) e datas diferentes ({dateA}, {dateB}): mantidos separados.",
+        "merge_conflict": "Na fusão com {donor}, {field} ficou “{kept}”; descartado: “{discarded}”.",
+        "program_mismatch": "O registro diz “{program}”, mas está na coleção {collection}. A coleção decide o programa.",
+        "no_year": "Sem data no registro nem na capa ({status})."
+      }
+    }
   },
   "search": {
     "label": "Buscar nos trabalhos",

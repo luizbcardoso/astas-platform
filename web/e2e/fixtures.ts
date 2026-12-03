@@ -52,8 +52,10 @@ export const test = base.extend<{ consoleErrors: string[] }>({
     async ({ page }, use) => {
       const errors: string[] = [];
       page.on("console", (message) => {
-        const expected404 = message.location().url.includes("/api/public/programs/") && message.text().includes("404");
-        if (message.type() === "error" && !expected404) errors.push(message.text());
+        const url = message.location().url;
+        const expected = (url.includes("/api/public/programs/") && message.text().includes("404"))
+          || (url.includes("/api/admin/") && message.text().includes("401"));
+        if (message.type() === "error" && !expected) errors.push(message.text());
       });
       page.on("pageerror", (error) => errors.push(error.message));
       await use(errors);
