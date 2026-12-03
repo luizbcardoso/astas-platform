@@ -1,0 +1,83 @@
+"""E4-02 section cutting, one test per catalogue group of `guides/pdf_extraction/README.md`.
+
+Works are written here as lists of page texts (or drawn with PyMuPDF); no real thesis enters the repository.
+"""
+import pymupdf
+
+from core.corpus import pages, sections
+
+FILLER = "Linha de texto corrido com palavras suficientes para parecer uma página normal da tese."
+
+
+def page(*lines: str, filler: int = 3) -> str:
+    return "\n".join([*lines, *[FILLER] * filler])
+
+
+def test_outline_gives_the_sections():
+    """Group "PDF outline" (1470, 1491)."""
+    texts = [page("Capa"), page("1 INTRODUÇÃO", "Primeiro parágrafo da introdução."), page("12", filler=4),
+             page("2 REVISÃO BIBLIOGRÁFICA"), page("3 CONCLUSÃO", "A conclusão geral."),
+             page("REFERÊNCIAS", "AUTOR, A. Título.")]
+    outline = [[1, "1 INTRODUÇÃO", 2], [1, "2 REVISÃO BIBLIOGRÁFICA", 4], [1, "3 CONCLUSÃO", 5],
+               [1, "REFERÊNCIAS", 6]]
+    found = sections.extract(texts, outline)
+    introduction = found["introduction"]
+    assert (introduction.first_page, introduction.last_page, introduction.method) == (2, 3, "outline")
+    assert introduction.text.startswith("Primeiro parágrafo")
+    assert "12" not in introduction.text.split("\n")
+    assert "REVISÃO" not in introduction.text
+    assert found["conclusion"].text.startswith("A conclusão geral.")
+    assert "AUTOR" not in found["conclusion"].text
+    assert found["references"].first_page == 6
+
+
+def test_a_short_outline_is_not_trusted():
+    texts = [page("1 INTRODUÇÃO")]
+    assert sections.extract(texts, [[1, "1 INTRODUÇÃO", 1]]) == {}
+
+
+def test_heading_split_over_two_lines_ends_on_the_second():
+    """"CAPÍTULO 1" / "Introdução" and "1" / "INTRODUÇÃO"."""
+    texts = [page("CAPÍTULO 1", "Introdução", "Começo do texto.")]
+    assert sections.find_heading(texts, "Introdução", 0) == (0, 1)
+    texts = [page("1", "INTRODUÇÃO", "Começo do texto.")]
+    assert sections.find_heading(texts, "1 INTRODUÇÃO", 0) == (0, 1)
+
+
+def test_chapter_cover_page_is_used_only_without_the_real_heading():
+    """Group "chapter cover pages" (282, 321, 475)."""
+    cover = "INTRODUÇÃO"
+    real = page("1 INTRODUÇÃO", "Texto da introdução.")
+    assert sections.find_heading([cover, real], "1 INTRODUÇÃO", 0) == (1, 0)
+    assert sections.find_heading([cover, page("Outra coisa")], "1 INTRODUÇÃO", 0) == (0, 0)
+
+
+def test_the_general_conclusion_wins_over_a_numbered_sub_conclusion():
+    texts = [page("5.10 Conclusões específicas", "Parcial."), page("6 CONCLUSÕES", "Geral."),
+             page("REFERÊNCIAS")]
+    located = [sections.Heading("5.10 Conclusões específicas", 0, 0), sections.Heading("6 CONCLUSÕES", 1, 0),
+               sections.Heading("REFERÊNCIAS", 2, 0)]
+    assert sections.cut(texts, located, "toc")["conclusion"].text.startswith("Geral.")
+
+
+def test_a_references_heading_inside_a_section_closes_it():
+    texts = [page("1 INTRODUÇÃO", "a", "b", "c", "REFERÊNCIAS", "AUTOR, A. Título.")]
+    cut = sections.cut(texts, [sections.Heading("1 INTRODUÇÃO", 0, 0)], "pattern")
+    assert "AUTOR" not in cut["introduction"].text
+
+
+def test_outline_on_a_drawn_pdf(tmp_path):
+    document = pymupdf.open()
+    for lines in (["Capa da tese"], ["1 INTRODUCAO", FILLER, FILLER], ["2 METODOS", FILLER], ["3 CONCLUSAO", FILLER],
+                  ["REFERENCIAS", "AUTOR, A."]):
+        target = document.new_page()
+        for row, line in enumerate(lines):
+            target.insert_text((72, 72 + 14 * row), line, fontsize=10)
+    document.set_toc([[1, "1 INTRODUCAO", 2], [1, "2 METODOS", 3], [1, "3 CONCLUSAO", 4], [1, "REFERENCIAS", 5]])
+    path = tmp_path / "outline.pdf"
+    document.save(path)
+    document.close()
+    read = pages.read(path)
+    found = sections.extract(read.texts, read.outline)
+    assert set(found) == {"introduction", "methods", "conclusion", "references"}
+    assert found["introduction"].text.startswith("Linha de texto")
