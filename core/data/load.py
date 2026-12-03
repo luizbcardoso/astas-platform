@@ -158,10 +158,18 @@ def review_items(found: People, duplicates: Dedup, dates: dict[str, Any], audit:
 
 def load_review(session: Session, items: list[dict[str, Any]], ids: dict[str, int]) -> dict[str, int]:
     """Open items are replaced; resolved or dismissed ones keep their decision and are not reopened."""
-    existing = {(r.kind, r.detail.get("key")): r for r in session.scalars(select(ReviewItem))}
+    existing: dict[tuple[str, Any], ReviewItem] = {}
+    for r in session.scalars(select(ReviewItem).order_by(ReviewItem.id)):
+        key = (r.kind, r.detail.get("key"))
+        if key in existing and r.status == "open":
+            session.delete(r)
+        else:
+            existing[key] = r
     wanted = set()
     for item in items:
         key = (item["kind"], item["key"])
+        if key in wanted:
+            continue
         wanted.add(key)
         row = existing.get(key)
         detail = {"key": item["key"], **{k: v for k, v in item["detail"].items() if k != "scores"}}
