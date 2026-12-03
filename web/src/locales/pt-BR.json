@@ -70,7 +70,8 @@
     "nav": {
       "programs": "Programas",
       "harvest": "Coleta",
-      "cleaning": "Limpeza e revisão"
+      "cleaning": "Limpeza e revisão",
+      "texts": "Textos"
     },
     "login": {
       "title": "Entrar na administração",
@@ -110,7 +111,10 @@
         "web_check": "Conferência com o site",
         "clean": "Limpeza",
         "sync_files": "Sincronização de PDFs",
-        "sample": "Exemplo"
+        "sample": "Exemplo",
+        "extract": "Extração de textos",
+        "tokens": "Contagem de tokens",
+        "embed": "Embeddings"
       },
       "status": {
         "queued": "Na fila",
@@ -191,7 +195,10 @@
         "duplicate_date_conflict": "Título igual, datas diferentes",
         "merge_conflict": "Conflito na fusão",
         "program_mismatch": "Programa × coleção",
-        "no_year": "Sem ano"
+        "no_year": "Sem ano",
+        "version_review": "Versão do PDF",
+        "section_missing": "Seção não achada",
+        "section_out_of_range": "Seção fora da faixa"
       },
       "describe": {
         "name_ambiguous": "“{short}” serve para mais de uma pessoa: {fits}. Ficou como está.",
@@ -200,7 +207,66 @@
         "duplicate_date_conflict": "{a} e {b} têm títulos quase iguais (similaridade {sim}) e datas diferentes ({dateA}, {dateB}): mantidos separados.",
         "merge_conflict": "Na fusão com {donor}, {field} ficou “{kept}”; descartado: “{discarded}”.",
         "program_mismatch": "O registro diz “{program}”, mas está na coleção {collection}. A coleção decide o programa.",
-        "no_year": "Sem data no registro nem na capa ({status})."
+        "no_year": "Sem data no registro nem na capa ({status}).",
+        "version_review": "Outro PDF não parcial tem 15% mais texto que o escolhido ({reason}).",
+        "section_missing": "{section} não foi achada na versão completa.",
+        "section_out_of_range": "{section} tem {chars} caracteres (p. {first}–{last}), fora da faixa esperada."
+      }
+    },
+    "texts": {
+      "lead": "Escolhe a versão final de cada PDF, corta resumo, abstract, introdução e conclusão, conta os tokens do contexto do LLM e gera os embeddings. Só para os programas marcados para processar.",
+      "extract": "Extrair textos",
+      "tokens": "Contar tokens",
+      "embed": "Gerar embeddings",
+      "sections": "Seções",
+      "works": "{n} trabalhos",
+      "section": "Seção",
+      "status": {
+        "full": "versão completa",
+        "partial_only": "só parcial",
+        "none": "sem PDF legível",
+        "unknown": "não extraído"
+      },
+      "state": {
+        "found": "Achada",
+        "omitted": "Em branco",
+        "out_of_range": "Fora da faixa",
+        "missing": "Ausente"
+      },
+      "kind": {
+        "resumo": "Resumo",
+        "abstract": "Abstract",
+        "introduction": "Introdução",
+        "conclusion": "Conclusão"
+      },
+      "context": "Contexto do LLM (tokens)",
+      "noTokens": "Tokens ainda não contados.",
+      "median": "Mediana",
+      "p95": "Percentil 95",
+      "max": "Máximo",
+      "s1": "Estratégia S1: {over} trabalhos passam de {budget} tokens de texto e {overWindow} passam da janela de 16K.",
+      "abstractEn": "Abstract em inglês",
+      "source": {
+        "metadata": "metadados",
+        "pdf": "PDF",
+        "none": "sem abstract (tradução na etapa 5)"
+      },
+      "embeddings": "Embeddings (BGE-M3)",
+      "embedded": "Entrada A: {a} trabalhos · entrada B: {b} trabalhos",
+      "neighbours": "Vizinhos de {probe} (entrada B): {list}",
+      "attention": "Trabalhos para olhar",
+      "none": "Nenhum trabalho com problema.",
+      "issue": {
+        "text_partial_only": "Só versão parcial",
+        "text_none": "Sem PDF legível",
+        "text_unknown": "Não extraído",
+        "version_review": "Versão a revisar",
+        "introduction_missing": "Sem introdução",
+        "introduction_omitted": "Introdução em branco",
+        "introduction_out_of_range": "Introdução fora da faixa",
+        "conclusion_missing": "Sem conclusão",
+        "conclusion_omitted": "Conclusão em branco",
+        "conclusion_out_of_range": "Conclusão fora da faixa"
       }
     }
   },

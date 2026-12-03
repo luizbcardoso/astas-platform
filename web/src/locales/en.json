@@ -70,7 +70,8 @@
     "nav": {
       "programs": "Programs",
       "harvest": "Harvest",
-      "cleaning": "Cleaning and review"
+      "cleaning": "Cleaning and review",
+      "texts": "Texts"
     },
     "login": {
       "title": "Sign in to administration",
@@ -110,7 +111,10 @@
         "web_check": "Check against the website",
         "clean": "Cleaning",
         "sync_files": "PDF sync",
-        "sample": "Sample"
+        "sample": "Sample",
+        "extract": "Text extraction",
+        "tokens": "Token count",
+        "embed": "Embeddings"
       },
       "status": {
         "queued": "Queued",
@@ -191,7 +195,10 @@
         "duplicate_date_conflict": "Same title, different dates",
         "merge_conflict": "Merge conflict",
         "program_mismatch": "Program × collection",
-        "no_year": "No year"
+        "no_year": "No year",
+        "version_review": "PDF version",
+        "section_missing": "Section not found",
+        "section_out_of_range": "Section out of range"
       },
       "describe": {
         "name_ambiguous": "“{short}” fits more than one person: {fits}. Left as it is.",
@@ -200,7 +207,66 @@
         "duplicate_date_conflict": "{a} and {b} have nearly equal titles (similarity {sim}) and different dates ({dateA}, {dateB}): kept apart.",
         "merge_conflict": "In the merge with {donor}, {field} kept “{kept}”; discarded: “{discarded}”.",
         "program_mismatch": "The record says “{program}” but sits in collection {collection}. The collection decides the program.",
-        "no_year": "No date in the record nor on the cover ({status})."
+        "no_year": "No date in the record nor on the cover ({status}).",
+        "version_review": "Another non-partial PDF has 15% more text than the chosen one ({reason}).",
+        "section_missing": "{section} was not found in the full version.",
+        "section_out_of_range": "{section} has {chars} characters (p. {first}–{last}), outside the expected range."
+      }
+    },
+    "texts": {
+      "lead": "Chooses each work's final PDF, cuts resumo, abstract, introduction and conclusion, counts the LLM context tokens and builds the embeddings. Only for the programs marked to process.",
+      "extract": "Extract texts",
+      "tokens": "Count tokens",
+      "embed": "Build embeddings",
+      "sections": "Sections",
+      "works": "{n} works",
+      "section": "Section",
+      "status": {
+        "full": "full version",
+        "partial_only": "partial only",
+        "none": "no readable PDF",
+        "unknown": "not extracted"
+      },
+      "state": {
+        "found": "Found",
+        "omitted": "Blank",
+        "out_of_range": "Out of range",
+        "missing": "Missing"
+      },
+      "kind": {
+        "resumo": "Resumo",
+        "abstract": "Abstract",
+        "introduction": "Introduction",
+        "conclusion": "Conclusion"
+      },
+      "context": "LLM context (tokens)",
+      "noTokens": "Tokens not counted yet.",
+      "median": "Median",
+      "p95": "95th percentile",
+      "max": "Maximum",
+      "s1": "Strategy S1: {over} works exceed {budget} text tokens and {overWindow} exceed the 16K window.",
+      "abstractEn": "English abstract",
+      "source": {
+        "metadata": "metadata",
+        "pdf": "PDF",
+        "none": "none (translation in stage 5)"
+      },
+      "embeddings": "Embeddings (BGE-M3)",
+      "embedded": "Input A: {a} works · input B: {b} works",
+      "neighbours": "Neighbours of {probe} (input B): {list}",
+      "attention": "Works to look at",
+      "none": "No work with a problem.",
+      "issue": {
+        "text_partial_only": "Partial version only",
+        "text_none": "No readable PDF",
+        "text_unknown": "Not extracted",
+        "version_review": "Version to review",
+        "introduction_missing": "No introduction",
+        "introduction_omitted": "Blank introduction",
+        "introduction_out_of_range": "Introduction out of range",
+        "conclusion_missing": "No conclusion",
+        "conclusion_omitted": "Blank conclusion",
+        "conclusion_out_of_range": "Conclusion out of range"
       }
     }
   },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Building2, CloudDownload, ListChecks, LogOut } from "@lucide/vue";
+import { Building2, CloudDownload, FileText, ListChecks, LogOut } from "@lucide/vue";
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
@@ -37,6 +37,7 @@ const SECTIONS = [
   { name: "admin-programs", label: "admin.nav.programs", icon: Building2 },
   { name: "admin-harvest", label: "admin.nav.harvest", icon: CloudDownload },
   { name: "admin-cleaning", label: "admin.nav.cleaning", icon: ListChecks },
+  { name: "admin-texts", label: "admin.nav.texts", icon: FileText },
 ];
 const navigation = computed<AppShellNavGroup[]>(() => [{
   label: t("admin.title"),

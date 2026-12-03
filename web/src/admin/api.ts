@@ -44,6 +44,14 @@ export interface CleaningStatus {
   summary: { records?: number; people?: number; duplicate_pairs?: number; unique?: number;
     by_collection?: Record<string, { harvested: number; pairs: number; unique: number }>; files?: Record<string, number> };
 }
+export type SectionCounts = Record<"found" | "omitted" | "out_of_range" | "missing", number>;
+export interface TextsStatus {
+  works: number; text_status: Record<string, number>; sections: Record<string, SectionCounts>;
+  abstract_en: Record<string, number>; embeddings: Record<string, number>;
+  attention: { handle: string; title: string; issues: string[]; file: string | null;
+    sections: Record<string, { status: string; pages: [number, number]; chars: number; method: string }> }[];
+  last_extract: Job | null; last_tokens: Job | null; last_embed: Job | null; running: Job[];
+}
 export interface ReviewItem {
   id: number; kind: string; status: string; detail: Json; handle: string | null; title: string | null;
   resolution: { note: string } | null; created_at: string;
@@ -56,6 +64,7 @@ export const admin = {
   logout: () => call<void>("POST", "/logout"),
   me: () => call<Me>("GET", "/me"),
   programs: () => call<AdminProgram[]>("GET", "/programs"),
+  texts: () => call<TextsStatus>("GET", "/texts"),
   changeProgram: (id: number, change: Partial<AdminProgram>) => call<unknown>("PATCH", `/programs/${id}`, change),
   testOai: () => call<{ ok: boolean; url: string; repositoryName?: string; granularity?: string; error?: string }>(
     "POST", "/programs/test-oai"),

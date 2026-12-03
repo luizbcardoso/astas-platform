@@ -36,6 +36,7 @@ export const router = createRouter({
         { path: "programas", name: "admin-programs", component: () => import("@/pages/admin/ProgramsPage.vue"), meta: { title: "admin.nav.programs" } },
         { path: "coleta", name: "admin-harvest", component: () => import("@/pages/admin/HarvestPage.vue"), meta: { title: "admin.nav.harvest" } },
         { path: "limpeza", name: "admin-cleaning", component: () => import("@/pages/admin/CleaningPage.vue"), meta: { title: "admin.nav.cleaning" } },
+        { path: "textos", name: "admin-texts", component: () => import("@/pages/admin/TextsPage.vue"), meta: { title: "admin.nav.texts" } },
       ],
     },
     { path: "/:rest(.*)*", name: "not-found", component: () => import("@/pages/NotFoundPage.vue"), meta: { title: "errors.notFoundTitle" } },

@@ -57,6 +57,9 @@ function describe(item: ReviewItem): string {
     case "merge_conflict": return t("admin.review.describe.merge_conflict", { field: d.field, kept: d.kept, discarded: d.discarded, donor: d.donor });
     case "program_mismatch": return t("admin.review.describe.program_mismatch", { program: d.program_name, collection: d.collection });
     case "no_year": return t("admin.review.describe.no_year", { status: d.status });
+    case "version_review": return t("admin.review.describe.version_review", { reason: d.reason });
+    case "section_missing": return t("admin.review.describe.section_missing", { section: t(`admin.texts.kind.${d.section}`) });
+    case "section_out_of_range": return t("admin.review.describe.section_out_of_range", { section: t(`admin.texts.kind.${d.section}`), chars: d.chars, first: d.pages?.[0], last: d.pages?.[1] });
     default: return JSON.stringify(d);
   }
 }
