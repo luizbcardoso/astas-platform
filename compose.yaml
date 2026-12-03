@@ -77,6 +77,11 @@ services:
     volumes:
       - ./media:/app/media
       - ./models:/app/models
+    environment:
+      POSTGRES_HOST: db  # repeated: a service's own `environment` replaces the anchor's
+      # The host user has no home inside the image; Hugging Face caches go to the mounted models/ folder.
+      HOME: /tmp
+      HF_HOME: /app/models/huggingface
     profiles: [gpu]
     build: {context: ., dockerfile: docker/python.Dockerfile, target: worker-gpu}
     depends_on:
@@ -97,6 +102,11 @@ services:
     volumes:
       - ./media:/app/media
       - ./models:/app/models
+    environment:
+      POSTGRES_HOST: db  # repeated: a service's own `environment` replaces the anchor's
+      # The host user has no home inside the image; Hugging Face caches go to the mounted models/ folder.
+      HOME: /tmp
+      HF_HOME: /app/models/huggingface
     profiles: [cpu]
     build: {context: ., dockerfile: docker/python.Dockerfile, target: worker-cpu}
     depends_on:
