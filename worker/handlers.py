@@ -104,11 +104,11 @@ def clean_records(context: JobContext) -> None:
     context.log("clean.done", records=len(records))
 
 
-def sync_media(context: JobContext, session: Session, client: httpx.Client) -> dict[str, int]:
+def sync_media(context: JobContext, session: Session, client: httpx.Client, start: float = 0.9) -> dict[str, int]:
     """FR-A05: runs after every cleaning and on its own (`sync_files`)."""
 
     def on_file(done: int, total: int) -> None:
-        context.progress(0.9 + 0.1 * done / total)
+        context.progress(start + (1 - start) * done / total)
         if done % 25 == 0:
             session.commit()
             context.log("files.progress", done=done, of=total)
@@ -120,7 +120,7 @@ def sync_media(context: JobContext, session: Session, client: httpx.Client) -> d
 
 def sync_files(context: JobContext) -> None:
     with Session(context.engine) as session, http_client() as client:
-        context.metric["files"] = sync_media(context, session, client)
+        context.metric["files"] = sync_media(context, session, client, start=0.0)
 
 
 HANDLERS: dict[str, Handler] = {"sync_files": sync_files, "sample": sample, "harvest": harvest, "web_check": web_check,
