@@ -114,3 +114,26 @@ def test_section_kinds(title, kind):
 
 def test_numbering_ignores_lowercase_after_a_number():
     assert NUMBERING.match("2D materials") is None
+
+
+def test_an_encrypted_pdf_is_read_by_both_layers(tmp_path):
+    """AES-encrypted files exist on TEDE; pypdf needs `cryptography` to open them (job 48 failed without it)."""
+    document = pymupdf.open()
+    document.new_page().insert_text((72, 72), BODY, fontsize=10)
+    document.new_page()
+    path = tmp_path / "encrypted.pdf"
+    document.save(path, encryption=pymupdf.PDF_ENCRYPT_AES_256, owner_pw="owner", user_pw="",
+                  permissions=pymupdf.PDF_PERM_PRINT)
+    document.close()
+    assert pages.second_reader(path) is not None
+    result = pages.read(path)
+    assert result.sources == ["pymupdf", "blank"]
+
+
+def test_a_pypdf_error_on_one_page_leaves_it_empty(tmp_path):
+    class Broken:
+        @property
+        def pages(self):
+            raise pages.DependencyError("cryptography>=3.1 is required for AES algorithm")
+
+    assert pages.pypdf_page(Broken(), 0, tmp_path / "x.pdf") == ""

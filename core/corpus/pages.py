@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pymupdf
 import pypdf
-from pypdf.errors import PyPdfError
+from pypdf.errors import DependencyError, PyPdfError
 
 from core.corpus.text import latex_accents, repair
 from core.log import log_event
@@ -76,7 +76,7 @@ def pypdf_page(reader: pypdf.PdfReader | None, index: int, path: Path) -> str:
         return ""
     try:
         return reader.pages[index].extract_text() or ""
-    except PyPdfError as error:
+    except (PyPdfError, DependencyError) as error:
         log_event("extract.pypdf_page_failed", file=path.name, page=index + 1, error=str(error))
         return ""
 
@@ -84,7 +84,7 @@ def pypdf_page(reader: pypdf.PdfReader | None, index: int, path: Path) -> str:
 def second_reader(path: Path) -> pypdf.PdfReader | None:
     try:
         return pypdf.PdfReader(path)
-    except PyPdfError as error:
+    except (PyPdfError, DependencyError) as error:
         log_event("extract.pypdf_open_failed", file=path.name, error=str(error))
         return None
 
