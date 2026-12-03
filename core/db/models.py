@@ -36,7 +36,7 @@ class PaperColumns:
     program_id: Mapped[int] = ref("program")
     handle: Mapped[str]
     oai_identifier: Mapped[str]
-    degree: Mapped[str]
+    degree: Mapped[str | None]
     year: Mapped[int | None]
     year_source: Mapped[str | None]
     language: Mapped[str | None]

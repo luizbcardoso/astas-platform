@@ -175,3 +175,34 @@ Not ported: Paper 1's independent check with abstract and text similarity (§10b
 The run read 219 new TEXT heads and pages (76.8 s for the whole job); the next run reads none. Tests: `tests/test_years.py`.
 
 **Evidence:** 10 of 12 undated PPGNano works dated (4 by the twin, 6 by the cover), as in Paper 1.
+
+## E3-09. Load and files
+
+`core/data/load.py` writes the unique records into `work`: `paper` (kept by handle, so ids survive a rerun; a work that is no longer unique is removed), `researcher` (one row per canonical name, the variants in `aliases`), `authorship` (author, advisor, co-advisor, with position; the committee stays text on the paper, as in `02_architecture.md`), `paper_file` (one row per ORIGINAL PDF bitstream), `review_item` (open items replaced on each run; resolved or dismissed ones keep their decision) and `audit_event` (one row per record-level correction, with the job id). Access is stored as `open`/`embargoed`. A migration lets `paper.degree` be empty: item 850 (collection 355) has no document type, and nothing is imputed. `core/data/files.py` syncs the PDFs by MD5 (D58) into `media/<collection>/<item>/<file id>.pdf`, only for programs with "process" on (PPGNano, decided by Luiz on 2026-12-02); a download is moved into place only after its MD5 matches, and an item that answers with the login page is recorded as embargoed. The cleaning job runs the sync at its end (FR-A05); `sync_files` runs it alone. The workers mount `./media` and run as the host user, so the files are not owned by root.
+
+Job 46 (2026-12-03, 182 s, all steps from the harvested XML):
+
+| Program (collection) | Works | With year | Paper 1 |
+|---|---|---|---|
+| PPGNano (280) | **244** | 242 | 244 |
+| PPGECIMAT (355) | 334 | 334 (1 without document type) | 334 |
+| PPGCSV (449) | 135 | 135 | 135 |
+| PPGSMI (450) | 210 | 210 | 210 |
+| PPGEHL (451) | 162 | 162 | 162 |
+| **Total** | **1085** | | **1085** |
+
+| Loaded | Count |
+|---|---|
+| Researchers in authorship roles (author, advisor, co-advisor) | 1209 of the 1915 people; the other 706 appear only on committees, which are text |
+| Authorships | 2530 |
+| PDF bitstreams (ORIGINAL) | 1466, as in Paper 1 |
+| Audit events | 82 |
+| Review items | 41: 32 name near misses kept, 1 ambiguous short name, 2 identical PDFs with unrelated titles, 1 date conflict (532/894), 2 merge conflicts, 1 program mismatch (763), 2 works without year (292, 314) |
+
+PDF sync, PPGNano: 291 ORIGINAL PDFs; 282 downloaded (961 MB) and 9 embargoed (the TEDE answers with its login page). A second run (`sync_files`) kept all 282 by MD5 in 5.2 s and downloaded nothing. The 282 files match the 282 PDFs of Paper 2's seed (`02_architecture.md`).
+
+Tests: `tests/test_load.py` (load, stable ids on rerun, removal, review decisions kept, audit, review kinds, PDF download, keep by MD5, MD5 mismatch that never replaces a file, embargo).
+
+**What failed:** two sessions ended while the job was being started (the disk filled up and Docker's cache under `/var` was pruned); the database volume and the harvest survived, and the work resumed from the same commit.
+
+**Evidence:** 1085 works, 244 in PPGNano, with their PDFs in `media/` synced by MD5.

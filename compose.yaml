@@ -72,6 +72,10 @@ services:
 
   worker-gpu:
     <<: *python
+    # PDFs land in ./media owned by the host user, not root (D58).
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ./media:/app/media
     profiles: [gpu]
     build: {context: ., dockerfile: docker/python.Dockerfile, target: worker-gpu}
     depends_on:
@@ -87,6 +91,10 @@ services:
 
   worker-cpu:
     <<: *python
+    # PDFs land in ./media owned by the host user, not root (D58).
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ./media:/app/media
     profiles: [cpu]
     build: {context: ., dockerfile: docker/python.Dockerfile, target: worker-cpu}
     depends_on:

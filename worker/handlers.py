@@ -4,8 +4,8 @@ import httpx
 from sqlalchemy.orm import Session
 
 from core.config import get_settings
-from core.data import clean, oai, pipeline, webcheck
-from core.data.programs import load_config, sync_programs
+from core.data import clean, files, load, oai, pipeline, webcheck
+from core.data.programs import by_collection, load_config, sync_programs
 from core.data.tede import Tede
 from core.jobs import Handler, JobContext
 
@@ -81,9 +81,21 @@ def clean_records(context: JobContext) -> None:
             "merge_backfill", "merge_conflict", "merge_author_from_twin", "merge_author_from_pdf")}
         context.progress(0.7)
         names = {entry["collection"]: entry.get("former_names", []) + [entry["name_pt"]] for entry in load_config()}
-        context.metric["dates"] = pipeline.dates_and_programs(records, unique, tede, names, audit)
-        session.commit()
+        dates = pipeline.dates_and_programs(records, unique, tede, names, audit)
+        context.metric["dates"] = dates
         context.metric["tede_fetched"] = tede.fetched
+        context.progress(0.8)
+        sync_programs(session)
+        papers, ids = load.load_papers(session, unique, by_collection(session))
+        context.metric["load"] = {
+            **papers, **load.load_people(session, unique, found, ids),
+            "files": load.load_files(session, unique, ids),
+            "review": load.load_review(session, load.review_items(found, duplicates, dates, audit), ids),
+            "audit_events": load.load_audit(session, audit, context.id),
+        }
+        session.commit()
+        context.log("clean.loaded", papers=papers["loaded"])
+        context.metric["files"] = sync_media(context, session, client)
     context.metric["abstract_language_handles"] = [
         (event["handle"], event["field"], event["detected"]) for event in audit.events
         if event["rule"] == "abstract_language"]
@@ -92,5 +104,24 @@ def clean_records(context: JobContext) -> None:
     context.log("clean.done", records=len(records))
 
 
-HANDLERS: dict[str, Handler] = {"sample": sample, "harvest": harvest, "web_check": web_check,
+def sync_media(context: JobContext, session: Session, client: httpx.Client) -> dict[str, int]:
+    """FR-A05: runs after every cleaning and on its own (`sync_files`)."""
+
+    def on_file(done: int, total: int) -> None:
+        context.progress(0.9 + 0.1 * done / total)
+        if done % 25 == 0:
+            session.commit()
+            context.log("files.progress", done=done, of=total)
+
+    counts = files.sync(session, client, context.check_cancel, on_file)
+    session.commit()
+    return counts
+
+
+def sync_files(context: JobContext) -> None:
+    with Session(context.engine) as session, http_client() as client:
+        context.metric["files"] = sync_media(context, session, client)
+
+
+HANDLERS: dict[str, Handler] = {"sync_files": sync_files, "sample": sample, "harvest": harvest, "web_check": web_check,
                                 "clean": clean_records}
