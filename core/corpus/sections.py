@@ -46,6 +46,11 @@ SECTION_KINDS = ("resumo", "abstract", "introduction", "objectives", "methods", 
                  "references")
 
 
+# Automatic size check (characters): outside the range a section goes to review as `out_of_range`.
+SIZE_RANGES = {"introduction": (1_500, 40_000), "conclusion": (300, 20_000)}
+OMITTED_MAX_CHARS = 200  # a heading with (almost) no text after it: the pages were left blank, as in partial versions
+
+
 class Heading(NamedTuple):
     title: str
     page: int
@@ -61,6 +66,13 @@ class Section:
     method: str
     text: str
     start_line: int = 0
+
+    @property
+    def status(self) -> str:
+        if len(self.text) < OMITTED_MAX_CHARS:
+            return "omitted"
+        low, high = SIZE_RANGES.get(self.kind, (0, None))
+        return "out_of_range" if len(self.text) < low or (high is not None and len(self.text) > high) else "found"
 
 
 def heading_matches(candidate: str, title: str) -> bool:

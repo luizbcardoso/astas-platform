@@ -176,3 +176,18 @@ def test_a_chapter_never_runs_past_the_next_chapter_heading():
     assert found["introduction"].method == "outline"
     assert "Revisão." not in found["introduction"].text
     assert found["introduction"].last_page == 2
+
+
+def section(kind: str, chars: int) -> sections.Section:
+    return sections.Section(kind, kind, 1, 1, "toc", "x" * chars)
+
+
+def test_section_status_by_size():
+    """Group "partial only (embargo)" (1447, 1456, 1468): the heading stays, its pages are blank → omitted."""
+    assert section("introduction", 50).status == "omitted"
+    assert section("introduction", 1_000).status == "out_of_range"
+    assert section("introduction", 6_500).status == "found"
+    assert section("introduction", 41_000).status == "out_of_range"
+    assert section("conclusion", 2_500).status == "found"
+    assert section("conclusion", 21_000).status == "out_of_range"
+    assert section("methods", 90_000).status == "found"
