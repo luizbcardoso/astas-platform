@@ -2,8 +2,8 @@
 
 1. PyMuPDF for every page.
 2. pypdf for the pages PyMuPDF returns short or garbled (another parser recovers broken clipping).
-3. A page still without text but with ink is `ocr_needed`; without ink it is `blank`. Both keep no text, so no
-   garbage reaches a section; OCR runs later, only for context pages (E4-05).
+3. A page still without text but with ink is `ocr_needed`; without ink it is `blank`. Both keep only a short clean
+   line (a chapter title on its own page), never garbled text; OCR runs later, only for context pages (E4-05).
 """
 import logging
 import re
@@ -68,7 +68,8 @@ def layer(text: str, alternative: Callable[[], str], ink: Callable[[], bool]) ->
     second = alternative()
     if not needs_help(second):
         return second, "pypdf"
-    return "", "ocr_needed" if ink() else "blank"
+    kept = text if not BAD_CHARS.search(text) else ""  # a short clean line (a chapter title) stays; garbage does not
+    return kept, "ocr_needed" if ink() else "blank"
 
 
 def pypdf_page(reader: pypdf.PdfReader | None, index: int, path: Path) -> str:

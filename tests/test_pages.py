@@ -47,6 +47,13 @@ def test_text_pymupdf_cannot_read_is_taken_from_pypdf():
     assert pages.layer("�" * 40, lambda: "", lambda: False) == ("", "blank")
 
 
+def test_a_page_with_only_a_title_keeps_it():
+    """Partial versions (1447, 1456) and chapter covers (323) hold just "5 CONCLUSÃO": a blank page, but the title
+    must stay, or the section is lost. Job 51 lost 3 sections this way."""
+    assert pages.layer("5 CONCLUSÃO\n", lambda: "", lambda: False) == ("5 CONCLUSÃO\n", "blank")
+    assert pages.layer("12 \x01\x02", lambda: "", lambda: True) == ("", "ocr_needed")
+
+
 def test_the_second_reader_runs_only_when_needed():
     def fail() -> str:
         raise AssertionError("pypdf should not run")
