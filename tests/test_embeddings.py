@@ -58,7 +58,9 @@ def test_inputs_are_embedded_and_neighbours_found_through_the_index(db):
     add(db, program, 500, "gold ouro", "ouro ouro")
     add(db, program, 501, None, "grafeno", status="omitted")
     db.flush()
-    report = embeddings.run(db, Fake())
+    seen = []
+    report = embeddings.run(db, Fake(), lambda done, total: seen.append((done, total)))
+    assert seen[-1] == (4, 4)
     assert report["embedded"] == {"A": 3, "B": 3}
     assert report["skipped"] == {"A": ["UFN-BDTD/501"], "B": ["UFN-BDTD/501"]}
     assert db.scalar(select(Embedding.input).where(Embedding.input == "A").limit(1)) == "A"

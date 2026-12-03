@@ -5,7 +5,7 @@ translations of stage 5. B: Portuguese resumo, introduction and conclusion from 
 8192 tokens, so a longer text is cut into windows of that size and their normalised vectors are averaged.
 """
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Any, Protocol
 
 from sqlalchemy import delete, select, text
@@ -71,7 +71,7 @@ def embed(encoder: Encoder, content: str) -> tuple[list[float], int]:
     return mean_normalised(encoder.encode(windows)), len(windows)
 
 
-def run(session: Session, encoder: Encoder) -> dict[str, Any]:
+def run(session: Session, encoder: Encoder, on_paper: Callable[[int, int], None] | None = None) -> dict[str, Any]:
     papers = session.scalars(select(Paper).join(Program, Program.id == Paper.program_id)
                              .where(Program.process_enabled).order_by(Paper.id)).all()
     found: dict[int, dict[str, PaperSection]] = {}
@@ -82,7 +82,9 @@ def run(session: Session, encoder: Encoder) -> dict[str, Any]:
     counts = {"A": 0, "B": 0}
     skipped: dict[str, list[str]] = {"A": [], "B": []}
     windowed = 0
-    for paper in papers:
+    for index, paper in enumerate(papers, start=1):
+        if on_paper:
+            on_paper(index, len(papers))
         for name, content in (("A", input_a(paper)), ("B", input_b(found.get(paper.id, {})))):
             if content is None:
                 skipped[name].append(paper.handle)

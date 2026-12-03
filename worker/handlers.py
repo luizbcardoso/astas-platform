@@ -157,8 +157,13 @@ PROBE = "UFN-BDTD/919"
 def embed(context: JobContext) -> None:
     """E4-07: BGE-M3 vectors for inputs A and B, then the nearest-neighbour check on a known pair (GPU worker)."""
     encoder = embeddings.BgeM3()
+
+    def on_paper(done: int, total: int) -> None:
+        context.check_cancel()
+        context.progress(done / total)
+
     with Session(context.engine) as session:
-        context.metric.update(embeddings.run(session, encoder))
+        context.metric.update(embeddings.run(session, encoder, on_paper))
         session.commit()
         probe = context.params.get("probe", PROBE)
         context.metric["neighbours"] = {"probe": probe, **{name: embeddings.neighbours(session, probe, name)
