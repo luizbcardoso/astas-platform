@@ -23,7 +23,7 @@ from core.jobs import enqueue, request_cancel
 
 routes = APIRouter(prefix="/api/admin", dependencies=[Depends(current_user)])
 changes = [Depends(same_origin)]
-JOB_KINDS = {"harvest", "web_check", "clean", "sync_files"}
+JOB_LOCK = 7_301  # advisory lock: one start_job check-and-enqueue at a time
 JOB_FIELDS = ("id", "kind", "status", "progress", "error", "created_at", "started_at", "finished_at", "params")
 
 
@@ -118,6 +118,7 @@ def job(job_id: int, db: Db) -> dict[str, Any]:
 
 @routes.post("/jobs", dependencies=changes, status_code=201)
 def start_job(body: JobRequest, user: Admin, db: Db) -> dict[str, Any]:
+    db.execute(select(func.pg_advisory_xact_lock(JOB_LOCK)))
     active = db.scalar(select(Job.id).where(Job.kind == body.kind, Job.status.in_(("queued", "running"))).limit(1))
     if active:
         raise HTTPException(409, detail="job_already_queued")
