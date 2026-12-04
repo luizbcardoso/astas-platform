@@ -29,7 +29,9 @@ def tokenizer(client: httpx.Client, models: Path = MODELS) -> Tokenizer:
         response = client.get(URL)
         response.raise_for_status()
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(response.content)
+        partial = path.with_suffix(".part")
+        partial.write_bytes(response.content)
+        partial.replace(path)
     return Tokenizer.from_file(str(path))
 
 
