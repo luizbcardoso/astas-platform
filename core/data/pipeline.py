@@ -147,8 +147,11 @@ def dates_and_programs(records: list[dict[str, Any]], unique: list[dict[str, Any
                        names_by_collection: dict[str, list[str]], audit: clean.Audit) -> dict[str, Any]:
     """E3-08: validate the cover rule on dated works of the case study, recover missing years, check programs."""
     read = head_reader(tede)
-    missing_before = [r["handle"] for r in records if r["collection"] == CASE_STUDY and r["issue_date"] is None]
-    by_merge = [h for h in missing_before if any(h in r["merged_handles"] for r in unique)]
+    # the merge already filled the canonical record's date in place: "duplicate" marks it as missing before
+    missing_before = [r["handle"] for r in records if r["collection"] == CASE_STUDY
+                      and (r["issue_date"] is None or r["date_source"] == "duplicate")]
+    by_merge = [r["handle"] for r in records if r["collection"] == CASE_STUDY and r["date_source"] == "duplicate"] + [
+        h for h in missing_before if any(h in r["merged_handles"] for r in unique)]
     validation = years.validate(unique, read, CASE_STUDY)
     recovered = years.recover(unique, read, audit)
     mismatches = years.program_mismatches(unique, names_by_collection, audit)
