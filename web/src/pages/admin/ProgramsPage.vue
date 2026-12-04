@@ -32,8 +32,15 @@ async function change(program: AdminProgram, field: "process_enabled" | "publish
 }
 
 async function test() {
+  failure.value = "";
   testing.value = true;
-  oai.value = await admin.testOai().finally(() => (testing.value = false));
+  try {
+    oai.value = await admin.testOai();
+  } catch (error) {
+    failure.value = t(`admin.errors.${error instanceof AdminError ? error.code : "error"}`, t("admin.errors.error"));
+  } finally {
+    testing.value = false;
+  }
 }
 </script>
 
