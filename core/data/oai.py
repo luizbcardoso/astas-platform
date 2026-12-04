@@ -8,7 +8,7 @@ import time
 import xml.etree.ElementTree as ET  # noqa: S405 - the TEDE is the configured source
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -135,7 +135,7 @@ def harvest(session: Session, client: httpx.Client, url: str, prefix: str, mode:
     since = None
     if mode == "incremental":
         latest = last_datestamp(session)
-        since = latest.strftime("%Y-%m-%dT%H:%M:%SZ") if latest else None
+        since = latest.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ") if latest else None
         mode = "incremental" if since else "full"
     result = HarvestResult(mode)
     seen: set[str] = set()
