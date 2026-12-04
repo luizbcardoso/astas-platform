@@ -9,6 +9,7 @@ import LanguageSelect from "@/components/LanguageSelect.vue";
 import ShellLink from "@/components/ShellLink.vue";
 import ThemeSwitch from "@/components/ThemeSwitch.vue";
 import { usePageTitle } from "@/composables/usePageTitle";
+import { Alert } from "@/ui/alert";
 import { AppShellSidebar, type AppShellNavGroup } from "@/ui/app-shell";
 import { Button } from "@/ui/button";
 import { Skeleton } from "@/ui/skeleton";
@@ -18,15 +19,19 @@ const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const me = ref<Me>();
+const failed = ref(false);
 usePageTitle();
 
-onMounted(async () => {
+async function loadMe() {
+  failed.value = false;
   try {
     me.value = await admin.me();
   } catch (error) {
     if (error instanceof AdminError && error.status === 401) router.replace({ name: "admin-login", query: { next: route.fullPath } });
+    else failed.value = true;
   }
-});
+}
+onMounted(loadMe);
 
 async function logout() {
   await admin.logout();
@@ -65,6 +70,10 @@ const navigation = computed<AppShellNavGroup[]>(() => [{
     </template>
     <div id="conteudo" tabindex="-1" class="flex flex-col gap-8 outline-none">
       <RouterView v-if="me" />
+      <Alert v-else-if="failed" variant="soft" intent="danger" role="alert">
+        {{ t("errors.load") }}
+        <Button variant="link" size="sm" @click="loadMe">{{ t("errors.retry") }}</Button>
+      </Alert>
       <div v-else class="flex flex-col gap-4" aria-busy="true"><Skeleton class="h-9 w-1/2" /><Skeleton class="h-40 w-full" /></div>
     </div>
   </AppShellSidebar>
