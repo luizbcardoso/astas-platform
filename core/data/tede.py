@@ -12,6 +12,10 @@ from core.db.models import Cache
 ITEM_FULL = "{base}/handle/{handle}?mode=full"
 
 
+def transient(status: str) -> bool:
+    return status.startswith("error:") or status.startswith("http_5")
+
+
 class Tede:
     def __init__(self, session: Session, client: httpx.Client, base: str, pause: float = 0.2):
         self.session, self.client, self.base, self.pause = session, client, base.rstrip("/"), pause
@@ -20,11 +24,14 @@ class Tede:
     def _cached(self, key: str, kind: str, load) -> dict:
         row = self.session.get(Cache, key)
         if row is None:
-            row = Cache(key=key, kind=kind, value=load())
-            self.session.add(row)
-            self.session.flush()
+            value = load()
             self.fetched += 1
             time.sleep(self.pause)
+            if transient(value["status"]):  # a network error or 5xx is read again on the next run
+                return dict(value)
+            row = Cache(key=key, kind=kind, value=value)
+            self.session.add(row)
+            self.session.flush()
         return dict(row.value)
 
     def _get(self, url: str, headers: dict[str, str] | None = None) -> dict:
