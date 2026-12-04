@@ -10,10 +10,10 @@ import { Select } from "@/ui/select";
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
-const options = [
-  { value: "pt-BR", label: "Português" },
-  { value: "en", label: "English" },
-];
+const options = computed(() => [
+  { value: "pt-BR", label: t("settings.pt") },
+  { value: "en", label: t("settings.en") },
+]);
 const language = computed({
   get: () => locale.value,
   set: (value: string | undefined) => {
