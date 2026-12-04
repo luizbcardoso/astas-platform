@@ -70,6 +70,8 @@ def change_program(program_id: int, body: ProgramChange, user: Admin, db: Db) ->
     if program is None:
         raise HTTPException(404, detail="program_not_found")
     changed = body.model_dump(exclude_unset=True)
+    if any(changed.get(name, False) is None for name in ("process_enabled", "publish_enabled")):
+        raise HTTPException(422, detail="invalid_input")
     if "survey_url" in changed:
         changed["survey_url"] = changed["survey_url"] or None
     for name, value in changed.items():
