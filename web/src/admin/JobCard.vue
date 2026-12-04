@@ -13,18 +13,24 @@ const emit = defineEmits<{ finished: [job: Job] }>();
 const { t } = useI18n();
 const job = ref<Job>();
 let timer: number | undefined;
+let loop = 0;
 
-async function refresh() {
-  job.value = await admin.job(props.jobId);
-  if (["queued", "running"].includes(job.value.status)) timer = window.setTimeout(refresh, 2000);
-  else emit("finished", job.value);
+async function refresh(current: number) {
+  const answer = await admin.job(props.jobId);
+  if (current !== loop) return;
+  job.value = answer;
+  if (["queued", "running"].includes(answer.status)) timer = window.setTimeout(() => refresh(current), 2000);
+  else emit("finished", answer);
 }
 function restart() {
   window.clearTimeout(timer);
-  return refresh();
+  return refresh(++loop);
 }
 watch(() => props.jobId, restart, { immediate: true });
-onBeforeUnmount(() => window.clearTimeout(timer));
+onBeforeUnmount(() => {
+  loop++;
+  window.clearTimeout(timer);
+});
 
 const INTENT = { queued: "neutral", running: "blue", done: "success", failed: "danger", cancelled: "warning" } as const;
 const seconds = (job: Job) =>
